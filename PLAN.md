@@ -13,14 +13,14 @@ Mỗi bước kết thúc bằng một commit (đề mục 12). Tác giả commi
 - [x] D4. Làm cả hai: mock server (tạo từ example của collection) + monitor chạy trên bản deploy Render (`eshop-render-deploy`, nhánh `codex/render-deploy`); nếu Render trục trặc thì monitor chuyển sang mock. Monitor chỉ chạy folder kiểm schema, có request `/healthz` đầu để đánh thức service. Tắt service Render sau khi nộp.
 
 ## P0. Chuẩn bị (BẠN + AI)
-- [ ] (BẠN) Cài/kiểm tra Postman desktop, Node, `npm i -g newman newman-reporter-htmlextra`.
-- [ ] (BẠN) Chạy SUT local (`localhost:3000`), xác nhận `GET /api/products` trả 200.
-- [ ] (AI) `git init`, `.gitignore`, `README.md` khung, `tools/push-github.bat`, `tools/start-backend.bat`. Commit.
-- [ ] (BẠN) Tạo repo GitHub public, push.
+- [x] (BẠN) Cài/kiểm tra Postman desktop, Node, `npm i -g newman newman-reporter-htmlextra`.
+- [x] (BẠN) Chạy SUT local (`localhost:3000`), xác nhận `GET /api/products` trả 200.
+- [x] (AI) `git init`, `.gitignore`, `README.md` khung, `tools/push-github.bat`, `tools/start-backend.bat`. Commit.
+- [x] (BẠN) Tạo repo GitHub public, push.
 
 ## P1. Khảo sát spec và SUT (AI, BẠN kiểm)
-- [ ] (AI) `audit/P1-api-survey.md`: với 3 API — endpoint, header, body, mã phản hồi, phản hồi thật (gọi thử), dữ liệu seed, tài khoản admin, việc DB tạo lại khi khởi động.
-- [ ] (AI) Đối chiếu FR và SEC-01–SEC-07 (README của SUT) với từng API; ghi chỗ spec thiếu (spec không mô tả schema phản hồi lỗi, mã lỗi) → giả định schema phải ghi rõ, không tự bịa là "đúng spec".
+- [x] (AI) `audit/P1-api-survey.md`: với 3 API — endpoint, header, body, mã phản hồi, phản hồi thật (gọi thử), dữ liệu seed, tài khoản admin, việc DB tạo lại khi khởi động.
+- [x] (AI) Đối chiếu FR và SEC-01–SEC-07 (README của SUT) với từng API; ghi chỗ spec thiếu (spec không mô tả schema phản hồi lỗi, mã lỗi) → giả định schema phải ghi rõ, không tự bịa là "đúng spec".
 - [ ] (CHUNG) Chốt "oracle" cho schema: spec + README; chỗ nào spec im lặng thì ghi là giả định.
 
 ## P2. Agent Skill – bộ sinh test API bằng AI (10 điểm, làm trước để dùng cho P3)
