@@ -1,6 +1,6 @@
 # Kế hoạch HW06 – API Testing (MSSV 23120399)
 
-Trạng thái: **đã chốt D1–D3 (30/11/2026), D4 chờ chốt**. Ký hiệu: **(AI)** Claude làm, **(BẠN)** sinh viên tự làm (bằng chứng không được để AI làm giả), **(CHUNG)** AI soạn, bạn review/sửa.
+Trạng thái: **đã chốt D1–D4 (30/11/2026)**. Ký hiệu: **(AI)** Claude làm, **(BẠN)** sinh viên tự làm (bằng chứng không được để AI làm giả), **(CHUNG)** AI soạn, bạn review/sửa.
 Mỗi bước kết thúc bằng một commit (đề mục 12). Tác giả commit: NguyenSonTung16, không có dòng Co-Authored-By.
 
 ## 0. Cần chốt trước
@@ -10,7 +10,7 @@ Mỗi bước kết thúc bằng một commit (đề mục 12). Tác giả commi
   - **Đã chốt** Pool C: `PUT /api/admin/orders/:id/status` (FR-18 + FR-10) — máy trạng thái pending → confirmed → shipping → delivered, SEC-03 (user thường gọi API admin).
 - [x] D2. Công cụ: Postman + Newman.
 - [x] D3. Repo GitHub public mới `NguyenSonTung16/HW06`.
-- [ ] D4. Postman Monitor chạy trên cloud, không gọi được localhost: chạy monitor trên mock server, hay trên bản deploy (thư mục `eshop-render-deploy`)?
+- [x] D4. Làm cả hai: mock server (tạo từ example của collection) + monitor chạy trên bản deploy Render (`eshop-render-deploy`, nhánh `codex/render-deploy`); nếu Render trục trặc thì monitor chuyển sang mock. Monitor chỉ chạy folder kiểm schema, có request `/healthz` đầu để đánh thức service. Tắt service Render sau khi nộp.
 
 ## P0. Chuẩn bị (BẠN + AI)
 - [ ] (BẠN) Cài/kiểm tra Postman desktop, Node, `npm i -g newman newman-reporter-htmlextra`.
@@ -53,7 +53,8 @@ Mỗi API làm theo thứ tự, mỗi bước một commit:
 - [ ] Test script `pm.test`, kiểm schema bằng `pm.response.to.have.jsonSchema`.
 - [ ] Data-driven: Collection Runner với file CSV/JSON (phân vùng dữ liệu).
 - [ ] Mock server từ example của collection.
-- [ ] Monitor (theo D4).
+- [ ] (BẠN) Deploy Render, (AI) environment `render`.
+- [ ] Monitor trên Render (dự phòng: mock), theo D4.
 - [ ] Newman CLI + reporter htmlextra.
 
 ## P5. CI/CD (GitHub Actions)
