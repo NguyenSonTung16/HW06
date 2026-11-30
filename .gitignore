@@ -1,0 +1,7 @@
+# Tài liệu khóa học (không đưa lên repo public)
+docs/*_En.pdf
+docs/AI-02_Audit_Template.docx
+node_modules/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
