@@ -33,7 +33,9 @@ Tất cả trả `200 {"message":"Profile updated"}`, ví dụ phone `1912345678
 SUT `ttbhanh/eshop-sut` chạy cục bộ (Express + SQLite, cổng 3000), Newman 6.2.3, header `X-Student-Id: 23120399`. Bộ báo cáo trong `reports/A-users-me/` do AI chạy trên Linux (Node 22); ảnh console trong `evidence/` do sinh viên chạy lại trên Windows 11 (Node v24) với backend khởi động mới, kết quả khớp (181 assertion, 25 failed).
 
 ## Bằng chứng
-- `reports/A-users-me/newman.json`, `report.html`, `console.log`; ảnh tổng kết `evidence/A-console-2-tong-ket.png` (181 assertion, 25 failed).
+- `evidence/A-console-4-loi-01-06.png`: Mục 2–6: phone sai định dạng vẫn trả 200 (A-EP-08 đến A-EP-12)
+- `evidence/A-console-5-loi-07-16.png`: Mục 7–13: phone null, name rỗng/số, address mảng, phone BVA (A-EP-13, 14, 15, 17, A-BVA-01, 04, 05)
+- `evidence/A-console-6-loi-17-25.png`: Mục 19–20, 22–25: phone `abc`, phone khoảng trắng, +84, 1000 chữ số, name khoảng trắng
 
 ## Ghi chú
 - A-SCHEMA-04 fail cả status (200 thay vì 400) lẫn schema (thiếu `error`).

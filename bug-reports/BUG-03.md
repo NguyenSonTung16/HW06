@@ -31,7 +31,7 @@ GET trả `{"id":6,"name":"Ten Moi Thu Hai",...,"shipping_address":null,"phone":
 SUT `ttbhanh/eshop-sut` chạy cục bộ (Express + SQLite, cổng 3000), Newman 6.2.3, header `X-Student-Id: 23120399`. Bộ báo cáo trong `reports/A-users-me/` do AI chạy trên Linux (Node 22); ảnh console trong `evidence/` do sinh viên chạy lại trên Windows 11 (Node v24) với backend khởi động mới, kết quả khớp (181 assertion, 25 failed).
 
 ## Bằng chứng
-- `reports/A-users-me/newman.json`, `report.html`, `console.log`; ảnh tổng kết `evidence/A-console-2-tong-ket.png` (181 assertion, 25 failed).
+- `evidence/A-console-4-loi-01-06.png`: Mục 1: A-EP-04, trường không gửi bị null
 
 ## Ghi chú
 - Căn cứ là giả định #4, không phải câu chữ của README. Nếu giảng viên xác nhận PUT là thay thế toàn bộ thì đây không phải bug và case phải sửa.

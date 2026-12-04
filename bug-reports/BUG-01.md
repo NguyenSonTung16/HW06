@@ -37,8 +37,7 @@ Cả ba được sinh viên xác nhận là một bug thật (G7, 04/12/2026) v�
 SUT `ttbhanh/eshop-sut` chạy cục bộ (Express + SQLite, cổng 3000), Newman 6.2.3, header `X-Student-Id: 23120399`. Bộ báo cáo trong `reports/A-users-me/` do AI chạy trên Linux (Node 22); ảnh console trong `evidence/` do sinh viên chạy lại trên Windows 11 (Node v24) với backend khởi động mới, kết quả khớp (181 assertion, 25 failed).
 
 ## Bằng chứng
-- `reports/A-users-me/newman.json`, `reports/A-users-me/report.html`, `reports/A-users-me/console.log`
-- Ảnh console: `evidence/A-console-2-tong-ket.png` (tổng kết 181 assertion, 25 failed). Ba assertion của bug này là mục 14, 15, 16 trong danh sách lỗi (`A-SEC-08/09/10: body khớp`) của `console.log` và `report.html`.
+- `evidence/A-console-5-loi-07-16.png`: Mục 14–16: A-SEC-08/09/10 (role đổi thành admin/Admin)
 
 ## Ghi chú
 - Trong các phản hồi GET ở trên, trường `password` cũng hiện dạng plaintext (liên quan SEC-01, thuộc case A-SEC-17, chưa phân loại).

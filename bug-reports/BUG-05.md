@@ -29,7 +29,7 @@ Phản hồi 200 có `"password":"Fresh1234!"` đúng mật khẩu vừa đăng 
 SUT `ttbhanh/eshop-sut` chạy cục bộ (Express + SQLite, cổng 3000), Newman 6.2.3, header `X-Student-Id: 23120399`. Bộ báo cáo trong `reports/A-users-me/` do AI chạy trên Linux (Node 22); ảnh console trong `evidence/` do sinh viên chạy lại trên Windows 11 (Node v24) với backend khởi động mới, kết quả khớp (181 assertion, 25 failed).
 
 ## Bằng chứng
-- `reports/A-users-me/newman.json`, `report.html`, `console.log`; ảnh tổng kết `evidence/A-console-2-tong-ket.png` (181 assertion, 25 failed).
+- `evidence/A-console-6-loi-17-25.png`: Mục 18: A-SEC-17, hồ sơ chứa password
 
 ## Ghi chú
 - Phát hiện từ phản hồi thật của lần chạy; password trong ví dụ là mật khẩu thử do fixture tạo, không phải mật khẩu thật của ai.
