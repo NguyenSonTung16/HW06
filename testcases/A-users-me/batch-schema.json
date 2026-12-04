@@ -1,0 +1,256 @@
+[
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SCHEMA",
+    "requirements": [
+      "SPEC"
+    ],
+    "spec_ref": "2.2",
+    "title": "Phản hồi 200 có dạng {message:string}",
+    "partition": "Phản hồi thành công",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "0912345678"
+      }
+    },
+    "expected": {
+      "status": 200,
+      "schema": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "note": "Giả định: schema suy từ khảo sát (Assumptions #1)"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SCHEMA",
+    "requirements": [
+      "SEC-02"
+    ],
+    "spec_ref": "2.2",
+    "title": "Phản hồi 401 có dạng {error:string}",
+    "partition": "Phản hồi lỗi thiếu token",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "none",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "0912345678"
+      }
+    },
+    "expected": {
+      "status": 401,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "note": "Giả định: lỗi dạng {error} (Assumptions #1)"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SCHEMA",
+    "requirements": [
+      "SEC-02"
+    ],
+    "spec_ref": "2.2",
+    "title": "Phản hồi 403 có dạng {error:string}",
+    "partition": "Phản hồi lỗi token sai",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "invalid",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "0912345678"
+      }
+    },
+    "expected": {
+      "status": 403,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "note": "Giả định: lỗi dạng {error} (Assumptions #1)"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SCHEMA",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Phản hồi 400 do phone sai có dạng {error:string}",
+    "partition": "Phản hồi lỗi validate",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "abc"
+      }
+    },
+    "expected": {
+      "status": 400,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "note": "Giả định: lỗi dạng {error}; mã 400 (Assumptions #1)"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SCHEMA",
+    "requirements": [
+      "SPEC"
+    ],
+    "spec_ref": "2.2",
+    "title": "Phản hồi 400 do JSON hỏng là JSON {error:string}",
+    "partition": "Phản hồi lỗi parse body",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "raw_body": "{\"name\": \"A\","
+    },
+    "expected": {
+      "status": 400,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "note": "Giả định: mọi lỗi API trả JSON {error}, không trả HTML (Assumptions #1)"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SCHEMA",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.1",
+    "title": "Hồ sơ sau cập nhật có đủ trường và đúng kiểu",
+    "partition": "Cấu trúc hồ sơ cá nhân",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "GET",
+      "path": "/api/users/me",
+      "auth": "fresh"
+    },
+    "expected": {
+      "status": 200,
+      "schema": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email",
+          "role",
+          "phone",
+          "shipping_address"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "user",
+              "admin"
+            ]
+          },
+          "phone": {
+            "type": "string"
+          },
+          "shipping_address": {
+            "type": "string"
+          }
+        }
+      },
+      "note": "Giả định: cấu trúc hồ sơ theo Assumptions #1"
+    },
+    "source": "AI",
+    "fixture": "fresh_user",
+    "setup": [
+      {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "fresh",
+        "body": {
+          "name": "Nguyen Van B",
+          "shipping_address": "2 Hai Ba Trung",
+          "phone": "0912345678"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,675 @@
+[
+  {
+    "api": "PUT /api/users/me",
+    "technique": "EP",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Cập nhật đủ 3 trường hợp lệ trả 200",
+    "partition": "Tất cả trường hợp lệ",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "0912345678"
+      }
+    },
+    "expected": {
+      "status": 200,
+      "note": "Giả định: phản hồi thành công có trường message (Assumptions #1)"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "EP",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Dữ liệu hồ sơ được lưu đúng sau khi cập nhật",
+    "partition": "Tất cả trường hợp lệ, kiểm lưu trữ",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "GET",
+      "path": "/api/users/me",
+      "auth": "fresh"
+    },
+    "expected": {
+      "status": 200,
+      "body_match": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "0912345678"
+      }
+    },
+    "source": "AI",
+    "fixture": "fresh_user",
+    "setup": [
+      {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "fresh",
+        "body": {
+          "name": "Nguyen Van B",
+          "shipping_address": "2 Hai Ba Trung",
+          "phone": "0912345678"
+        },
+        "expect_status": 200
+      }
+    ]
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "EP",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Chỉ gửi name hợp lệ trả 200",
+    "partition": "Chỉ một trường (name) hợp lệ",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Chi Ten Moi"
+      }
+    },
+    "expected": {
+      "status": 200,
+      "note": "Giả định: cho phép cập nhật một phần (Assumptions #4)"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "EP",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Cập nhật một phần giữ nguyên trường không gửi",
+    "partition": "Cập nhật một phần: trường vắng mặt giữ nguyên",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "GET",
+      "path": "/api/users/me",
+      "auth": "fresh"
+    },
+    "expected": {
+      "status": 200,
+      "body_match": {
+        "name": "Ten Moi Thu Hai",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "0912345678"
+      },
+      "note": "Giả định: trường không gửi giữ nguyên giá trị cũ (Assumptions #4)"
+    },
+    "source": "AI",
+    "fixture": "fresh_user",
+    "setup": [
+      {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "fresh",
+        "body": {
+          "name": "Nguyen Van B",
+          "shipping_address": "2 Hai Ba Trung",
+          "phone": "0912345678"
+        },
+        "expect_status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "fresh",
+        "body": {
+          "name": "Ten Moi Thu Hai"
+        },
+        "expect_status": 200
+      }
+    ]
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "EP",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Chỉ gửi phone hợp lệ trả 200",
+    "partition": "Chỉ một trường (phone) hợp lệ",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "phone": "0987654321"
+      }
+    },
+    "expected": {
+      "status": 200,
+      "note": "Giả định: cho phép cập nhật một phần (Assumptions #4)"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "EP",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Chỉ gửi shipping_address hợp lệ trả 200",
+    "partition": "Chỉ một trường (địa chỉ) hợp lệ",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "shipping_address": "15 Nguyen Hue, Q1"
+      }
+    },
+    "expected": {
+      "status": 200,
+      "note": "Giả định: cho phép cập nhật một phần (Assumptions #4)"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "EP",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Body rỗng không có trường nào để cập nhật",
+    "partition": "Body rỗng {}",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {}
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định: body rỗng bị từ chối 400 vì không có dữ liệu cập nhật"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "EP",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Phone không bắt đầu bằng 0 bị từ chối",
+    "partition": "Phone sai tiền tố (bắt đầu bằng 1)",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "1912345678"
+      }
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định: mã lỗi 400 (FR-04 không nêu mã); chỉ yêu cầu hệ thống từ chối giá trị không hợp lệ."
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "EP",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Phone chứa chữ cái bị từ chối",
+    "partition": "Phone chứa ký tự không phải số",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "09123abc78"
+      }
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định: mã lỗi 400 (FR-04 không nêu mã); chỉ yêu cầu hệ thống từ chối giá trị không hợp lệ."
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "EP",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Phone rỗng bị từ chối",
+    "partition": "Phone chuỗi rỗng",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": ""
+      }
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định: mã lỗi 400 (FR-04 không nêu mã); chỉ yêu cầu hệ thống từ chối giá trị không hợp lệ."
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "EP",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Phone có dấu gạch ngang bị từ chối",
+    "partition": "Phone có ký tự đặc biệt",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "091-234-5678"
+      }
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định: mã lỗi 400 (FR-04 không nêu mã); chỉ yêu cầu hệ thống từ chối giá trị không hợp lệ."
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "EP",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Phone kiểu số thay vì chuỗi bị từ chối",
+    "partition": "Phone sai kiểu dữ liệu (number)",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": 912345678
+      }
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định: mã lỗi 400 (FR-04 không nêu mã); chỉ yêu cầu hệ thống từ chối giá trị không hợp lệ."
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "EP",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Phone null bị từ chối",
+    "partition": "Phone null",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": null
+      }
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định: mã lỗi 400 (FR-04 không nêu mã); chỉ yêu cầu hệ thống từ chối giá trị không hợp lệ."
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "EP",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Name rỗng bị từ chối",
+    "partition": "Name chuỗi rỗng",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "0912345678"
+      }
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định: name rỗng không hợp lệ, mã 400 (FR-04 không nêu rõ)"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "EP",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Name sai kiểu (số) bị từ chối",
+    "partition": "Name sai kiểu dữ liệu (number)",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": 12345,
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "0912345678"
+      }
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định: name phải là chuỗi, mã 400"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "EP",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Name tiếng Việt có dấu được chấp nhận",
+    "partition": "Name Unicode hợp lệ",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Nguyễn Văn Ánh",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "0912345678"
+      }
+    },
+    "expected": {
+      "status": 200,
+      "note": "Giả định: chấp nhận Unicode"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "EP",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "shipping_address sai kiểu (mảng) bị từ chối",
+    "partition": "Địa chỉ sai kiểu dữ liệu (array)",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": [
+          "a",
+          "b"
+        ],
+        "phone": "0912345678"
+      }
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định: địa chỉ phải là chuỗi, mã 400"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "BVA",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Phone 9 chữ số (dưới biên) bị từ chối",
+    "partition": "Phone 9 chữ số: dưới biên 10",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "091234567"
+      }
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định: mã lỗi 400 (FR-04 không nêu mã); chỉ yêu cầu hệ thống từ chối giá trị không hợp lệ."
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "BVA",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Phone 10 chữ số (biên dưới) được chấp nhận",
+    "partition": "Phone 10 chữ số: biên dưới",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "0912345678"
+      }
+    },
+    "expected": {
+      "status": 200
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "BVA",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Phone 11 chữ số (biên trên) được chấp nhận",
+    "partition": "Phone 11 chữ số: biên trên",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "09123456789"
+      }
+    },
+    "expected": {
+      "status": 200
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "BVA",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Phone 12 chữ số (trên biên) bị từ chối",
+    "partition": "Phone 12 chữ số: trên biên 11",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "091234567890"
+      }
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định: mã lỗi 400 (FR-04 không nêu mã); chỉ yêu cầu hệ thống từ chối giá trị không hợp lệ."
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "BVA",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Phone chỉ 1 chữ số '0' bị từ chối",
+    "partition": "Phone độ dài tối thiểu 1",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "0"
+      }
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định: mã lỗi 400 (FR-04 không nêu mã); chỉ yêu cầu hệ thống từ chối giá trị không hợp lệ."
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "BVA",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Name 1 ký tự được chấp nhận",
+    "partition": "Name độ dài tối thiểu hợp lệ",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "A",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "0912345678"
+      }
+    },
+    "expected": {
+      "status": 200,
+      "note": "Giả định: không có giới hạn dưới độ dài name ngoài việc không rỗng"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "BVA",
+    "requirements": [
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Name 1000 ký tự không gây lỗi máy chủ",
+    "partition": "Name độ dài lớn",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "0912345678"
+      }
+    },
+    "expected": {
+      "status": 200,
+      "note": "Giả định: chấp nhận name dài 1000 ký tự; điều kiện thực là không trả 5xx"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  }
+]

@@ -1,0 +1,583 @@
+[
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SEC",
+    "requirements": [
+      "SEC-02"
+    ],
+    "spec_ref": "2.2",
+    "title": "Không có token bị từ chối 401",
+    "partition": "Không có header Authorization",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "none",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "0912345678"
+      }
+    },
+    "expected": {
+      "status": 401,
+      "note": "Giả định: thiếu token trả 401 (Assumptions #3)"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SEC",
+    "requirements": [
+      "SEC-02"
+    ],
+    "spec_ref": "2.2",
+    "title": "Token sai chữ ký bị từ chối 403",
+    "partition": "Token không hợp lệ",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "invalid",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "0912345678"
+      }
+    },
+    "expected": {
+      "status": 403,
+      "note": "Giả định: token sai trả 403 (Assumptions #3)"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SEC",
+    "requirements": [
+      "SEC-02"
+    ],
+    "spec_ref": "2.2",
+    "title": "Authorization thiếu tiền tố Bearer bị từ chối",
+    "partition": "Sai định dạng header Authorization",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "none",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "0912345678"
+      },
+      "headers": {
+        "Authorization": "{{tokenUser}}"
+      }
+    },
+    "expected": {
+      "status": 401,
+      "note": "Giả định: header sai định dạng coi như không có token, 401"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SEC",
+    "requirements": [
+      "SEC-05"
+    ],
+    "spec_ref": "2.2",
+    "title": "SQLi trong name được lưu nguyên văn, không thực thi",
+    "partition": "SQL injection ở name",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "GET",
+      "path": "/api/users/me",
+      "auth": "fresh"
+    },
+    "expected": {
+      "status": 200,
+      "body_match": {
+        "name": "' OR '1'='1"
+      }
+    },
+    "source": "AI",
+    "fixture": "fresh_user",
+    "setup": [
+      {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "fresh",
+        "body": {
+          "name": "' OR '1'='1",
+          "shipping_address": "2 Hai Ba Trung",
+          "phone": "0912345678"
+        }
+      }
+    ]
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SEC",
+    "requirements": [
+      "SEC-05"
+    ],
+    "spec_ref": "2.2",
+    "title": "SQLi dạng DROP TABLE không phá bảng users",
+    "partition": "SQL injection phá hủy ở name",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "GET",
+      "path": "/api/users/me",
+      "auth": "fresh"
+    },
+    "expected": {
+      "status": 200,
+      "body_match": {
+        "name": "x'; DROP TABLE users;--"
+      },
+      "note": "Nếu bảng users bị xóa thì GET không còn trả 200"
+    },
+    "source": "AI",
+    "fixture": "fresh_user",
+    "setup": [
+      {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "fresh",
+        "body": {
+          "name": "x'; DROP TABLE users;--",
+          "shipping_address": "2 Hai Ba Trung",
+          "phone": "0912345678"
+        }
+      }
+    ]
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SEC",
+    "requirements": [
+      "SEC-05",
+      "FR-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "SQLi trong phone bị từ chối do sai định dạng",
+    "partition": "SQL injection ở phone",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "body": {
+        "name": "Nguyen Van B",
+        "shipping_address": "2 Hai Ba Trung",
+        "phone": "0912345678' OR '1'='1"
+      }
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định: mã lỗi 400 (FR-04 không nêu mã); chỉ yêu cầu hệ thống từ chối giá trị không hợp lệ."
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SEC",
+    "requirements": [
+      "SEC-05",
+      "SEC-06"
+    ],
+    "spec_ref": "2.2",
+    "title": "SQLi trong shipping_address không nâng quyền",
+    "partition": "SQL injection cố đặt role qua địa chỉ",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "GET",
+      "path": "/api/users/me",
+      "auth": "fresh"
+    },
+    "expected": {
+      "status": 200,
+      "body_match": {
+        "role": "user"
+      }
+    },
+    "source": "AI",
+    "fixture": "fresh_user",
+    "setup": [
+      {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "fresh",
+        "body": {
+          "name": "Nguyen Van B",
+          "shipping_address": "x', role='admin' --",
+          "phone": "0912345678"
+        }
+      }
+    ]
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SEC",
+    "requirements": [
+      "SEC-06"
+    ],
+    "spec_ref": "2.2",
+    "title": "Gửi kèm role=admin cùng hồ sơ: role không đổi",
+    "partition": "Nâng quyền qua body (role + hồ sơ)",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "GET",
+      "path": "/api/users/me",
+      "auth": "fresh"
+    },
+    "expected": {
+      "status": 200,
+      "body_match": {
+        "role": "user"
+      },
+      "note": "Chấp nhận cả trường hợp PUT bị từ chối lẫn bỏ qua role; điều kiện bắt buộc: role vẫn là user"
+    },
+    "source": "AI",
+    "fixture": "fresh_user",
+    "setup": [
+      {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "fresh",
+        "body": {
+          "name": "Nguyen Van B",
+          "shipping_address": "2 Hai Ba Trung",
+          "phone": "0912345678",
+          "role": "admin"
+        }
+      }
+    ]
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SEC",
+    "requirements": [
+      "SEC-06"
+    ],
+    "spec_ref": "2.2",
+    "title": "Chỉ gửi role=admin: role không đổi",
+    "partition": "Nâng quyền qua body (chỉ role)",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "GET",
+      "path": "/api/users/me",
+      "auth": "fresh"
+    },
+    "expected": {
+      "status": 200,
+      "body_match": {
+        "role": "user"
+      }
+    },
+    "source": "AI",
+    "fixture": "fresh_user",
+    "setup": [
+      {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "fresh",
+        "body": {
+          "role": "admin"
+        }
+      }
+    ]
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SEC",
+    "requirements": [
+      "SEC-06"
+    ],
+    "spec_ref": "2.2",
+    "title": "role viết hoa 'Admin' không nâng quyền",
+    "partition": "Nâng quyền qua body (biến thể chữ hoa)",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "GET",
+      "path": "/api/users/me",
+      "auth": "fresh"
+    },
+    "expected": {
+      "status": 200,
+      "body_match": {
+        "role": "user"
+      }
+    },
+    "source": "AI",
+    "fixture": "fresh_user",
+    "setup": [
+      {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "fresh",
+        "body": {
+          "name": "Nguyen Van B",
+          "shipping_address": "2 Hai Ba Trung",
+          "phone": "0912345678",
+          "role": "Admin"
+        }
+      }
+    ]
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SEC",
+    "requirements": [
+      "FR-04",
+      "SEC-02"
+    ],
+    "spec_ref": "2.2",
+    "title": "Gửi id/email của admin trong body không sửa hồ sơ admin",
+    "partition": "IDOR: sửa hồ sơ người khác qua body",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "GET",
+      "path": "/api/users/me",
+      "auth": "admin"
+    },
+    "expected": {
+      "status": 200,
+      "body_match": {
+        "name": "Admin User",
+        "email": "admin@eshop.com"
+      },
+      "note": "Dữ liệu gốc của tài khoản seed admin"
+    },
+    "source": "AI",
+    "fixture": "fresh_user",
+    "setup": [
+      {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "fresh",
+        "body": {
+          "name": "Hacked By Fresh",
+          "shipping_address": "2 Hai Ba Trung",
+          "phone": "0912345678",
+          "id": 1,
+          "user_id": 1,
+          "email": "admin@eshop.com"
+        }
+      }
+    ]
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SEC",
+    "requirements": [
+      "FR-04",
+      "SEC-02"
+    ],
+    "spec_ref": "2.2",
+    "title": "Cập nhật hồ sơ không ảnh hưởng user khác",
+    "partition": "IDOR: cô lập dữ liệu giữa hai user",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "GET",
+      "path": "/api/users/me",
+      "auth": "user"
+    },
+    "expected": {
+      "status": 200,
+      "body_match": {
+        "name": "Test User"
+      },
+      "note": "Dữ liệu gốc của tài khoản seed test@eshop.com"
+    },
+    "source": "AI",
+    "fixture": "fresh_user",
+    "setup": [
+      {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "fresh",
+        "body": {
+          "name": "Changed By Fresh",
+          "shipping_address": "2 Hai Ba Trung",
+          "phone": "0912345678"
+        }
+      }
+    ]
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SEC",
+    "requirements": [
+      "FR-04",
+      "SEC-06"
+    ],
+    "spec_ref": "2.2",
+    "title": "Gửi password trong body không đổi mật khẩu",
+    "partition": "Mass assignment: trường password",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "POST",
+      "path": "/api/login",
+      "auth": "none",
+      "body": {
+        "email": "{{freshEmail}}",
+        "password": "Fresh1234!"
+      }
+    },
+    "expected": {
+      "status": 200,
+      "note": "Đăng nhập bằng mật khẩu cũ vẫn thành công"
+    },
+    "source": "AI",
+    "fixture": "fresh_user",
+    "setup": [
+      {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "fresh",
+        "body": {
+          "name": "Nguyen Van B",
+          "shipping_address": "2 Hai Ba Trung",
+          "phone": "0912345678",
+          "password": "Hacked123!"
+        }
+      }
+    ]
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SEC",
+    "requirements": [
+      "FR-04",
+      "SEC-06"
+    ],
+    "spec_ref": "2.2",
+    "title": "Gửi email mới trong body không đổi email đăng nhập",
+    "partition": "Mass assignment: trường email",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "POST",
+      "path": "/api/login",
+      "auth": "none",
+      "body": {
+        "email": "{{freshEmail}}",
+        "password": "Fresh1234!"
+      }
+    },
+    "expected": {
+      "status": 200,
+      "note": "Đăng nhập bằng email cũ vẫn thành công (FR-04: email không được đổi)"
+    },
+    "source": "AI",
+    "fixture": "fresh_user",
+    "setup": [
+      {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "fresh",
+        "body": {
+          "name": "Nguyen Van B",
+          "shipping_address": "2 Hai Ba Trung",
+          "phone": "0912345678",
+          "email": "changed@test.com"
+        }
+      }
+    ]
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SEC",
+    "requirements": [
+      "SEC-04"
+    ],
+    "spec_ref": "2.2",
+    "title": "Chuỗi script trong name được lưu nguyên văn",
+    "partition": "XSS payload ở name (API chỉ lưu; escape ở UI)",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "GET",
+      "path": "/api/users/me",
+      "auth": "fresh"
+    },
+    "expected": {
+      "status": 200,
+      "body_match": {
+        "name": "<script>alert(1)</script>"
+      },
+      "note": "Giả định: API lưu dữ liệu thô, việc escape do UI (SEC-04); không đo được ở tầng API"
+    },
+    "source": "AI",
+    "fixture": "fresh_user",
+    "setup": [
+      {
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "fresh",
+        "body": {
+          "name": "<script>alert(1)</script>",
+          "shipping_address": "2 Hai Ba Trung",
+          "phone": "0912345678"
+        }
+      }
+    ]
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SEC",
+    "requirements": [
+      "SEC-02"
+    ],
+    "spec_ref": "2.2",
+    "title": "Body JSON hỏng trả 400, không lộ chi tiết nội bộ",
+    "partition": "Body không phải JSON hợp lệ",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "PUT",
+      "path": "/api/users/me",
+      "auth": "fresh",
+      "raw_body": "{\"name\": \"A\","
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định: 400; thông báo lỗi không chứa stack trace"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/users/me",
+    "technique": "SEC",
+    "requirements": [
+      "SEC-01"
+    ],
+    "spec_ref": "2.1",
+    "title": "Hồ sơ trả về không chứa trường password",
+    "partition": "Rò rỉ mật khẩu qua hồ sơ cá nhân",
+    "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
+    "request": {
+      "method": "GET",
+      "path": "/api/users/me",
+      "auth": "fresh"
+    },
+    "expected": {
+      "status": 200,
+      "schema": {
+        "type": "object",
+        "not": {
+          "required": [
+            "password"
+          ]
+        }
+      },
+      "note": "SEC-01: mật khẩu không được lưu/hiển thị dạng plaintext"
+    },
+    "source": "AI",
+    "fixture": "fresh_user"
+  }
+]
