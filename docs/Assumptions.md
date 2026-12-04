@@ -5,8 +5,8 @@
 | # | Giả định | Nguồn / lý do | Áp dụng |
 |---|---|---|---|
 | 1 | Hình dạng phản hồi thành công và lỗi (ví dụ `{"message":...}`, `{"error":...}`) là schema "giả định" suy từ khảo sát; chỗ đã có quy định trong spec/README thì kiểm theo quy định, không theo hành vi quan sát | Spec không có schema phản hồi | A, B, C (nhóm SCHEMA); ngoại lệ lỗi parse JSON: xem #13 |
-| 2 | Máy trạng thái FR-10: pending → confirmed → shipping → delivered; hủy ở pending/confirmed; delivered và canceled là cuối. Admin hủy đơn shipping cũng coi là không hợp lệ | README FR-10 (chỉ nói rõ cho user; phần admin là suy ra) | B, C (nhóm ST) |
-| 3 | User thường gọi API admin → 403; thiếu token → 401; token sai → 403 | Quy ước HTTP; spec không nêu | C (nhóm SEC), mọi API (thiếu token) |
+| 2 | Máy trạng thái FR-10: pending → confirmed → shipping → delivered; hủy ở pending/confirmed; delivered và canceled là cuối. Admin hủy đơn shipping cũng coi là không hợp lệ | README FR-10 (chỉ nói rõ cho user; phần admin là suy ra) | B, C (nhóm ST) | *(Sinh viên xác nhận 04/12/2026.)*
+| 3 | User thường gọi API admin → 403; thiếu token → 401; token sai → 403 | Quy ước HTTP; spec không nêu | C (nhóm SEC), mọi API (thiếu token) | *(Sinh viên xác nhận 04/12/2026.)*
 | 4 | `PUT /api/users/me` cập nhật một phần: trường không gửi giữ nguyên giá trị cũ; `role` và email không đổi được qua API này | README FR-04 (role, email), phần "giữ nguyên" là giả định | A (nhóm EP, SEC) |
 | 5 | Phone vi phạm FR-04 (không bắt đầu bằng 0, có ký tự khác chữ số, rỗng, `null`, kiểu số, độ dài ngoài 10–11) bị từ chối với status 400 | FR-04 nêu điều kiện hợp lệ nhưng không nêu mã lỗi; 400 là mã quy ước cho dữ liệu sai | A (EP, BVA) |
 | 6 | Phản hồi lỗi 400 là JSON `{"error": string}`. Chỉ áp dụng cho case có kiểm body/schema | Quy ước; spec không có schema lỗi (cụ thể hóa #1) | A (SCHEMA, SEC-16) |
