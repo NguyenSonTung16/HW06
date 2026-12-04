@@ -145,7 +145,13 @@
             }
         ],
         "id": "A-EP-04",
-        "ai_verdict": "VALID"
+        "ai_verdict": "VALID",
+        "known_bug": "BUG-03",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -259,7 +265,13 @@
         "ai_verdict": "INCOMPLETE",
         "reason": "FR-04 quy định phone phải bắt đầu bằng 0, nhưng không quy định status 400 cho dữ liệu sai.",
         "fix": "Giữ kiểm tra từ chối theo FR-04; ghi status cụ thể thành giả định có số trước khi chốt.",
-        "resolution": "fixed"
+        "resolution": "fixed",
+        "known_bug": "BUG-02",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -291,7 +303,13 @@
         "ai_verdict": "INCOMPLETE",
         "reason": "FR-04 quy định phone 10–11 chữ số; status 400 là chi tiết chưa được quy định.",
         "fix": "Ghi status lỗi giả định có số trong Assumptions.md hoặc chỉ kiểm tra dữ liệu không được chấp nhận.",
-        "resolution": "fixed"
+        "resolution": "fixed",
+        "known_bug": "BUG-02",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -323,7 +341,13 @@
         "ai_verdict": "INCOMPLETE",
         "reason": "FR-04 không nói rõ phone rỗng phải bị từ chối hay mã lỗi nào được trả.",
         "fix": "Chốt quy tắc phone rỗng và status lỗi thành giả định có số; cập nhật expected theo đó.",
-        "resolution": "fixed"
+        "resolution": "fixed",
+        "known_bug": "BUG-02",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -355,7 +379,13 @@
         "ai_verdict": "INCOMPLETE",
         "reason": "FR-04 yêu cầu 10–11 chữ số nhưng không quy định status 400 cụ thể.",
         "fix": "Ghi status lỗi thành giả định có số hoặc chỉ khẳng định phone không hợp lệ bị từ chối.",
-        "resolution": "fixed"
+        "resolution": "fixed",
+        "known_bug": "BUG-02",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -387,7 +417,13 @@
         "ai_verdict": "INCOMPLETE",
         "reason": "README quy định định dạng phone nhưng không nói kiểu JSON number phải nhận status 400.",
         "fix": "Ghi rõ kiểu JSON được chấp nhận và mã lỗi dự kiến thành giả định có số.",
-        "resolution": "fixed"
+        "resolution": "fixed",
+        "known_bug": "BUG-02",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -419,7 +455,13 @@
         "ai_verdict": "INCOMPLETE",
         "reason": "Spec/README không định nghĩa phone=null và status xử lý của nó.",
         "fix": "Chốt nullability của phone và status lỗi thành giả định có số.",
-        "resolution": "fixed"
+        "resolution": "fixed",
+        "known_bug": "BUG-02",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -451,7 +493,13 @@
         "ai_verdict": "INCOMPLETE",
         "reason": "Spec/README không quy định name rỗng là không hợp lệ; expected 400 tự thêm validation.",
         "fix": "Bổ sung quy tắc name không rỗng vào oracle/giả định có số, hoặc bỏ kết luận 400.",
-        "resolution": "fixed"
+        "resolution": "fixed",
+        "known_bug": "BUG-02",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -483,7 +531,13 @@
         "ai_verdict": "INCOMPLETE",
         "reason": "Spec không xác định kiểu/validation của name; expected 400 là quy tắc tự suy ra.",
         "fix": "Ghi kiểu name và status lỗi thành giả định có số trước khi coi đây là oracle.",
-        "resolution": "fixed"
+        "resolution": "fixed",
+        "known_bug": "BUG-02",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -550,7 +604,13 @@
         "ai_verdict": "INCOMPLETE",
         "reason": "Spec nêu shipping_address trong body nhưng không quy định xử lý array hay status 400.",
         "fix": "Ghi schema kiểu và status lỗi thành giả định có số.",
-        "resolution": "fixed"
+        "resolution": "fixed",
+        "known_bug": "BUG-02",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -582,7 +642,13 @@
         "ai_verdict": "INCOMPLETE",
         "reason": "Phone 9 chữ số vi phạm FR-04, nhưng FR-04 không quy định status 400.",
         "fix": "Giữ kỳ vọng bị từ chối; status cụ thể cần được ghi thành giả định có số.",
-        "resolution": "fixed"
+        "resolution": "fixed",
+        "known_bug": "BUG-02",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -670,7 +736,13 @@
         "ai_verdict": "INCOMPLETE",
         "reason": "Phone 12 chữ số vi phạm FR-04; mã lỗi 400 không được FR-04 quy định.",
         "fix": "Giữ kỳ vọng bị từ chối; ghi status cụ thể thành giả định có số.",
-        "resolution": "fixed"
+        "resolution": "fixed",
+        "known_bug": "BUG-02",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -702,7 +774,13 @@
         "ai_verdict": "INCOMPLETE",
         "reason": "Phone \"0\" vi phạm độ dài FR-04 nhưng status 400 vẫn là chi tiết chưa quy định.",
         "fix": "Giữ kỳ vọng bị từ chối; ghi status cụ thể thành giả định có số.",
-        "resolution": "fixed"
+        "resolution": "fixed",
+        "known_bug": "BUG-02",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -1390,7 +1468,13 @@
         "ai_verdict": "INCOMPLETE",
         "reason": "Spec/README không nêu status cho JSON hỏng hay quy tắc không lộ stack trace tại API này.",
         "fix": "Ghi status và yêu cầu lỗi không tiết lộ nội bộ thành giả định có số, hoặc giới hạn oracle theo yêu cầu bảo mật đã dẫn.",
-        "resolution": "fixed"
+        "resolution": "fixed",
+        "known_bug": "BUG-04",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -1422,7 +1506,13 @@
         "source": "AI",
         "fixture": "fresh_user",
         "id": "A-SEC-17",
-        "ai_verdict": "VALID"
+        "ai_verdict": "VALID",
+        "known_bug": "BUG-05",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -1582,7 +1672,13 @@
         "source": "AI",
         "fixture": "fresh_user",
         "id": "A-SCHEMA-04",
-        "ai_verdict": "VALID"
+        "ai_verdict": "VALID",
+        "known_bug": "BUG-02",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -1621,7 +1717,13 @@
         "ai_verdict": "INVALID",
         "reason": "Expected yêu cầu JSON {error:string}, trong khi oracle khảo sát ghi JSON hỏng trả HTML có stack trace; Assumptions #1 yêu cầu suy schema từ khảo sát.",
         "fix": "Sửa giả định/schema cho JSON hỏng nhất quán với oracle đã chốt, hoặc tạo giả định mới được phê duyệt và trỏ đúng số; không giữ schema đang mâu thuẫn.",
-        "resolution": "fixed"
+        "resolution": "fixed",
+        "known_bug": "BUG-04",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -1718,7 +1820,13 @@
         "why_ai_missed": "Prompt EP trước đó có phone rỗng, chữ cái và dấu gạch ngang nhưng không tách khoảng trắng đầu/cuối thành phân vùng riêng.",
         "ai_verdict": "VALID",
         "fixture": "fresh_user",
-        "id": "A-EP-18"
+        "id": "A-EP-18",
+        "known_bug": "BUG-02",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -1745,7 +1853,13 @@
         "why_ai_missed": "Bộ trước chỉ kiểm tiền tố sai bằng chữ số 1, chưa thử cách viết số điện thoại quốc tế +84.",
         "ai_verdict": "VALID",
         "fixture": "fresh_user",
-        "id": "A-EP-19"
+        "id": "A-EP-19",
+        "known_bug": "BUG-02",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -1772,7 +1886,13 @@
         "why_ai_missed": "BVA trước chỉ kiểm ngay điểm 12 chữ số; chưa kiểm input cực dài để bao phủ độ dài bất thường.",
         "ai_verdict": "VALID",
         "fixture": "fresh_user",
-        "id": "A-BVA-08"
+        "id": "A-BVA-08",
+        "known_bug": "BUG-02",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -1800,7 +1920,13 @@
         "why_ai_missed": "Case name rỗng hiện có chỉ dùng chuỗi rỗng; prompt không yêu cầu phân biệt whitespace-only với dữ liệu có nội dung.",
         "ai_verdict": "VALID",
         "fixture": "fresh_user",
-        "id": "A-EP-20"
+        "id": "A-EP-20",
+        "known_bug": "BUG-02",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",

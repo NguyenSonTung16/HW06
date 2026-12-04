@@ -34,7 +34,7 @@ Cả ba được sinh viên xác nhận là một bug thật (G7, 04/12/2026) v�
 - Ví dụ A-SEC-09, lần chạy ngày 04/12/2026: GET trả `{"id":35,"name":null,...,"role":"admin",...}`.
 
 ## Môi trường
-SUT `ttbhanh/eshop-sut` chạy cục bộ (Express + SQLite, cổng 3000), Windows 11, Node.js v24, Newman 6.2.3. Header `X-Student-Id: 23120399`.
+SUT `ttbhanh/eshop-sut` chạy cục bộ (Express + SQLite, cổng 3000), Newman 6.2.3, header `X-Student-Id: 23120399`. Bộ báo cáo trong `reports/A-users-me/` do AI chạy trên Linux (Node 22); ảnh console trong `evidence/` do sinh viên chạy lại trên Windows 11 (Node v24) với backend khởi động mới, kết quả khớp (181 assertion, 25 failed).
 
 ## Bằng chứng
 - `reports/A-users-me/newman.json`, `reports/A-users-me/report.html`, `reports/A-users-me/console.log`
