@@ -38,3 +38,5 @@ SUT `ttbhanh/eshop-sut` chạy cục bộ (Express + SQLite, cổng 3000), Newma
 
 ## Ghi chú
 - Không ghi mã GitHub Issue cho đến khi issue được đăng.
+
+- GitHub Issue: https://github.com/NguyenSonTung16/HW06/issues/7 (đăng ngày 04/12/2026, kèm ảnh console).
