@@ -1,0 +1,39 @@
+[
+  {
+    "api": "PUT /api/orders/:id/cancel",
+    "technique": "SEC",
+    "requirements": [
+      "SEC-01"
+    ],
+    "spec_ref": "4.6",
+    "title": "Token sai trả 403",
+    "request": {
+      "method": "PUT",
+      "path": "/api/orders/1/cancel",
+      "auth": "invalid"
+    },
+    "expected": {
+      "status": 403
+    },
+    "source": "AI",
+    "id": "B-EP-01"
+  },
+  {
+    "api": "PUT /api/orders/:id/cancel",
+    "technique": "EP",
+    "requirements": [
+      "FR-10"
+    ],
+    "spec_ref": "4.6",
+    "title": "trùng ý với case trên (cùng request)",
+    "request": {
+      "method": "PUT",
+      "path": "/api/orders/999999/cancel",
+      "auth": "user"
+    },
+    "expected": {
+      "status": 404
+    },
+    "source": "AI"
+  }
+]

@@ -5,3 +5,4 @@ node_modules/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
+_to_delete/

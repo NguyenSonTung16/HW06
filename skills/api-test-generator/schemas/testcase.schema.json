@@ -3,55 +3,243 @@
   "title": "ApiTestCase",
   "description": "Một test case API. Mỗi file testcases/<api>/*.json là một mảng các đối tượng này.",
   "type": "object",
-  "required": ["id", "api", "technique", "title", "request", "expected", "source"],
+  "required": [
+    "id",
+    "api",
+    "technique",
+    "title",
+    "requirements",
+    "spec_ref",
+    "request",
+    "expected",
+    "source"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": { "type": "string", "pattern": "^[A-C]-[A-Z]{2,4}-\\d{2,3}$", "description": "Ví dụ A-EP-01, B-ST-05, C-SEC-12" },
-    "api": { "type": "string", "pattern": "^(GET|POST|PUT|DELETE|PATCH) /\\S+$", "description": "Ví dụ 'PUT /api/users/me'" },
-    "technique": { "enum": ["EP", "BVA", "ST", "SEC", "SCHEMA", "OTHER"], "description": "EP=phân vùng tương đương, BVA=giá trị biên, ST=chuyển trạng thái, SEC=bảo mật, SCHEMA=kiểm schema" },
-    "requirement": { "type": "string", "description": "Mã yêu cầu liên quan, ví dụ FR-04, FR-10, SEC-03" },
-    "title": { "type": "string", "minLength": 5 },
-    "partition": { "type": "string", "description": "Phân vùng/biên/chuyển trạng thái đang kiểm" },
-    "precondition": { "type": "string", "description": "Mô tả điều kiện tiên quyết bằng lời" },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-C]-[A-Z]{2,6}-\\d{2,3}$",
+      "description": "Do script merge-testcases.mjs cấp: <chữ cái API>-<kỹ thuật>-<số>, ví dụ B-ST-05. AI không tự đặt id."
+    },
+    "api": {
+      "type": "string",
+      "pattern": "^(GET|POST|PUT|DELETE|PATCH) /\\S+$",
+      "description": "Ví dụ 'PUT /api/users/me'"
+    },
+    "technique": {
+      "enum": [
+        "EP",
+        "BVA",
+        "ST",
+        "SEC",
+        "SCHEMA",
+        "OTHER"
+      ],
+      "description": "EP=phân vùng tương đương, BVA=giá trị biên, ST=chuyển trạng thái, SEC=bảo mật, SCHEMA=kiểm schema"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5
+    },
+    "partition": {
+      "type": "string",
+      "description": "Phân vùng/biên/chuyển trạng thái đang kiểm"
+    },
+    "precondition": {
+      "type": "string",
+      "description": "Mô tả điều kiện tiên quyết bằng lời"
+    },
     "setup": {
       "type": "array",
       "description": "Các request chuẩn bị chạy trước case (tạo đơn, đổi trạng thái...). Có thể lưu giá trị vào biến collection qua 'save'.",
-      "items": { "$ref": "#/definitions/step" }
-    },
-    "request": { "$ref": "#/definitions/step" },
-    "expected": {
-      "type": "object",
-      "required": ["status"],
-      "additionalProperties": false,
-      "properties": {
-        "status": { "type": "integer", "minimum": 100, "maximum": 599 },
-        "body_match": { "type": "object", "description": "Các cặp khóa/giá trị phải có trong body JSON (so khớp bằng nhau)" },
-        "schema": { "type": "object", "description": "JSON Schema (draft-07) của body phản hồi" },
-        "note": { "type": "string" }
+      "items": {
+        "$ref": "#/definitions/step"
       }
     },
-    "ai_verdict": { "enum": ["VALID", "INVALID", "INCOMPLETE", null], "description": "Kết quả audit do SINH VIÊN gắn; AI không tự gán" },
-    "reason": { "type": "string", "description": "Lý do của verdict" },
-    "fix": { "type": "string", "description": "Bản sửa cho case INVALID/INCOMPLETE" },
-    "source": { "enum": ["AI", "SV"], "description": "AI = do AI sinh; SV = sinh viên bổ sung" },
-    "why_ai_missed": { "type": "string", "description": "Chỉ dùng cho source=SV: vì sao AI bỏ sót" },
-    "known_bug": { "type": "string", "pattern": "^BUG-\\d+$", "description": "Nếu case dự kiến FAIL do bug đã biết; case này vào folder known-bugs, không chạy trong CI" }
+    "request": {
+      "$ref": "#/definitions/step"
+    },
+    "expected": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 599
+        },
+        "body_match": {
+          "type": "object",
+          "description": "Các cặp khóa/giá trị phải có trong body JSON (so khớp bằng nhau)"
+        },
+        "schema": {
+          "type": "object",
+          "description": "JSON Schema (draft-07) của body phản hồi"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "ai_verdict": {
+      "enum": [
+        "VALID",
+        "INVALID",
+        "INCOMPLETE",
+        null
+      ],
+      "description": "Do NGƯỜI gắn ở G3 (audit); AI không tự gán"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Lý do của verdict"
+    },
+    "fix": {
+      "type": "string",
+      "description": "Bản sửa cho case INVALID/INCOMPLETE"
+    },
+    "source": {
+      "enum": [
+        "AI",
+        "SV"
+      ],
+      "description": "AI = do AI sinh; SV = sinh viên bổ sung"
+    },
+    "why_ai_missed": {
+      "type": "string",
+      "description": "Chỉ dùng cho source=SV: vì sao AI bỏ sót"
+    },
+    "known_bug": {
+      "type": "string",
+      "pattern": "^BUG-\\d+$",
+      "description": "Chỉ NGƯỜI gắn, sau khi chạy Newman (G6) và xác nhận test fail do bug thật của SUT. Case nằm trong folder known-bugs, CI không chạy."
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(FR-\\d{2}|SEC-\\d{2}|SPEC)$"
+      },
+      "description": "Truy vết: mã FR/SEC trong README mà case kiểm; 'SPEC' nếu chỉ dựa vào api_specification.md. Kỹ thuật SEC phải có SEC-xx; ST phải có FR-10."
+    },
+    "spec_ref": {
+      "type": "string",
+      "pattern": "^\\d+(\\.\\d+)?$",
+      "description": "Mục trong api_specification.md, ví dụ '2.2', '4.6', '6.2'"
+    },
+    "fixture": {
+      "enum": [
+        "fresh_user"
+      ],
+      "description": "fresh_user: collection tự đăng ký + đăng nhập một user mới cho case này (token {{tokenFresh}}, dùng auth 'fresh'), để case không phụ thuộc/làm hỏng dữ liệu của user seed"
+    },
+    "teardown": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/step"
+      },
+      "description": "Các bước khôi phục chạy SAU case (ví dụ trả hồ sơ/role về cũ). Dùng khi case sửa dữ liệu dùng chung."
+    },
+    "resolution": {
+      "enum": [
+        "fixed",
+        "removed"
+      ],
+      "description": "Cách xử lý case có ai_verdict INVALID/INCOMPLETE: fixed = đã sửa request/expected theo 'fix'; removed = loại khỏi bộ chạy (vẫn giữ trong file để báo cáo audit). Bắt buộc khi verdict khác VALID."
+    },
+    "bug_triage": {
+      "type": "object",
+      "required": [
+        "by",
+        "on",
+        "run_result"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "const": "SV"
+        },
+        "on": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "run_result": {
+          "const": "fail"
+        }
+      },
+      "description": "Dấu vết phân loại bug: người xác nhận, ngày, và kết quả chạy lúc đó"
+    }
   },
   "definitions": {
     "step": {
       "type": "object",
-      "required": ["method", "path"],
+      "required": [
+        "method",
+        "path"
+      ],
       "additionalProperties": false,
       "properties": {
-        "method": { "enum": ["GET", "POST", "PUT", "DELETE", "PATCH"] },
-        "path": { "type": "string", "pattern": "^/", "description": "Có thể chứa biến Postman, ví dụ /api/orders/{{orderId}}/cancel" },
-        "auth": { "enum": ["none", "user", "admin", "invalid", "forged_admin"], "default": "user" },
-        "headers": { "type": "object", "additionalProperties": { "type": "string" } },
+        "method": {
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "DELETE",
+            "PATCH"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/",
+          "description": "Có thể chứa biến Postman, ví dụ /api/orders/{{orderId}}/cancel"
+        },
+        "auth": {
+          "enum": [
+            "none",
+            "user",
+            "admin",
+            "invalid",
+            "forged_admin",
+            "fresh"
+          ],
+          "default": "user"
+        },
+        "headers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
         "body": {},
-        "raw_body": { "type": "string", "description": "Body thô (ví dụ JSON hỏng); ưu tiên hơn 'body'" },
-        "save": { "type": "object", "additionalProperties": { "type": "string" }, "description": "{ tênBiến: 'đường.dẫn.trong.body' }, ví dụ { \"orderId\": \"orderId\" }" },
-        "expect_status": { "type": "integer", "description": "Chỉ dùng trong setup: mã trạng thái mà bước chuẩn bị phải trả về" }
+        "raw_body": {
+          "type": "string",
+          "description": "Body thô (ví dụ JSON hỏng); ưu tiên hơn 'body'"
+        },
+        "save": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "{ tênBiến: 'đường.dẫn.trong.body' }, ví dụ { \"orderId\": \"orderId\" }"
+        },
+        "expect_status": {
+          "type": "integer",
+          "description": "Chỉ dùng trong setup: mã trạng thái mà bước chuẩn bị phải trả về"
+        }
       }
     }
+  },
+  "dependencies": {
+    "known_bug": [
+      "bug_triage"
+    ],
+    "bug_triage": [
+      "known_bug"
+    ]
   }
 }

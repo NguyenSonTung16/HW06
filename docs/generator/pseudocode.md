@@ -14,49 +14,54 @@ endpoints = parse_spec(spec_md)            # mỗi endpoint: method, path, auth,
 
 FOR api IN chosen_apis:
     ep    = endpoints[api]
-    rules = rules_relevant_to(ep, rules_md)           # FR/SEC liên quan, người chọn đoạn dán vào prompt
-    cases = []
+    rules = rules_relevant_to(ep, rules_md)           # AI tự đọc README, chọn FR/SEC liên quan
+    letter = next_letter()                            # A, B, C
 
-    # G1 – sinh bằng AI, MỖI KỸ THUẬT MỘT PROMPT
+    # G1 – sinh bằng AI, MỖI KỸ THUẬT MỘT LƯỢT RIÊNG (không đặt id)
+    batches = []
     FOR technique IN [EP_BVA, ST (nếu API liên quan đơn hàng), SEC, SCHEMA]:
-        prompt = PROMPT_TEMPLATE[technique](ep, rules, testcase_schema)
-        batch  = ask_ai(prompt)                       # trả về mảng JSON
-        cases += batch
+        batches += generate(technique, ep, rules, testcase_schema)   # theo references/generation-guide.md
 
-    # G2 – kiểm tự động (script)
-    REPEAT
-        errors = validate(cases, min_cases = 35)      # schema, id trùng, đủ số lượng
-        IF errors: cases = ask_ai(fix_prompt(cases, errors))
-    UNTIL errors is empty
+    # G2 – gộp + cấp id + kiểm (script)
+    cases = merge(batches, letter)                    # cấp id <letter>-<kỹ thuật>-<nn>, bỏ case trùng
+    WHILE validate(cases, per_api: total>=35, per_technique, traceability) has errors:
+        cases = merge(generate(missing_technique, ...), base = cases)
+        # không độn case trùng ý
 
-    # G3 – audit (NGƯỜI quyết định)
+    # G3 – audit (NGƯỜI quyết định; AI không gán verdict)
     FOR c IN cases:
         c.ai_verdict = human_decide(c)                # VALID | INVALID | INCOMPLETE
         IF c.ai_verdict != VALID: c.reason, c.fix = human_write(c)
-        # case INVALID/INCOMPLETE được sửa hoặc loại, rồi chạy lại G2
+    REPEAT
+        FOR c IN cases WHERE c.ai_verdict != VALID:
+            IF human says "sửa": AI applies c.fix; c.resolution = "fixed"  (người xem diff)
+            IF human says "loại": c.resolution = "removed"                 (bỏ khỏi collection + ngưỡng)
+        IF per_api thresholds broken: cases = merge(generate(missing_technique), base = cases)  # case mới phải audit
+    UNTIL every active case has verdict AND every non-VALID case has resolution
 
     # G4 – bổ sung (NGƯỜI)
-    extra = human_write_cases(min = 5, source = "SV")   # ưu tiên bảo mật, chuyển trạng thái
-    FOR e IN extra: e.why_ai_missed = human_explain(e)
-    cases += extra
-    ASSERT validate(cases, min_cases = 35, sv_min = 5) is empty
+    extra = human_write_cases(min = 5, source = "SV", why_ai_missed = human_explain)
+    cases = merge([extra], base = cases)
+    ASSERT validate(cases, per_api thresholds, sv_min = 5) is empty
 
-    save(cases → testcases/<api>/<name>.json)
+    save(cases → testcases/<api>/generated.json)
 
-# G5 – sinh collection (script)
+# G5 – sinh collection (script, BỊ CHẶN nếu audit chưa xong)
 collection = build_collection(all_cases, student_id)
-    # mỗi request: header X-Student-Id = {{studentId}}
-    # pre-request cấp token user/admin/forged, console.log("X-Student-Id: ...")
-    # case có setup → thêm request chuẩn bị (checkout, admin đổi trạng thái) trước case
-    # test script: kiểm status, body_match, schema
-    # case known_bug → folder "known-bugs"
+    # từ chối build nếu còn case hiệu lực chưa audit / INVALID chưa có resolution
+    # bỏ case removed; mỗi request có X-Student-Id; pre-request in console + cấp token user/admin/forged
+    # fixture fresh_user → register + login user mới; setup → request chuẩn bị; teardown → khôi phục sau case
+    # test script: kiểm status, body_match, schema; known_bug → folder "known-bugs"
+rerun_check(collection)            # Newman chạy 2 lần liên tiếp trên cùng backend; case đổi kết quả → thêm setup/fresh_user/teardown, build lại
 
 # G6 – chạy (NGƯỜI chạy và chụp bằng chứng)
-run  newman collection.json -e env.json -r cli,htmlextra
-FOR failing test IN report:
-    IF failing test là bug thật  → viết bug report + GitHub Issue
-    ELSE (oracle sai / case sai) → quay lại G3, sửa case
+run  newman collection.json -e env.json -r cli,htmlextra,json
 
-# G7 – xuất Excel (script)
-export_excel(all_cases) → testcases.xlsx          # sheet TestCases + Summary
-```
+# G7 – phân loại bug rồi xuất Excel
+FOR failing test IN report:
+    AI proposes: real bug | wrong oracle/case
+    IF human confirms real bug:
+        create BUG-xx report + GitHub Issue
+        c.known_bug = BUG-xx; c.bug_triage = {by: SV, on: date, run_result: fail}   # chỉ theo chỉ thị của người
+    ELSE: back to G3 (sửa oracle/case)
+export_excel(all_cases, newman_json) → testcases.xlsx   # TestCases (có kết quả chạy + phân loại), Summary, Traceability

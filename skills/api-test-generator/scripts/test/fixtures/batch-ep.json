@@ -1,0 +1,38 @@
+[
+  {
+    "api": "PUT /api/orders/:id/cancel",
+    "technique": "EP",
+    "requirements": [
+      "FR-10"
+    ],
+    "spec_ref": "4.6",
+    "title": "id đơn không tồn tại trả 404",
+    "request": {
+      "method": "PUT",
+      "path": "/api/orders/999999/cancel",
+      "auth": "user"
+    },
+    "expected": {
+      "status": 404
+    },
+    "source": "AI"
+  },
+  {
+    "api": "PUT /api/orders/:id/cancel",
+    "technique": "EP",
+    "requirements": [
+      "FR-10"
+    ],
+    "spec_ref": "4.6",
+    "title": "id đơn không phải số trả 404",
+    "request": {
+      "method": "PUT",
+      "path": "/api/orders/abc/cancel",
+      "auth": "user"
+    },
+    "expected": {
+      "status": 404
+    },
+    "source": "AI"
+  }
+]

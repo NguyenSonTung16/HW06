@@ -7,16 +7,17 @@ Sơ đồ phải do **bạn tự vẽ** (draw.io / Excalidraw), lưu `docs/gener
 2. **parse-spec** (script) → `endpoints.json`.
 3. **Sinh bằng AI**, vẽ thành 4 hộp song song hoặc nối tiếp, mỗi hộp một prompt: EP/BVA, Chuyển trạng thái, Bảo mật, Schema. Ghi chú: "không gộp một prompt chung".
 4. **Test case JSON trung gian** (theo `testcase.schema.json`).
-5. **validate** (script): vòng lặp quay lại AI nếu có lỗi.
-6. **Human audit**: gắn VALID / INVALID / INCOMPLETE + lý do + bản sửa; nhánh INVALID/INCOMPLETE quay lại sửa.
+5. **merge + validate** (script): cấp id tự động, bỏ case trùng, kiểm ngưỡng cho TỪNG API và từng kỹ thuật, kiểm truy vết FR/SEC; vòng lặp quay lại AI sinh bổ sung nếu thiếu.
+6. **Human audit**: gắn VALID / INVALID / INCOMPLETE + lý do + bản sửa; nhánh INVALID/INCOMPLETE: người chọn "sửa" (AI áp dụng fix) hoặc "loại"; thiếu ngưỡng thì sinh bổ sung và audit lại. **Cổng chặn**: chưa audit xong thì không build collection.
 7. **Human bổ sung** ≥ 5 case + giải thích vì sao AI sót.
-8. **build-collection** (script) → Postman collection + environment.
+8. **build-collection** (script, có cổng audit) → Postman collection + environment; sau đó **rerun-check** (Newman 2 lần trên cùng backend, kiểm case độc lập dữ liệu).
 9. **Newman run** → báo cáo (cli/htmlextra) + console `X-Student-Id`.
-10. **export-excel** (script) → testcases.xlsx.
+10. **Phân loại bug** (người xác nhận; sau đó mới đặt known_bug) rồi **export-excel** (script, lấy thêm kết quả Newman) → testcases.xlsx (TestCases, Summary, Traceability).
 11. **Đầu ra**: collection, Excel, báo cáo, và rẽ nhánh: test fail → bug report/Issue hoặc quay lại audit nếu oracle sai.
 
 ## Nên đánh dấu trên sơ đồ
 - Màu/nhãn khác nhau cho bước **AI**, **script**, **người**.
+- Ranh giới "AI làm" / "người làm": audit, bổ sung, chạy Newman, xác nhận bug là của người.
 - Mũi tên "oracle lấy từ spec/README" (không lấy từ hành vi hệ thống).
 - Chỗ CI (GitHub Actions) chạy lại từ collection + env, bỏ folder `known-bugs`.
 

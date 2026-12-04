@@ -27,7 +27,7 @@ Mỗi bước kết thúc bằng một commit (đề mục 12). Tác giả commi
 - [ ] (BẠN) **Tự vẽ sơ đồ thiết kế** (draw.io/Excalidraw), lưu `docs/generator/diagram.png` + file nguồn. AI chỉ được góp ý, không vẽ.
   Các quyết định thiết kế bạn cần chốt trên sơ đồ: đầu vào (spec md + README FR/SEC), bước tách endpoint, bước sinh theo từng kỹ thuật (EP/BVA → state transition → security → schema), định dạng test case trung gian (JSON), bước human review (VALID/INVALID/INCOMPLETE), đầu ra (Postman collection, Excel), bước chạy thử Newman.
 - [~] (CHUNG) `docs/generator/pseudocode.md` (hoặc `.py`) khớp sơ đồ. — bản nháp đã có, chờ khớp sơ đồ bạn vẽ; thêm `docs/generator/design-decisions.md`, `docs/Assumptions.md`
-- [x] (AI) `skills/api-test-generator/` (12 test tự động pass; đã chạy thử với Newman trên SUT):
+- [x] (AI) `skills/api-test-generator/` (23 test tự động pass; đã chạy thử với Newman trên SUT, kể cả rerun-check):
   - `SKILL.md`: quy trình G1–G7, prompt mẫu cho từng kỹ thuật, quy tắc không gộp một prompt chung.
   - `scripts/parse-spec.mjs`: tách `api_specification.md` thành `endpoints.json`.
   - `schemas/testcase.schema.json`: định dạng test case (id, api, technique, partition, precondition, request, expected status/body/schema, ai_verdict, reason, fix, source = AI|SV).
