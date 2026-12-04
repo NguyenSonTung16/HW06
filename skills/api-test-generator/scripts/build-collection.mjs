@@ -119,7 +119,9 @@ function teardownItem(c, step, n) {
 
 function caseItem(c) {
   const e = c.expected;
-  const t = [`pm.test('${c.id}: status ${e.status}', function () { pm.response.to.have.status(${e.status}); });`];
+  const t = [e.status !== undefined
+    ? `pm.test('${c.id}: status ${e.status}', function () { pm.response.to.have.status(${e.status}); });`
+    : `pm.test('${c.id}: status < ${e.status_max}', function () { pm.expect(pm.response.code).to.be.below(${e.status_max}); });`];
   if (e.body_match) {
     t.push(`pm.test('${c.id}: body khớp', function () {`, '  const j = pm.response.json();');
     for (const [k, v] of Object.entries(e.body_match)) t.push(`  pm.expect(j[${JSON.stringify(k)}]).to.eql(${JSON.stringify(v)});`);

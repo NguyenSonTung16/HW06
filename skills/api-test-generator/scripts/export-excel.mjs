@@ -41,7 +41,7 @@ function cell(c, key, run) {
       const r = c.request; const body = r.raw_body ?? (r.body !== undefined ? JSON.stringify(r.body) : '');
       return `${r.method} ${r.path} [auth: ${r.auth ?? 'user'}]${body ? '\n' + body : ''}`;
     }
-    case '_status': return c.expected.status;
+    case '_status': return c.expected.status ?? `< ${c.expected.status_max}`;
     case '_expected': return [c.expected.body_match ? JSON.stringify(c.expected.body_match) : '', c.expected.schema ? '(kèm schema)' : '', c.expected.note ?? ''].filter(Boolean).join('\n');
     case '_actual': return run?.actual ?? '';
     case '_result': return run?.result ?? '';

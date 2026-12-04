@@ -4,9 +4,19 @@
 
 | # | Giả định | Nguồn / lý do | Áp dụng |
 |---|---|---|---|
-| 1 | Hình dạng phản hồi thành công và lỗi (ví dụ `{"message":...}`, `{"error":...}`) là schema "giả định" suy từ khảo sát; chỗ đã có quy định trong spec/README thì kiểm theo quy định, không theo hành vi quan sát | Spec không có schema phản hồi | A, B, C (nhóm SCHEMA) |
+| 1 | Hình dạng phản hồi thành công và lỗi (ví dụ `{"message":...}`, `{"error":...}`) là schema "giả định" suy từ khảo sát; chỗ đã có quy định trong spec/README thì kiểm theo quy định, không theo hành vi quan sát | Spec không có schema phản hồi | A, B, C (nhóm SCHEMA); ngoại lệ lỗi parse JSON: xem #13 |
 | 2 | Máy trạng thái FR-10: pending → confirmed → shipping → delivered; hủy ở pending/confirmed; delivered và canceled là cuối. Admin hủy đơn shipping cũng coi là không hợp lệ | README FR-10 (chỉ nói rõ cho user; phần admin là suy ra) | B, C (nhóm ST) |
 | 3 | User thường gọi API admin → 403; thiếu token → 401; token sai → 403 | Quy ước HTTP; spec không nêu | C (nhóm SEC), mọi API (thiếu token) |
 | 4 | `PUT /api/users/me` cập nhật một phần: trường không gửi giữ nguyên giá trị cũ; `role` và email không đổi được qua API này | README FR-04 (role, email), phần "giữ nguyên" là giả định | A (nhóm EP, SEC) |
+| 5 | Phone vi phạm FR-04 (không bắt đầu bằng 0, có ký tự khác chữ số, rỗng, `null`, kiểu số, độ dài ngoài 10–11) bị từ chối với status 400 | FR-04 nêu điều kiện hợp lệ nhưng không nêu mã lỗi; 400 là mã quy ước cho dữ liệu sai | A (EP, BVA) |
+| 6 | Phản hồi lỗi 400 là JSON `{"error": string}`. Chỉ áp dụng cho case có kiểm body/schema | Quy ước; spec không có schema lỗi (cụ thể hóa #1) | A (SCHEMA, SEC-16) |
+| 7 | `name` rỗng (`""`) bị từ chối 400 | README/spec không nêu; quy tắc tối thiểu cho họ tên | A (EP) |
+| 8 | `name` không phải chuỗi (ví dụ số) bị từ chối 400 | Spec không nêu kiểu dữ liệu của name | A (EP) |
+| 9 | `name` Unicode hợp lệ (tiếng Việt có dấu) được chấp nhận 200 và lưu nguyên chuỗi | Hệ thống phục vụ người dùng Việt; spec không cấm | A (EP) |
+| 10 | `name` tối thiểu 1 ký tự: 1 ký tự được chấp nhận 200 | Spec không nêu giới hạn dưới ngoài việc không rỗng (#7) | A (BVA) |
+| 11 | `shipping_address` phải là chuỗi; mảng hoặc kiểu khác bị từ chối 400 | Spec chỉ nêu trường, không nêu kiểu | A (EP) |
+| 12 | Body `{}` (không có trường cập nhật được) bị từ chối 400, không phải no-op 200 | Spec không nêu; chọn từ chối để tránh cập nhật rỗng. Lưu ý căng với #4 nếu coi `{}` là cập nhật một phần | A (EP) |
+| 13 | JSON hỏng trả 400 với JSON `{"error": string}`, không chứa stack trace hay đường dẫn nội bộ. Đây là hợp đồng mong muốn, không lấy HTML lỗi mặc định của SUT làm chuẩn | Bảo mật cơ bản (không lộ chi tiết nội bộ); cụ thể hóa #6 | A (SEC, SCHEMA) |
+| 14 | Robustness: `name` 1000 ký tự không gây lỗi máy chủ (status dưới 500); chấp nhận hay từ chối đều được | Spec không nêu giới hạn độ dài trên | A (BVA) |
 
-Lưu ý: các giả định 2 và 4 có thể hỏi giảng viên/TA để xác nhận; nếu được xác nhận khác, sửa bảng này và các case liên quan ở bước audit (G3).
+Lưu ý: các giả định 2, 4, 12 có thể hỏi giảng viên/TA để xác nhận; nếu được xác nhận khác, sửa bảng này và các case liên quan ở bước audit (G3).
