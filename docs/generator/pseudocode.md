@@ -54,8 +54,8 @@ collection = build_collection(all_cases, student_id)
     # test script: kiểm status, body_match, schema; known_bug → folder "known-bugs"
 rerun_check(collection)            # Newman chạy 2 lần liên tiếp trên cùng backend; case đổi kết quả → thêm setup/fresh_user/teardown, build lại
 
-# G6 – chạy (NGƯỜI chạy và chụp bằng chứng)
-run  newman collection.json -e env.json -r cli,htmlextra,json
+# G6 – chạy (AI chạy thật, thu báo cáo + log X-Student-Id; người chụp ảnh nộp)
+run  newman collection.json -e env.json -r cli,htmlextra,json | tee console.log
 
 # G7 – phân loại bug rồi xuất Excel
 FOR failing test IN report:

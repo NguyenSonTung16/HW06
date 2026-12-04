@@ -11,7 +11,7 @@ Sơ đồ phải do **bạn tự vẽ** (draw.io / Excalidraw), lưu `docs/gener
 6. **Human audit**: gắn VALID / INVALID / INCOMPLETE + lý do + bản sửa; nhánh INVALID/INCOMPLETE: người chọn "sửa" (AI áp dụng fix) hoặc "loại"; thiếu ngưỡng thì sinh bổ sung và audit lại. **Cổng chặn**: chưa audit xong thì không build collection.
 7. **Human bổ sung** ≥ 5 case + giải thích vì sao AI sót.
 8. **build-collection** (script, có cổng audit) → Postman collection + environment; sau đó **rerun-check** (Newman 2 lần trên cùng backend, kiểm case độc lập dữ liệu).
-9. **Newman run** → báo cáo (cli/htmlextra) + console `X-Student-Id`.
+9. **AI chạy Newman** (bước AI) → báo cáo (cli/htmlextra/json) + log console có `X-Student-Id`.
 10. **Phân loại bug** (người xác nhận; sau đó mới đặt known_bug) rồi **export-excel** (script, lấy thêm kết quả Newman) → testcases.xlsx (TestCases, Summary, Traceability).
 11. **Đầu ra**: collection, Excel, báo cáo, và rẽ nhánh: test fail → bug report/Issue hoặc quay lại audit nếu oracle sai.
 
