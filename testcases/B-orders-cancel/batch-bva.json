@@ -1,0 +1,68 @@
+[
+ {
+  "api": "PUT /api/orders/:id/cancel",
+  "technique": "BVA",
+  "requirements": [
+   "FR-10"
+  ],
+  "spec_ref": "4.6",
+  "title": "Id bằng 0 trả 404",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+  "request": {
+   "method": "PUT",
+   "path": "/api/orders/0/cancel",
+   "auth": "fresh"
+  },
+  "expected": {
+   "status": 404,
+   "note": "Giả định #19: id 0 không tồn tại, 404"
+  },
+  "source": "AI",
+  "fixture": "fresh_user",
+  "partition": "Id biên dưới 0"
+ },
+ {
+  "api": "PUT /api/orders/:id/cancel",
+  "technique": "BVA",
+  "requirements": [
+   "FR-10"
+  ],
+  "spec_ref": "4.6",
+  "title": "Id âm -1 trả 404",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+  "request": {
+   "method": "PUT",
+   "path": "/api/orders/-1/cancel",
+   "auth": "fresh"
+  },
+  "expected": {
+   "status": 404,
+   "note": "Giả định #19: id âm không tồn tại, 404"
+  },
+  "source": "AI",
+  "fixture": "fresh_user",
+  "partition": "Id biên âm"
+ },
+ {
+  "api": "PUT /api/orders/:id/cancel",
+  "technique": "BVA",
+  "requirements": [
+   "FR-10"
+  ],
+  "spec_ref": "4.6",
+  "title": "Id quá lớn 2147483648 không gây lỗi máy chủ",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+  "request": {
+   "method": "PUT",
+   "path": "/api/orders/2147483648/cancel",
+   "auth": "fresh"
+  },
+  "expected": {
+   "status_max": 500,
+   "note": "Giả định #20: id vượt biên int32 không được gây 5xx"
+  },
+  "source": "AI",
+  "fixture": "fresh_user",
+  "partition": "Id vượt biên int32"
+ }
+]

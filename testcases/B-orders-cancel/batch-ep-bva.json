@@ -1,0 +1,329 @@
+[
+ {
+  "api": "PUT /api/orders/:id/cancel",
+  "technique": "EP",
+  "requirements": [
+   "FR-10"
+  ],
+  "spec_ref": "4.6",
+  "title": "Hủy đơn pending của chính mình trả 200",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+  "request": {
+   "method": "PUT",
+   "path": "/api/orders/{{orderId}}/cancel",
+   "auth": "fresh",
+   "expect_status": 200
+  },
+  "expected": {
+   "status": 200,
+   "note": "FR-10: pending → canceled hợp lệ"
+  },
+  "source": "AI",
+  "fixture": "fresh_user",
+  "partition": "Đơn pending, chủ đơn",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ]
+ },
+ {
+  "api": "PUT /api/orders/:id/cancel",
+  "technique": "EP",
+  "requirements": [
+   "FR-10"
+  ],
+  "spec_ref": "4.6",
+  "title": "Hủy đơn confirmed của chính mình trả 200",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+  "request": {
+   "method": "PUT",
+   "path": "/api/orders/{{orderId}}/cancel",
+   "auth": "fresh",
+   "expect_status": 200
+  },
+  "expected": {
+   "status": 200,
+   "note": "FR-10: confirmed → canceled hợp lệ"
+  },
+  "source": "AI",
+  "fixture": "fresh_user",
+  "partition": "Đơn confirmed, chủ đơn",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/admin/orders/{{orderId}}/status",
+    "auth": "admin",
+    "body": {
+     "status": "confirmed"
+    },
+    "expect_status": 200
+   }
+  ]
+ },
+ {
+  "api": "PUT /api/orders/:id/cancel",
+  "technique": "EP",
+  "requirements": [
+   "FR-10"
+  ],
+  "spec_ref": "4.6",
+  "title": "Đơn không tồn tại trả 404",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+  "request": {
+   "method": "PUT",
+   "path": "/api/orders/999999/cancel",
+   "auth": "fresh"
+  },
+  "expected": {
+   "status": 404,
+   "schema": {
+    "type": "object",
+    "required": [
+     "error"
+    ],
+    "properties": {
+     "error": {
+      "type": "string"
+     }
+    }
+   },
+   "note": "Giả định #18: không tìm thấy đơn trả 404 {error}"
+  },
+  "source": "AI",
+  "fixture": "fresh_user",
+  "partition": "Đơn không tồn tại"
+ },
+ {
+  "api": "PUT /api/orders/:id/cancel",
+  "technique": "EP",
+  "requirements": [
+   "FR-10"
+  ],
+  "spec_ref": "4.6",
+  "title": "Hủy đơn canceled trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+  "request": {
+   "method": "PUT",
+   "path": "/api/orders/{{orderId}}/cancel",
+   "auth": "fresh",
+   "expect_status": 400
+  },
+  "expected": {
+   "status": 400,
+   "note": "Giả định #17: canceled là trạng thái cuối"
+  },
+  "source": "AI",
+  "fixture": "fresh_user",
+  "partition": "Đơn đã canceled",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/orders/{{orderId}}/cancel",
+    "auth": "fresh",
+    "expect_status": 200
+   }
+  ]
+ },
+ {
+  "api": "PUT /api/orders/:id/cancel",
+  "technique": "EP",
+  "requirements": [
+   "FR-10"
+  ],
+  "spec_ref": "4.6",
+  "title": "Hủy đơn delivered trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+  "request": {
+   "method": "PUT",
+   "path": "/api/orders/{{orderId}}/cancel",
+   "auth": "fresh",
+   "expect_status": 400
+  },
+  "expected": {
+   "status": 400,
+   "note": "FR-10: delivered là trạng thái cuối (giả định #17)"
+  },
+  "source": "AI",
+  "fixture": "fresh_user",
+  "partition": "Đơn delivered",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/admin/orders/{{orderId}}/status",
+    "auth": "admin",
+    "body": {
+     "status": "confirmed"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/admin/orders/{{orderId}}/status",
+    "auth": "admin",
+    "body": {
+     "status": "shipping"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/admin/orders/{{orderId}}/status",
+    "auth": "admin",
+    "body": {
+     "status": "delivered"
+    },
+    "expect_status": 200
+   }
+  ]
+ },
+ {
+  "api": "PUT /api/orders/:id/cancel",
+  "technique": "EP",
+  "requirements": [
+   "FR-10"
+  ],
+  "spec_ref": "4.6",
+  "title": "Id không phải số trả 404",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+  "request": {
+   "method": "PUT",
+   "path": "/api/orders/abc/cancel",
+   "auth": "fresh"
+  },
+  "expected": {
+   "status": 404,
+   "note": "Giả định #19: id không phải số không khớp đơn nào, trả 404"
+  },
+  "source": "AI",
+  "fixture": "fresh_user",
+  "partition": "Id chữ cái"
+ },
+ {
+  "api": "PUT /api/orders/:id/cancel",
+  "technique": "EP",
+  "requirements": [
+   "FR-10"
+  ],
+  "spec_ref": "4.6",
+  "title": "Body thừa trường status bị bỏ qua, đơn vẫn canceled",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+  "request": {
+   "method": "PUT",
+   "path": "/api/orders/{{orderId}}/cancel",
+   "auth": "fresh",
+   "body": {
+    "status": "delivered"
+   }
+  },
+  "expected": {
+   "status": 200,
+   "note": "Giả định #21: trường status trong body bị bỏ qua"
+  },
+  "source": "AI",
+  "fixture": "fresh_user",
+  "partition": "Body có trường status",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ]
+ },
+ {
+  "api": "PUT /api/orders/:id/cancel",
+  "technique": "EP",
+  "requirements": [
+   "FR-10"
+  ],
+  "spec_ref": "4.6",
+  "title": "Người dùng test hủy đơn pending của mình trả 200",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+  "request": {
+   "method": "PUT",
+   "path": "/api/orders/{{orderId}}/cancel",
+   "auth": "user",
+   "expect_status": 200
+  },
+  "expected": {
+   "status": 200,
+   "note": "FR-10: pending → canceled hợp lệ với chủ đơn khác"
+  },
+  "source": "AI",
+  "fixture": "fresh_user",
+  "partition": "Đơn pending, chủ đơn là user test",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "user",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ]
+ }
+]

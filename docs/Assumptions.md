@@ -5,7 +5,7 @@
 | # | Giả định | Nguồn / lý do | Áp dụng |
 |---|---|---|---|
 | 1 | Hình dạng phản hồi thành công và lỗi (ví dụ `{"message":...}`, `{"error":...}`) là schema "giả định" suy từ khảo sát; chỗ đã có quy định trong spec/README thì kiểm theo quy định, không theo hành vi quan sát | Spec không có schema phản hồi | A, B, C (nhóm SCHEMA); ngoại lệ lỗi parse JSON: xem #13 |
-| 2 | Máy trạng thái FR-10: pending → confirmed → shipping → delivered; hủy ở pending/confirmed; delivered và canceled là cuối. Admin hủy đơn shipping cũng coi là không hợp lệ | README FR-10 (chỉ nói rõ cho user; phần admin là suy ra) | B, C (nhóm ST) | *(Sinh viên xác nhận 04/12/2026.)*
+| 2 | Máy trạng thái FR-10: pending → confirmed → shipping → delivered; hủy được ở pending và confirmed; delivered và canceled là cuối. Hủy đơn ở trạng thái shipping không được quy định rõ, không sinh case kỳ vọng (khoảng trống của spec, sinh viên chọn 04/12/2026) | README FR-10 (sơ đồ chỉ vẽ hủy từ pending/confirmed) | B, C (nhóm ST) |
 | 3 | User thường gọi API admin → 403; thiếu token → 401; token sai → 403 | Quy ước HTTP; spec không nêu | C (nhóm SEC), mọi API (thiếu token) | *(Sinh viên xác nhận 04/12/2026.)*
 | 4 | `PUT /api/users/me` cập nhật một phần: trường không gửi giữ nguyên giá trị cũ; `role` và email không đổi được qua API này | README FR-04 (role, email), phần "giữ nguyên" là giả định | A (nhóm EP, SEC) |
 | 5 | Phone vi phạm FR-04 (không bắt đầu bằng 0, có ký tự khác chữ số, rỗng, `null`, kiểu số, độ dài ngoài 10–11) bị từ chối với status 400 | FR-04 nêu điều kiện hợp lệ nhưng không nêu mã lỗi; 400 là mã quy ước cho dữ liệu sai | A (EP, BVA) |
@@ -20,5 +20,10 @@
 | 14 | Robustness: `name` 1000 ký tự không gây lỗi máy chủ (status dưới 500); chấp nhận hay từ chối đều được | Spec không nêu giới hạn độ dài trên | A (BVA) |
 | 15 | `name` chỉ gồm khoảng trắng (không có ký tự hiển thị) được xem là rỗng và bị từ chối 400 | Quy tắc hợp thức hóa dữ liệu; spec không nêu | A (EP) |
 | 16 | Gửi lặp lại cùng payload PUT hợp lệ cho hồ sơ cho kết quả cuối giống sau lần đầu, không phát sinh thay đổi cộng dồn | Bổ sung kiểm tra tính lặp lại của thao tác cập nhật; spec không mô tả rõ | A (EP) |
+| 17 | Chuyển trạng thái không hợp lệ (ví dụ hủy đơn canceled/delivered, admin đặt canceled → delivered) trả 400 với body `{"error": string}` | FR-10 yêu cầu lỗi cho chuyển đổi không hợp lệ nhưng không nêu mã; 400 là mã quy ước | B (ST), C |
+| 18 | Đơn không tồn tại hoặc không thuộc người gọi trả 404 với `{"error": string}` (người dùng chỉ thao tác trên đơn của mình) | FR-11 (chỉ xem đơn của mình); mã 404 là quy ước | B (EP, SEC, SCHEMA), C |
+| 19 | Id đơn không phải số nguyên hợp lệ (chữ, SQLi, `0`, số âm) không khớp đơn nào và trả 404 | Spec không nêu; 404 là hệ quả của tra cứu theo id | B (BVA, EP, SEC) |
+| 20 | Id vượt biên int32 (2147483648) không gây lỗi máy chủ (không 5xx) | Robustness; spec không nêu giới hạn id | B (BVA) |
+| 21 | Trường `status` gửi trong body của API hủy bị bỏ qua; hủy vẫn đi theo máy trạng thái | Spec không nêu cách xử lý body thừa | B (EP) |
 
 Lưu ý: các giả định 2, 4, 12 có thể hỏi giảng viên/TA để xác nhận; nếu được xác nhận khác, sửa bảng này và các case liên quan ở bước audit (G3).
