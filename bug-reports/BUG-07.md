@@ -34,7 +34,7 @@ SUT `ttbhanh/eshop-sut` chạy cục bộ (Express + SQLite, cổng 3000), Newma
 
 ## Bằng chứng
 - `reports/B-orders-cancel/newman.json`: B-ST-05 FAIL, "expected response to have status code 400 but got 200".
-- Ảnh console của sinh viên: chưa có, sẽ bổ sung vào `evidence/` trước khi đăng GitHub Issue.
+- `evidence/B-console-6-bug07-st05.png`: dòng `PUT /api/admin/orders/11/status [200 OK]` và `B-ST-05: status 400` fail.
 
 ## Ghi chú
 - Không ghi mã GitHub Issue cho đến khi issue được đăng.
