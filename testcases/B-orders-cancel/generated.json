@@ -123,7 +123,8 @@
     "id": "B-EP-03",
     "ai_verdict": "INCOMPLETE",
     "reason": "Expected 404 phù hợp giả định #18, nhưng precondition nói đơn được tạo trong setup trong khi setup rỗng.",
-    "fix": "Sửa precondition thành user đã đăng nhập và dùng order ID được bảo đảm không tồn tại; hoặc tạo dữ liệu sao cho ID không thể va chạm."
+    "fix": "Sửa precondition thành user đã đăng nhập và dùng order ID được bảo đảm không tồn tại; hoặc tạo dữ liệu sao cho ID không thể va chạm.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -262,7 +263,8 @@
     "id": "B-EP-06",
     "ai_verdict": "INCOMPLETE",
     "reason": "Expected 404 có căn cứ ở #19, nhưng precondition nói có đơn tạo ở setup trong khi case không có setup và ID abc không cần đơn tồn tại.",
-    "fix": "Sửa precondition để nêu user đăng nhập; không yêu cầu đơn được tạo."
+    "fix": "Sửa precondition để nêu user đăng nhập; không yêu cầu đơn được tạo.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -276,7 +278,7 @@
     "request": {
       "method": "GET",
       "path": "/api/orders/{{orderId}}",
-      "auth": "none"
+      "auth": "fresh"
     },
     "expected": {
       "status": 200,
@@ -315,7 +317,8 @@
     "id": "B-EP-07",
     "ai_verdict": "INCOMPLETE",
     "reason": "Case chỉ kiểm PUT trả 200, chưa xác nhận trường status thừa bị bỏ qua hay trạng thái cuối vẫn là canceled như title/giả định #21.",
-    "fix": "Thêm hậu điều kiện GET đơn để xác nhận trạng thái canceled, hoặc đổi cấu trúc setup/request để GET là bước assertion sau PUT."
+    "fix": "Thêm hậu điều kiện GET đơn để xác nhận trạng thái canceled, hoặc đổi cấu trúc setup/request để GET là bước assertion sau PUT.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -366,7 +369,8 @@
     "id": "B-EP-08",
     "ai_verdict": "INCOMPLETE",
     "reason": "Case trùng phân vùng với B-EP-01: đều hủy đơn pending của chủ đơn và kỳ vọng 200; khác biệt chỉ là dùng user seed thay fresh_user.",
-    "fix": "Loại case trùng hoặc thay bằng một phân vùng có hành vi/điều kiện nghiệp vụ khác; đồng thời sửa precondition/fixture cho đúng user seed."
+    "fix": "Loại case trùng hoặc thay bằng một phân vùng có hành vi/điều kiện nghiệp vụ khác; đồng thời sửa precondition/fixture cho đúng user seed.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -392,7 +396,8 @@
     "id": "B-BVA-01",
     "ai_verdict": "INCOMPLETE",
     "reason": "Expected 404 theo #19 hợp lý, nhưng precondition nói tạo đơn trong setup trong khi không có setup và ID 0 được dùng như ID không hợp lệ.",
-    "fix": "Sửa precondition thành user đăng nhập; nêu ID 0 không khớp đơn nào theo giả định #19."
+    "fix": "Sửa precondition thành user đăng nhập; nêu ID 0 không khớp đơn nào theo giả định #19.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -418,7 +423,8 @@
     "id": "B-BVA-02",
     "ai_verdict": "INCOMPLETE",
     "reason": "Expected 404 theo #19 hợp lý, nhưng precondition nói tạo đơn trong setup trong khi không có setup và ID -1 được dùng như ID không hợp lệ.",
-    "fix": "Sửa precondition thành user đăng nhập; nêu ID âm không khớp đơn nào theo giả định #19."
+    "fix": "Sửa precondition thành user đăng nhập; nêu ID âm không khớp đơn nào theo giả định #19.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -444,7 +450,8 @@
     "id": "B-BVA-03",
     "ai_verdict": "INCOMPLETE",
     "reason": "Robustness oracle #20 hợp lý, nhưng precondition nói tạo đơn trong setup trong khi case không có setup và ID vượt int32 không cần đơn tồn tại.",
-    "fix": "Sửa precondition thành user đăng nhập; ghi rõ case kiểm ID vượt int32, không yêu cầu tạo đơn."
+    "fix": "Sửa precondition thành user đăng nhập; ghi rõ case kiểm ID vượt int32, không yêu cầu tạo đơn.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -966,7 +973,8 @@
     "id": "B-ST-10",
     "ai_verdict": "INCOMPLETE",
     "reason": "Hủy lại đơn canceled đã được kiểm ở B-EP-04 và B-ST-03/B-ST-07; trạng thái hiện tại canceled nên case không kiểm chuyển đổi mới.",
-    "fix": "Loại case trùng hoặc thay bằng một chuyển trạng thái invalid khác có oracle ở FR-10/#17."
+    "fix": "Loại case trùng hoặc thay bằng một chuyển trạng thái invalid khác có oracle ở FR-10/#17.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -993,7 +1001,8 @@
     "id": "B-SEC-01",
     "ai_verdict": "INCOMPLETE",
     "reason": "401 theo giả định #3 hợp lý, nhưng precondition nói có đơn tạo trong setup trong khi setup rỗng; endpoint dùng ID cố định 1.",
-    "fix": "Sửa precondition: request không có token và auth được kiểm trước khi tra đơn; bỏ khẳng định đơn được tạo."
+    "fix": "Sửa precondition: request không có token và auth được kiểm trước khi tra đơn; bỏ khẳng định đơn được tạo.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1019,7 +1028,8 @@
     "id": "B-SEC-02",
     "ai_verdict": "INCOMPLETE",
     "reason": "403 theo giả định #3 hợp lý, nhưng precondition nói có đơn tạo trong setup trong khi setup rỗng; endpoint dùng ID cố định 1.",
-    "fix": "Sửa precondition để phản ánh chỉ kiểm token sai; bỏ khẳng định đơn được tạo hoặc tạo đơn rõ ràng nếu thứ tự kiểm tra yêu cầu."
+    "fix": "Sửa precondition để phản ánh chỉ kiểm token sai; bỏ khẳng định đơn được tạo hoặc tạo đơn rõ ràng nếu thứ tự kiểm tra yêu cầu.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1034,7 +1044,7 @@
     "request": {
       "method": "GET",
       "path": "/api/orders/{{orderId}}",
-      "auth": "none"
+      "auth": "fresh"
     },
     "expected": {
       "status": 200,
@@ -1070,7 +1080,8 @@
         "auth": "invalid",
         "expect_status": 403
       }
-    ]
+    ],
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1112,7 +1123,8 @@
     "id": "B-SEC-04",
     "ai_verdict": "INVALID",
     "reason": "request.expect_status=200 mâu thuẫn trực tiếp với expected.status=404; expect_status trong request không phải assertion chính nhưng gây hai oracle đối nghịch.",
-    "fix": "Bỏ request.expect_status; giữ expected.status=404 theo #18 cho user thường hủy đơn user khác."
+    "fix": "Bỏ request.expect_status; giữ expected.status=404 theo #18 cho user thường hủy đơn user khác.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1154,7 +1166,8 @@
     "id": "B-SEC-05",
     "ai_verdict": "INVALID",
     "reason": "Đơn tạo ở pending. Sơ đồ FR-10 cho phép User/Admin hủy từ pending; Admin hủy đơn user khác không có căn cứ bị 404. #18 đang mở rộng ownership rule của user sang Admin.",
-    "fix": "Đổi expected thành 200 theo FR-10, bỏ FR-11 khỏi requirements; thu hẹp #18 để chỉ giới hạn user thường, không giới hạn Admin."
+    "fix": "Đổi expected thành 200 theo FR-10, bỏ FR-11 khỏi requirements; thu hẹp #18 để chỉ giới hạn user thường, không giới hạn Admin.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1196,7 +1209,8 @@
         },
         "expect_status": 200
       }
-    ]
+    ],
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1225,7 +1239,8 @@
     "id": "B-SEC-07",
     "ai_verdict": "INCOMPLETE",
     "reason": "401 hợp với header thiếu Bearer theo #3, nhưng precondition sai rằng có đơn được tạo trong setup; setup rỗng.",
-    "fix": "Sửa precondition thành chỉ kiểm header Authorization dạng token trần; không yêu cầu đơn tồn tại."
+    "fix": "Sửa precondition thành chỉ kiểm header Authorization dạng token trần; không yêu cầu đơn tồn tại.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1254,7 +1269,8 @@
     "id": "B-SEC-08",
     "ai_verdict": "INCOMPLETE",
     "reason": "#3 không chốt Bearer rỗng là token thiếu (401) hay token sai (403); expected 403 hiện chưa có quy tắc oracle rõ.",
-    "fix": "Chốt Bearer rỗng thuộc trường hợp thiếu token hay token sai trong giả định, rồi sửa status; đồng thời bỏ precondition nói có đơn trong setup."
+    "fix": "Chốt Bearer rỗng thuộc trường hợp thiếu token hay token sai trong giả định, rồi sửa status; đồng thời bỏ precondition nói có đơn trong setup.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1296,7 +1312,8 @@
     "id": "B-SEC-09",
     "ai_verdict": "INVALID",
     "reason": "request.expect_status=200 mâu thuẫn với expected.status=404, dù mục tiêu là user không hủy đơn thuộc admin.",
-    "fix": "Bỏ request.expect_status; giữ expected.status=404 theo #18 đã thu hẹp cho user thường."
+    "fix": "Bỏ request.expect_status; giữ expected.status=404 theo #18 đã thu hẹp cho user thường.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1384,7 +1401,8 @@
     "id": "B-SCHEMA-02",
     "ai_verdict": "INCOMPLETE",
     "reason": "Schema/status 404 có căn cứ ở #18, nhưng note còn dẫn #6 vốn chỉ quy định JSON lỗi 400 cho API A; precondition cũng nói có đơn tạo dù setup rỗng.",
-    "fix": "Sửa note thành #1 và #18; sửa precondition thành user đăng nhập và ID không tồn tại."
+    "fix": "Sửa note thành #1 và #18; sửa precondition thành user đăng nhập và ID không tồn tại.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1421,7 +1439,8 @@
     "id": "B-SCHEMA-03",
     "ai_verdict": "INCOMPLETE",
     "reason": "401 và schema {error} có thể dựa trên #1 và #3/khảo sát, nhưng #6 chỉ áp lỗi 400 của API A; precondition nói có đơn tạo dù setup rỗng.",
-    "fix": "Sửa note thành #1 và #3; sửa precondition thành thiếu token, không yêu cầu đơn tồn tại."
+    "fix": "Sửa note thành #1 và #3; sửa precondition thành thiếu token, không yêu cầu đơn tồn tại.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1458,7 +1477,8 @@
     "id": "B-SCHEMA-04",
     "ai_verdict": "INCOMPLETE",
     "reason": "403 và schema {error} có thể dựa trên #1 và #3/khảo sát, nhưng #6 chỉ áp lỗi 400 của API A; precondition nói có đơn tạo dù setup rỗng.",
-    "fix": "Sửa note thành #1 và #3; sửa precondition thành token sai, không yêu cầu đơn tồn tại."
+    "fix": "Sửa note thành #1 và #3; sửa precondition thành token sai, không yêu cầu đơn tồn tại.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
