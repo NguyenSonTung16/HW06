@@ -37,7 +37,7 @@ Mỗi bước kết thúc bằng một commit (đề mục 12). Tác giả commi
 - [ ] (BẠN, khuyến khích) Video YouTube unlisted demo skill sinh test cho 1 API.
 
 ## P3. Quy trình cho từng API (×3; mỗi API 30 điểm)
-- Tiến độ: API A (PUT /api/users/me): G1 xong (47 case) · G2 chờ bạn · G3 chờ bạn · G4-G5 chưa
+- Tiến độ: API A (PUT /api/users/me): G1 và G2 xong (47 case, đạt ngưỡng) · G3 audit chờ bạn · G4-G5 chưa
 Mỗi API làm theo thứ tự, mỗi bước một commit:
 - [ ] G1 **Sinh** (BẠN gửi từng prompt, AI sinh) — từng kỹ thuật một prompt riêng:
   1) phân vùng + biên cho từng tham số; 2) chuyển trạng thái (nếu API liên quan đơn hàng); 3) bảo mật SEC-01–SEC-07 (SQLi, IDOR, nâng quyền, thiếu/sai token); 4) schema phản hồi. Mục tiêu ≥ 35 case. Lưu `testcases/<api>/generated.json`. Commit `gen`.
