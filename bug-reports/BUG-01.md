@@ -38,7 +38,7 @@ SUT `ttbhanh/eshop-sut` chạy cục bộ (Express + SQLite, cổng 3000), Windo
 
 ## Bằng chứng
 - `reports/A-users-me/newman.json`, `reports/A-users-me/report.html`, `reports/A-users-me/console.log`
-- Ảnh console: `evidence/A-console-3-loi.png` (các assertion fail tương ứng)
+- Ảnh console: `evidence/A-console-2-tong-ket.png` (tổng kết 181 assertion, 25 failed). Ba assertion của bug này là mục 14, 15, 16 trong danh sách lỗi (`A-SEC-08/09/10: body khớp`) của `console.log` và `report.html`.
 
 ## Ghi chú
 - Trong các phản hồi GET ở trên, trường `password` cũng hiện dạng plaintext (liên quan SEC-01, thuộc case A-SEC-17, chưa phân loại).
