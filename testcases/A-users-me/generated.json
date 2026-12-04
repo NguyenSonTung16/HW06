@@ -1674,5 +1674,167 @@
         ],
         "id": "A-SCHEMA-06",
         "ai_verdict": "VALID"
+    },
+    {
+        "api": "PUT /api/users/me",
+        "technique": "EP",
+        "requirements": [
+            "FR-04"
+        ],
+        "spec_ref": "2.2",
+        "title": "Phone có khoảng trắng hai đầu bị từ chối",
+        "partition": "Phone gồm khoảng trắng đầu/cuối",
+        "request": {
+            "method": "PUT",
+            "path": "/api/users/me",
+            "auth": "fresh",
+            "body": {
+                "phone": " 0912345678 "
+            }
+        },
+        "expected": {
+            "status": 400,
+            "note": "Giả định #5: phone chứa ký tự ngoài chữ số bị từ chối 400"
+        },
+        "source": "SV",
+        "why_ai_missed": "Prompt EP trước đó có phone rỗng, chữ cái và dấu gạch ngang nhưng không tách khoảng trắng đầu/cuối thành phân vùng riêng.",
+        "ai_verdict": "VALID",
+        "fixture": "fresh_user",
+        "id": "A-EP-18"
+    },
+    {
+        "api": "PUT /api/users/me",
+        "technique": "EP",
+        "requirements": [
+            "FR-04"
+        ],
+        "spec_ref": "2.2",
+        "title": "Phone dạng +84 bị từ chối",
+        "partition": "Phone dùng tiền tố quốc gia thay cho tiền tố 0",
+        "request": {
+            "method": "PUT",
+            "path": "/api/users/me",
+            "auth": "fresh",
+            "body": {
+                "phone": "+84912345678"
+            }
+        },
+        "expected": {
+            "status": 400,
+            "note": "Giả định #5: phone không bắt đầu bằng 0 và không đúng 10–11 chữ số bị từ chối 400"
+        },
+        "source": "SV",
+        "why_ai_missed": "Bộ trước chỉ kiểm tiền tố sai bằng chữ số 1, chưa thử cách viết số điện thoại quốc tế +84.",
+        "ai_verdict": "VALID",
+        "fixture": "fresh_user",
+        "id": "A-EP-19"
+    },
+    {
+        "api": "PUT /api/users/me",
+        "technique": "BVA",
+        "requirements": [
+            "FR-04"
+        ],
+        "spec_ref": "2.2",
+        "title": "Phone 1000 chữ số bị từ chối",
+        "partition": "Phone vượt xa biên trên 11 chữ số",
+        "request": {
+            "method": "PUT",
+            "path": "/api/users/me",
+            "auth": "fresh",
+            "body": {
+                "phone": "0111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+            }
+        },
+        "expected": {
+            "status": 400,
+            "note": "Giả định #5: phone ngoài độ dài 10–11 chữ số bị từ chối 400"
+        },
+        "source": "SV",
+        "why_ai_missed": "BVA trước chỉ kiểm ngay điểm 12 chữ số; chưa kiểm input cực dài để bao phủ độ dài bất thường.",
+        "ai_verdict": "VALID",
+        "fixture": "fresh_user",
+        "id": "A-BVA-08"
+    },
+    {
+        "api": "PUT /api/users/me",
+        "technique": "EP",
+        "requirements": [
+            "FR-04"
+        ],
+        "spec_ref": "2.2",
+        "title": "Name chỉ có khoảng trắng bị từ chối",
+        "partition": "Name không rỗng nhưng không có ký tự hiển thị",
+        "request": {
+            "method": "PUT",
+            "path": "/api/users/me",
+            "auth": "fresh",
+            "body": {
+                "name": "   ",
+                "phone": "0912345678"
+            }
+        },
+        "expected": {
+            "status": 400,
+            "note": "Giả định #15: name chỉ gồm whitespace bị coi là rỗng và từ chối 400"
+        },
+        "source": "SV",
+        "why_ai_missed": "Case name rỗng hiện có chỉ dùng chuỗi rỗng; prompt không yêu cầu phân biệt whitespace-only với dữ liệu có nội dung.",
+        "ai_verdict": "VALID",
+        "fixture": "fresh_user",
+        "id": "A-EP-20"
+    },
+    {
+        "api": "PUT /api/users/me",
+        "technique": "EP",
+        "requirements": [
+            "FR-04"
+        ],
+        "spec_ref": "2.2",
+        "title": "Gửi cùng payload hai lần giữ nguyên hồ sơ",
+        "partition": "Tính lặp lại của cùng cập nhật hồ sơ",
+        "request": {
+            "method": "GET",
+            "path": "/api/users/me",
+            "auth": "fresh"
+        },
+        "expected": {
+            "status": 200,
+            "body_match": {
+                "name": "Idempotent User",
+                "phone": "0912345678",
+                "shipping_address": "10 Test Street"
+            },
+            "note": "Giả định #16: gửi lặp lại cùng payload hợp lệ không làm thay đổi kết quả hồ sơ"
+        },
+        "source": "SV",
+        "why_ai_missed": "Các prompt trước kiểm từng lần cập nhật và cập nhật một phần, nhưng chưa kiểm tính ổn định khi lặp lại đúng cùng payload.",
+        "ai_verdict": "VALID",
+        "fixture": "fresh_user",
+        "setup": [
+            {
+                "method": "PUT",
+                "path": "/api/users/me",
+                "auth": "fresh",
+                "body": {
+                    "name": "Idempotent User",
+                    "phone": "0912345678",
+                    "shipping_address": "10 Test Street"
+                },
+                "expect_status": 200
+            },
+            {
+                "method": "PUT",
+                "path": "/api/users/me",
+                "auth": "fresh",
+                "body": {
+                    "name": "Idempotent User",
+                    "phone": "0912345678",
+                    "shipping_address": "10 Test Street"
+                },
+                "expect_status": 200
+            }
+        ],
+        "id": "A-EP-21"
     }
 ]

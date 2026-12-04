@@ -18,5 +18,7 @@
 | 12 | Body `{}` (không có trường nào) là cập nhật một phần rỗng: trả 200 và giữ nguyên hồ sơ, không bị từ chối | Spec không nêu; nhất quán với #4 (trường không gửi giữ nguyên). Sinh viên chốt 04/12/2026 | A (EP) |
 | 13 | JSON hỏng trả 400 với JSON `{"error": string}`, không chứa stack trace hay đường dẫn nội bộ. Đây là hợp đồng mong muốn, không lấy HTML lỗi mặc định của SUT làm chuẩn | Bảo mật cơ bản (không lộ chi tiết nội bộ); cụ thể hóa #6 | A (SEC, SCHEMA) |
 | 14 | Robustness: `name` 1000 ký tự không gây lỗi máy chủ (status dưới 500); chấp nhận hay từ chối đều được | Spec không nêu giới hạn độ dài trên | A (BVA) |
+| 15 | `name` chỉ gồm khoảng trắng (không có ký tự hiển thị) được xem là rỗng và bị từ chối 400 | Quy tắc hợp thức hóa dữ liệu; spec không nêu | A (EP) |
+| 16 | Gửi lặp lại cùng payload PUT hợp lệ cho hồ sơ cho kết quả cuối giống sau lần đầu, không phát sinh thay đổi cộng dồn | Bổ sung kiểm tra tính lặp lại của thao tác cập nhật; spec không mô tả rõ | A (EP) |
 
 Lưu ý: các giả định 2, 4, 12 có thể hỏi giảng viên/TA để xác nhận; nếu được xác nhận khác, sửa bảng này và các case liên quan ở bước audit (G3).
