@@ -42,4 +42,4 @@ SUT `ttbhanh/eshop-sut` chạy cục bộ (Express + SQLite, cổng 3000), Windo
 
 ## Ghi chú
 - Trong các phản hồi GET ở trên, trường `password` cũng hiện dạng plaintext (liên quan SEC-01, thuộc case A-SEC-17, chưa phân loại).
-- GitHub Issue: do sinh viên đăng kèm ảnh (số issue sẽ ghi bổ sung sau).
+- GitHub Issue: https://github.com/NguyenSonTung16/HW06/issues/1 (đăng ngày 04/12/2026, kèm ảnh console).
