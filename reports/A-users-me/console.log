@@ -1,0 +1,1551 @@
+newman
+
+HW06 API Tests
+
+❏ PUT /api/users/me
+↳ [setup A-EP-01.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-01.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 32ms]
+  POST http://localhost:3000/api/login [200 OK, 640B, 4ms]
+  POST http://localhost:3000/api/register [200 OK, 316B, 15ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-01.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-01.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 656B, 4ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-01 Cập nhật đủ 3 trường hợp lệ trả 200
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-01 Cập nhật đủ 3 trường
+  │  hợp lệ trả 200'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 21ms]
+  ✓  A-EP-01: status 200
+
+↳ [setup A-EP-02.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-02.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 18ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-02.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-02.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 656B, 4ms]
+  ✓  fresh-user login 200
+
+↳ [setup A-EP-02.1] PUT /api/users/me
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-02.1] PUT /api/u
+  │ sers/me'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  ✓  setup 1: status 200
+
+↳ A-EP-02 Dữ liệu hồ sơ được lưu đúng sau khi cập nhật
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-02 Dữ liệu hồ sơ được l
+  │ ưu đúng sau khi cập nhật'
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 495B, 4ms]
+  ✓  A-EP-02: status 200
+  ✓  A-EP-02: body khớp
+
+↳ [setup A-EP-03.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-03.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 6ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-03.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-03.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 656B, 4ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-03 Chỉ gửi name hợp lệ trả 200
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-03 Chỉ gửi name hợp lệ 
+  │ trả 200'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  ✓  A-EP-03: status 200
+
+↳ [setup A-EP-04.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-04.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 5ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-04.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-04.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 656B, 5ms]
+  ✓  fresh-user login 200
+
+↳ [setup A-EP-04.1] PUT /api/users/me
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-04.1] PUT /api/u
+  │ sers/me'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  ✓  setup 1: status 200
+
+↳ [setup A-EP-04.2] PUT /api/users/me
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-04.2] PUT /api/u
+  │ sers/me'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  ✓  setup 2: status 200
+
+↳ A-EP-04 Cập nhật một phần giữ nguyên trường không gửi
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-04 Cập nhật một phần gi
+  │ ữ nguyên trường không gửi'
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 478B, 2ms]
+  ✓  A-EP-04: status 200
+  1. A-EP-04: body khớp
+
+↳ [setup A-EP-05.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-05.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-05.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-05.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 656B, 3ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-05 Chỉ gửi phone hợp lệ trả 200
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-05 Chỉ gửi phone hợp lệ
+  │  trả 200'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  ✓  A-EP-05: status 200
+
+↳ [setup A-EP-06.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-06.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 3ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-06.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-06.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 656B, 7ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-06 Chỉ gửi shipping_address hợp lệ trả 200
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-06 Chỉ gửi shipping_add
+  │ ress hợp lệ trả 200'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  ✓  A-EP-06: status 200
+
+↳ [setup A-EP-07.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-07.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-07.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-07.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 656B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-07 Body rỗng là cập nhật không đổi gì, trả 200
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-07 Body rỗng là cập nhậ
+  │ t không đổi gì, trả 200'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  ✓  A-EP-07: status 200
+
+↳ [setup A-EP-08.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-08.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-08.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-08.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 658B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-08 Phone không bắt đầu bằng 0 bị từ chối
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-08 Phone không bắt đầu 
+  │ bằng 0 bị từ chối'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  2. A-EP-08: status 400
+
+↳ [setup A-EP-09.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-09.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-09.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-09.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-09 Phone chứa chữ cái bị từ chối
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-09 Phone chứa chữ cái b
+  │ ị từ chối'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 3ms]
+  3. A-EP-09: status 400
+
+↳ [setup A-EP-10.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-10.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-10.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-10.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 3ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-10 Phone rỗng bị từ chối
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-10 Phone rỗng bị từ chố
+  │ i'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 13ms]
+  4. A-EP-10: status 400
+
+↳ [setup A-EP-11.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-11.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-11.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-11.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-11 Phone có dấu gạch ngang bị từ chối
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-11 Phone có dấu gạch ng
+  │ ang bị từ chối'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 9ms]
+  5. A-EP-11: status 400
+
+↳ [setup A-EP-12.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-12.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-12.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-12.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 3ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-12 Phone kiểu số thay vì chuỗi bị từ chối
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-12 Phone kiểu số thay v
+  │ ì chuỗi bị từ chối'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  6. A-EP-12: status 400
+
+↳ [setup A-EP-13.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-13.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-13.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-13.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 3ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-13 Phone null bị từ chối
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-13 Phone null bị từ chố
+  │ i'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  7. A-EP-13: status 400
+
+↳ [setup A-EP-14.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-14.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-14.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-14.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 4ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-14 Name rỗng bị từ chối
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-14 Name rỗng bị từ chối
+  │ '
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  8. A-EP-14: status 400
+
+↳ [setup A-EP-15.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-15.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-15.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-15.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 3ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-15 Name sai kiểu (số) bị từ chối
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-15 Name sai kiểu (số) b
+  │ ị từ chối'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  9. A-EP-15: status 400
+
+↳ [setup A-EP-16.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-16.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-16.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-16.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-16 Name tiếng Việt có dấu được chấp nhận
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-16 Name tiếng Việt có d
+  │ ấu được chấp nhận'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  ✓  A-EP-16: status 200
+
+↳ [setup A-EP-17.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-17.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-17.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-17.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-17 shipping_address sai kiểu (mảng) bị từ chối
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-17 shipping_address sai
+  │  kiểu (mảng) bị từ chối'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 3ms]
+ 10. A-EP-17: status 400
+
+↳ [setup A-BVA-01.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-BVA-01.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-BVA-01.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-BVA-01.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-BVA-01 Phone 9 chữ số (dưới biên) bị từ chối
+  ┌
+  │ 'X-Student-Id: 23120399 | A-BVA-01 Phone 9 chữ số (dướ
+  │ i biên) bị từ chối'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+ 11. A-BVA-01: status 400
+
+↳ [setup A-BVA-02.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-BVA-02.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-BVA-02.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-BVA-02.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-BVA-02 Phone 10 chữ số (biên dưới) được chấp nhận
+  ┌
+  │ 'X-Student-Id: 23120399 | A-BVA-02 Phone 10 chữ số (bi
+  │ ên dưới) được chấp nhận'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  ✓  A-BVA-02: status 200
+
+↳ [setup A-BVA-03.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-BVA-03.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-BVA-03.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-BVA-03.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 3ms]
+  ✓  fresh-user login 200
+
+↳ A-BVA-03 Phone 11 chữ số (biên trên) được chấp nhận
+  ┌
+  │ 'X-Student-Id: 23120399 | A-BVA-03 Phone 11 chữ số (bi
+  │ ên trên) được chấp nhận'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  ✓  A-BVA-03: status 200
+
+↳ [setup A-BVA-04.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-BVA-04.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-BVA-04.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-BVA-04.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-BVA-04 Phone 12 chữ số (trên biên) bị từ chối
+  ┌
+  │ 'X-Student-Id: 23120399 | A-BVA-04 Phone 12 chữ số (tr
+  │ ên biên) bị từ chối'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 3ms]
+ 12. A-BVA-04: status 400
+
+↳ [setup A-BVA-05.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-BVA-05.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-BVA-05.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-BVA-05.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 3ms]
+  ✓  fresh-user login 200
+
+↳ A-BVA-05 Phone chỉ 1 chữ số '0' bị từ chối
+  ┌
+  │ "X-Student-Id: 23120399 | A-BVA-05 Phone chỉ 1 chữ số 
+  │ '0' bị từ chối"
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+ 13. A-BVA-05: status 400
+
+↳ [setup A-BVA-06.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-BVA-06.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-BVA-06.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-BVA-06.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-BVA-06 Name 1 ký tự được chấp nhận
+  ┌
+  │ 'X-Student-Id: 23120399 | A-BVA-06 Name 1 ký tự được c
+  │ hấp nhận'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  ✓  A-BVA-06: status 200
+
+↳ [setup A-BVA-07.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-BVA-07.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-BVA-07.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-BVA-07.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-BVA-07 Name 1000 ký tự không gây lỗi máy chủ
+  ┌
+  │ 'X-Student-Id: 23120399 | A-BVA-07 Name 1000 ký tự khô
+  │ ng gây lỗi máy chủ'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  ✓  A-BVA-07: status < 500
+
+↳ [setup A-SEC-01.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-01.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 10ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SEC-01.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-01.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 658B, 3ms]
+  ✓  fresh-user login 200
+
+↳ A-SEC-01 Không có token bị từ chối 401
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SEC-01 Không có token bị t
+  │ ừ chối 401'
+  └
+  PUT http://localhost:3000/api/users/me [401 Unauthorized, 301B, 2ms]
+  ✓  A-SEC-01: status 401
+
+↳ [setup A-SEC-02.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-02.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SEC-02.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-02.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-SEC-02 Token sai chữ ký bị từ chối 403
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SEC-02 Token sai chữ ký bị
+  │  từ chối 403'
+  └
+  PUT http://localhost:3000/api/users/me [403 Forbidden, 295B, 3ms]
+  ✓  A-SEC-02: status 403
+
+↳ [setup A-SEC-03.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-03.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 7ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SEC-03.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-03.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-SEC-03 Authorization chứa token trần, thiếu tiền tố Bearer, bị từ chối
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SEC-03 Authorization chứa 
+  │ token trần, thiếu tiền tố Bearer, bị từ chối'
+  └
+  PUT http://localhost:3000/api/users/me [401 Unauthorized, 301B, 2ms]
+  ✓  A-SEC-03: status 401
+
+↳ [setup A-SEC-04.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-04.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SEC-04.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-04.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 3ms]
+  ✓  fresh-user login 200
+
+↳ [setup A-SEC-04.1] PUT /api/users/me
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-04.1] PUT /api/
+  │ users/me'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+
+↳ A-SEC-04 SQLi trong name được lưu nguyên văn, không thực thi
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SEC-04 SQLi trong name đượ
+  │ c lưu nguyên văn, không thực thi'
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 495B, 3ms]
+  ✓  A-SEC-04: status 200
+  ✓  A-SEC-04: body khớp
+
+↳ [setup A-SEC-05.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-05.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SEC-05.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-05.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 3ms]
+  ✓  fresh-user login 200
+
+↳ [setup A-SEC-05.1] PUT /api/users/me
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-05.1] PUT /api/
+  │ users/me'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+
+↳ A-SEC-05 SQLi dạng DROP TABLE không phá bảng users
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SEC-05 SQLi dạng DROP TABL
+  │ E không phá bảng users'
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 507B, 2ms]
+  ✓  A-SEC-05: status 200
+  ✓  A-SEC-05: body khớp
+
+↳ [setup A-SEC-06.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-06.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SEC-06.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-06.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-SEC-06 SQLi trong name được xử lý như chuỗi thường, không bị thực thi
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SEC-06 SQLi trong name đượ
+  │ c xử lý như chuỗi thường, không bị thực thi'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  ✓  A-SEC-06: status 200
+
+↳ [setup A-SEC-07.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-07.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SEC-07.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-07.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 658B, 3ms]
+  ✓  fresh-user login 200
+
+↳ [setup A-SEC-07.1] PUT /api/users/me
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-07.1] PUT /api/
+  │ users/me'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+
+↳ A-SEC-07 SQLi trong shipping_address không nâng quyền
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SEC-07 SQLi trong shipping
+  │ _address không nâng quyền'
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 500B, 9ms]
+  ✓  A-SEC-07: status 200
+  ✓  A-SEC-07: body khớp
+
+↳ [setup A-SEC-08.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-08.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SEC-08.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-08.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 3ms]
+  ✓  fresh-user login 200
+
+↳ [setup A-SEC-08.1] PUT /api/users/me
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-08.1] PUT /api/
+  │ users/me'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+
+↳ A-SEC-08 Gửi kèm role=admin cùng hồ sơ: role không đổi
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SEC-08 Gửi kèm role=admin 
+  │ cùng hồ sơ: role không đổi'
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 497B, 2ms]
+  ✓  A-SEC-08: status 200
+ 14. A-SEC-08: body khớp
+
+↳ [setup A-SEC-09.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-09.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SEC-09.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-09.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 3ms]
+  ✓  fresh-user login 200
+
+↳ [setup A-SEC-09.1] PUT /api/users/me
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-09.1] PUT /api/
+  │ users/me'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+
+↳ A-SEC-09 Chỉ gửi role=admin: role không đổi
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SEC-09 Chỉ gửi role=admin:
+  │  role không đổi'
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 467B, 2ms]
+  ✓  A-SEC-09: status 200
+ 15. A-SEC-09: body khớp
+
+↳ [setup A-SEC-10.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-10.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SEC-10.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-10.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 3ms]
+  ✓  fresh-user login 200
+
+↳ [setup A-SEC-10.1] PUT /api/users/me
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-10.1] PUT /api/
+  │ users/me'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+
+↳ A-SEC-10 role viết hoa 'Admin' không nâng quyền
+  ┌
+  │ "X-Student-Id: 23120399 | A-SEC-10 role viết hoa 'Admi
+  │ n' không nâng quyền"
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 497B, 2ms]
+  ✓  A-SEC-10: status 200
+ 16. A-SEC-10: body khớp
+
+↳ [setup A-SEC-11.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-11.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SEC-11.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-11.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 3ms]
+  ✓  fresh-user login 200
+
+↳ [setup A-SEC-11.1] PUT /api/users/me
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-11.1] PUT /api/
+  │ users/me'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+
+↳ A-SEC-11 Gửi id/email của admin trong body không sửa hồ sơ admin
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SEC-11 Gửi id/email của ad
+  │ min trong body không sửa hồ sơ admin'
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 455B, 2ms]
+  ✓  A-SEC-11: status 200
+  ✓  A-SEC-11: body khớp
+
+↳ [setup A-SEC-12.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-12.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SEC-12.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-12.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 3ms]
+  ✓  fresh-user login 200
+
+↳ [setup A-SEC-12.1] PUT /api/users/me
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-12.1] PUT /api/
+  │ users/me'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+
+↳ A-SEC-12 Cập nhật hồ sơ không ảnh hưởng user khác
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SEC-12 Cập nhật hồ sơ khôn
+  │ g ảnh hưởng user khác'
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 452B, 2ms]
+  ✓  A-SEC-12: status 200
+  ✓  A-SEC-12: body khớp
+
+↳ [setup A-SEC-13.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-13.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SEC-13.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-13.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ [setup A-SEC-13.1] PUT /api/users/me
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-13.1] PUT /api/
+  │ users/me'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+
+↳ A-SEC-13 Gửi password trong body không đổi mật khẩu
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SEC-13 Gửi password trong 
+  │ body không đổi mật khẩu'
+  └
+  POST http://localhost:3000/api/login [200 OK, 681B, 3ms]
+  ✓  A-SEC-13: status 200
+
+↳ [setup A-SEC-14.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-14.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SEC-14.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-14.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ [setup A-SEC-14.1] PUT /api/users/me
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-14.1] PUT /api/
+  │ users/me'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+
+↳ A-SEC-14 Gửi email mới trong body không đổi email đăng nhập
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SEC-14 Gửi email mới trong
+  │  body không đổi email đăng nhập'
+  └
+  POST http://localhost:3000/api/login [200 OK, 681B, 2ms]
+  ✓  A-SEC-14: status 200
+
+↳ [setup A-SEC-15.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-15.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SEC-15.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-15.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 658B, 2ms]
+  ✓  fresh-user login 200
+
+↳ [setup A-SEC-15.1] PUT /api/users/me
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-15.1] PUT /api/
+  │ users/me'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+
+↳ A-SEC-15 Chuỗi script trong name được lưu nguyên văn
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SEC-15 Chuỗi script trong 
+  │ name được lưu nguyên văn'
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 508B, 1ms]
+  ✓  A-SEC-15: status 200
+  ✓  A-SEC-15: body khớp
+
+↳ [setup A-SEC-16.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-16.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 8ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SEC-16.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-16.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-SEC-16 Body JSON hỏng trả 400, không lộ chi tiết nội bộ
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SEC-16 Body JSON hỏng trả 
+  │ 400, không lộ chi tiết nội bộ'
+  └
+  PUT http://localhost:3000/api/users/me [400 Bad Request, 1.37kB, 3ms]
+  ✓  A-SEC-16: status 400
+ 17. A-SEC-16: schema phản hồi
+
+↳ [setup A-SEC-17.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-17.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SEC-17.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SEC-17.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-SEC-17 Hồ sơ trả về không chứa trường password
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SEC-17 Hồ sơ trả về không 
+  │ chứa trường password'
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 474B, 2ms]
+  ✓  A-SEC-17: status 200
+ 18. A-SEC-17: schema phản hồi
+
+↳ [setup A-SCHEMA-01.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SCHEMA-01.fresh1] f
+  │ resh-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SCHEMA-01.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SCHEMA-01.fresh2] f
+  │ resh-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 3ms]
+  ✓  fresh-user login 200
+
+↳ A-SCHEMA-01 Phản hồi 200 có dạng {message:string}
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SCHEMA-01 Phản hồi 200 có 
+  │ dạng {message:string}'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  ✓  A-SCHEMA-01: status 200
+  ✓  A-SCHEMA-01: schema phản hồi
+
+↳ [setup A-SCHEMA-02.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SCHEMA-02.fresh1] f
+  │ resh-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SCHEMA-02.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SCHEMA-02.fresh2] f
+  │ resh-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 5ms]
+  ✓  fresh-user login 200
+
+↳ A-SCHEMA-02 Phản hồi 401 có dạng {error:string}
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SCHEMA-02 Phản hồi 401 có 
+  │ dạng {error:string}'
+  └
+  PUT http://localhost:3000/api/users/me [401 Unauthorized, 301B, 2ms]
+  ✓  A-SCHEMA-02: status 401
+  ✓  A-SCHEMA-02: schema phản hồi
+
+↳ [setup A-SCHEMA-03.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SCHEMA-03.fresh1] f
+  │ resh-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SCHEMA-03.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SCHEMA-03.fresh2] f
+  │ resh-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 5ms]
+  ✓  fresh-user login 200
+
+↳ A-SCHEMA-03 Phản hồi 403 có dạng {error:string}
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SCHEMA-03 Phản hồi 403 có 
+  │ dạng {error:string}'
+  └
+  PUT http://localhost:3000/api/users/me [403 Forbidden, 295B, 3ms]
+  ✓  A-SCHEMA-03: status 403
+  ✓  A-SCHEMA-03: schema phản hồi
+
+↳ [setup A-SCHEMA-04.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SCHEMA-04.fresh1] f
+  │ resh-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SCHEMA-04.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SCHEMA-04.fresh2] f
+  │ resh-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-SCHEMA-04 Phản hồi 400 do phone sai có dạng {error:string}
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SCHEMA-04 Phản hồi 400 do 
+  │ phone sai có dạng {error:string}'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+ 19. A-SCHEMA-04: status 400
+ 20. A-SCHEMA-04: schema phản hồi
+
+↳ [setup A-SCHEMA-05.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SCHEMA-05.fresh1] f
+  │ resh-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SCHEMA-05.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SCHEMA-05.fresh2] f
+  │ resh-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 658B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-SCHEMA-05 Phản hồi 400 do JSON hỏng là JSON {error:string}
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SCHEMA-05 Phản hồi 400 do 
+  │ JSON hỏng là JSON {error:string}'
+  └
+  PUT http://localhost:3000/api/users/me [400 Bad Request, 1.37kB, 2ms]
+  ✓  A-SCHEMA-05: status 400
+ 21. A-SCHEMA-05: schema phản hồi
+
+↳ [setup A-SCHEMA-06.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SCHEMA-06.fresh1] f
+  │ resh-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-SCHEMA-06.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SCHEMA-06.fresh2] f
+  │ resh-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 3ms]
+  ✓  fresh-user login 200
+
+↳ [setup A-SCHEMA-06.1] PUT /api/users/me
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-SCHEMA-06.1] PUT /a
+  │ pi/users/me'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+
+↳ A-SCHEMA-06 Hồ sơ sau cập nhật có đủ trường và đúng kiểu
+  ┌
+  │ 'X-Student-Id: 23120399 | A-SCHEMA-06 Hồ sơ sau cập nh
+  │ ật có đủ trường và đúng kiểu'
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 496B, 2ms]
+  ✓  A-SCHEMA-06: status 200
+  ✓  A-SCHEMA-06: schema phản hồi
+
+↳ [setup A-EP-18.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-18.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 5ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-18.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-18.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-18 Phone có khoảng trắng hai đầu bị từ chối
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-18 Phone có khoảng trắn
+  │ g hai đầu bị từ chối'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+ 22. A-EP-18: status 400
+
+↳ [setup A-EP-19.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-19.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-19.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-19.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 658B, 3ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-19 Phone dạng +84 bị từ chối
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-19 Phone dạng +84 bị từ
+  │  chối'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+ 23. A-EP-19: status 400
+
+↳ [setup A-BVA-08.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-BVA-08.fresh1] fres
+  │ h-user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-BVA-08.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-BVA-08.fresh2] fres
+  │ h-user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 3ms]
+  ✓  fresh-user login 200
+
+↳ A-BVA-08 Phone 1000 chữ số bị từ chối
+  ┌
+  │ 'X-Student-Id: 23120399 | A-BVA-08 Phone 1000 chữ số b
+  │ ị từ chối'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+ 24. A-BVA-08: status 400
+
+↳ [setup A-EP-20.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-20.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-20.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-20.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 659B, 2ms]
+  ✓  fresh-user login 200
+
+↳ A-EP-20 Name chỉ có khoảng trắng bị từ chối
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-20 Name chỉ có khoảng t
+  │ rắng bị từ chối'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+ 25. A-EP-20: status 400
+
+↳ [setup A-EP-21.fresh1] fresh-user register
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-21.fresh1] fresh
+  │ -user register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 4ms]
+  ✓  fresh-user register 200
+
+↳ [setup A-EP-21.fresh2] fresh-user login
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-21.fresh2] fresh
+  │ -user login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 658B, 3ms]
+  ✓  fresh-user login 200
+
+↳ [setup A-EP-21.1] PUT /api/users/me
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-21.1] PUT /api/u
+  │ sers/me'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  ✓  setup 1: status 200
+
+↳ [setup A-EP-21.2] PUT /api/users/me
+  ┌
+  │ 'X-Student-Id: 23120399 | [setup A-EP-21.2] PUT /api/u
+  │ sers/me'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 2ms]
+  ✓  setup 2: status 200
+
+↳ A-EP-21 Gửi cùng payload hai lần giữ nguyên hồ sơ
+  ┌
+  │ 'X-Student-Id: 23120399 | A-EP-21 Gửi cùng payload hai
+  │  lần giữ nguyên hồ sơ'
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 498B, 4ms]
+  ✓  A-EP-21: status 200
+  ✓  A-EP-21: body khớp
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │             175 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │             161 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │             225 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             181 │              25 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 3.5s                                    │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 31.05kB (approx)                       │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 4ms [min: 1ms, max: 32ms, s.d.: 3ms] │
+└─────────────────────────────────────────────────────────────┘
+
+[31m   # [39m[31m failure        [39m[31m detail                                                                                    [39m
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 01.  AssertionError  A-EP-04: body khớp                                                                        
+                      expected null to deeply equal '2 Hai Ba Trung'                                            
+                      at assertion:1 in test-script                                                             
+                      inside "PUT /api/users/me / A-EP-04 Cập nhật một phần giữ nguyên trường không gửi"        
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 02.  AssertionError  A-EP-08: status 400                                                                       
+                      expected response to have status code 400 but got 200                                     
+                      at assertion:0 in test-script                                                             
+                      inside "PUT /api/users/me / A-EP-08 Phone không bắt đầu bằng 0 bị từ chối"                
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 03.  AssertionError  A-EP-09: status 400                                                                       
+                      expected response to have status code 400 but got 200                                     
+                      at assertion:0 in test-script                                                             
+                      inside "PUT /api/users/me / A-EP-09 Phone chứa chữ cái bị từ chối"                        
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 04.  AssertionError  A-EP-10: status 400                                                                       
+                      expected response to have status code 400 but got 200                                     
+                      at assertion:0 in test-script                                                             
+                      inside "PUT /api/users/me / A-EP-10 Phone rỗng bị từ chối"                                
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 05.  AssertionError  A-EP-11: status 400                                                                       
+                      expected response to have status code 400 but got 200                                     
+                      at assertion:0 in test-script                                                             
+                      inside "PUT /api/users/me / A-EP-11 Phone có dấu gạch ngang bị từ chối"                   
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 06.  AssertionError  A-EP-12: status 400                                                                       
+                      expected response to have status code 400 but got 200                                     
+                      at assertion:0 in test-script                                                             
+                      inside "PUT /api/users/me / A-EP-12 Phone kiểu số thay vì chuỗi bị từ chối"               
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 07.  AssertionError  A-EP-13: status 400                                                                       
+                      expected response to have status code 400 but got 200                                     
+                      at assertion:0 in test-script                                                             
+                      inside "PUT /api/users/me / A-EP-13 Phone null bị từ chối"                                
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 08.  AssertionError  A-EP-14: status 400                                                                       
+                      expected response to have status code 400 but got 200                                     
+                      at assertion:0 in test-script                                                             
+                      inside "PUT /api/users/me / A-EP-14 Name rỗng bị từ chối"                                 
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 09.  AssertionError  A-EP-15: status 400                                                                       
+                      expected response to have status code 400 but got 200                                     
+                      at assertion:0 in test-script                                                             
+                      inside "PUT /api/users/me / A-EP-15 Name sai kiểu (số) bị từ chối"                        
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 10.  AssertionError  A-EP-17: status 400                                                                       
+                      expected response to have status code 400 but got 200                                     
+                      at assertion:0 in test-script                                                             
+                      inside "PUT /api/users/me / A-EP-17 shipping_address sai kiểu (mảng) bị từ chối"          
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 11.  AssertionError  A-BVA-01: status 400                                                                      
+                      expected response to have status code 400 but got 200                                     
+                      at assertion:0 in test-script                                                             
+                      inside "PUT /api/users/me / A-BVA-01 Phone 9 chữ số (dưới biên) bị từ chối"               
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 12.  AssertionError  A-BVA-04: status 400                                                                      
+                      expected response to have status code 400 but got 200                                     
+                      at assertion:0 in test-script                                                             
+                      inside "PUT /api/users/me / A-BVA-04 Phone 12 chữ số (trên biên) bị từ chối"              
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 13.  AssertionError  A-BVA-05: status 400                                                                      
+                      expected response to have status code 400 but got 200                                     
+                      at assertion:0 in test-script                                                             
+                      inside "PUT /api/users/me / A-BVA-05 Phone chỉ 1 chữ số '0' bị từ chối"                   
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 14.  AssertionError  A-SEC-08: body khớp                                                                       
+                      expected 'admin' to deeply equal 'user'                                                   
+                      at assertion:1 in test-script                                                             
+                      inside "PUT /api/users/me / A-SEC-08 Gửi kèm role=admin cùng hồ sơ: role không đổi"       
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 15.  AssertionError  A-SEC-09: body khớp                                                                       
+                      expected 'admin' to deeply equal 'user'                                                   
+                      at assertion:1 in test-script                                                             
+                      inside "PUT /api/users/me / A-SEC-09 Chỉ gửi role=admin: role không đổi"                  
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 16.  AssertionError  A-SEC-10: body khớp                                                                       
+                      expected 'Admin' to deeply equal 'user'                                                   
+                      at assertion:1 in test-script                                                             
+                      inside "PUT /api/users/me / A-SEC-10 role viết hoa 'Admin' không nâng quyền"              
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 17.  JSONError       A-SEC-16: schema phản hồi                                                                 
+                      Unexpected token '<' at 1:1                                                               
+                      <!DOCTYPE html>                                                                           
+                      ^                                                                                         
+                      at assertion:1 in test-script                                                             
+                      inside "PUT /api/users/me / A-SEC-16 Body JSON hỏng trả 400, không lộ chi tiết nội bộ"    
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 18.  AssertionError  A-SEC-17: schema phản hồi                                                                 
+                      expected data to satisfy schema but found following errors:                               
+                      data should NOT be valid                                                                  
+                      at assertion:1 in test-script                                                             
+                      inside "PUT /api/users/me / A-SEC-17 Hồ sơ trả về không chứa trường password"             
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 19.  AssertionError  A-SCHEMA-04: status 400                                                                   
+                      expected response to have status code 400 but got 200                                     
+                      at assertion:0 in test-script                                                             
+                      inside "PUT /api/users/me / A-SCHEMA-04 Phản hồi 400 do phone sai có dạng {error:string}" 
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 20.  AssertionError  A-SCHEMA-04: schema phản hồi                                                              
+                      expected data to satisfy schema but found following errors:                               
+                      data should have required property 'error'                                                
+                      at assertion:1 in test-script                                                             
+                      inside "PUT /api/users/me / A-SCHEMA-04 Phản hồi 400 do phone sai có dạng {error:string}" 
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 21.  JSONError       A-SCHEMA-05: schema phản hồi                                                              
+                      Unexpected token '<' at 1:1                                                               
+                      <!DOCTYPE html>                                                                           
+                      ^                                                                                         
+                      at assertion:1 in test-script                                                             
+                      inside "PUT /api/users/me / A-SCHEMA-05 Phản hồi 400 do JSON hỏng là JSON {error:string}" 
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 22.  AssertionError  A-EP-18: status 400                                                                       
+                      expected response to have status code 400 but got 200                                     
+                      at assertion:0 in test-script                                                             
+                      inside "PUT /api/users/me / A-EP-18 Phone có khoảng trắng hai đầu bị từ chối"             
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 23.  AssertionError  A-EP-19: status 400                                                                       
+                      expected response to have status code 400 but got 200                                     
+                      at assertion:0 in test-script                                                             
+                      inside "PUT /api/users/me / A-EP-19 Phone dạng +84 bị từ chối"                            
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 24.  AssertionError  A-BVA-08: status 400                                                                      
+                      expected response to have status code 400 but got 200                                     
+                      at assertion:0 in test-script                                                             
+                      inside "PUT /api/users/me / A-BVA-08 Phone 1000 chữ số bị từ chối"                        
+[90m     [39m[90m                [39m[90m                                                                                           [39m
+ 25.  AssertionError  A-EP-20: status 400                                                                       
+                      expected response to have status code 400 but got 200                                     
+                      at assertion:0 in test-script                                                             
+                      inside "PUT /api/users/me / A-EP-20 Name chỉ có khoảng trắng bị từ chối"                  
