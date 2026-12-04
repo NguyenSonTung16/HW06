@@ -208,7 +208,7 @@
             "FR-04"
         ],
         "spec_ref": "2.2",
-        "title": "Body rỗng không có trường nào để cập nhật",
+        "title": "Body rỗng là cập nhật không đổi gì, trả 200",
         "partition": "Body rỗng {}",
         "precondition": "User mới đăng ký và đăng nhập (fixture), chưa cập nhật hồ sơ",
         "request": {
@@ -218,8 +218,8 @@
             "body": {}
         },
         "expected": {
-            "status": 400,
-            "note": "Giả định #12: body {} (không có trường cập nhật) bị từ chối 400"
+            "status": 200,
+            "note": "Giả định #12: body {} là cập nhật một phần không có trường nào, trả 200 và giữ nguyên hồ sơ (nhất quán #4)"
         },
         "source": "AI",
         "fixture": "fresh_user",
