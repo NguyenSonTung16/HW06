@@ -370,7 +370,13 @@
     "ai_verdict": "INCOMPLETE",
     "reason": "Case trùng phân vùng với B-EP-01: đều hủy đơn pending của chủ đơn và kỳ vọng 200; khác biệt chỉ là dùng user seed thay fresh_user.",
     "fix": "Loại case trùng hoặc thay bằng một phân vùng có hành vi/điều kiện nghiệp vụ khác; đồng thời sửa precondition/fixture cho đúng user seed.",
-    "resolution": "fixed"
+    "resolution": "fixed",
+    "known_bug": "BUG-06",
+    "bug_triage": {
+      "by": "SV",
+      "on": "2026-12-04",
+      "run_result": "fail"
+    }
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -708,7 +714,13 @@
       }
     ],
     "id": "B-ST-05",
-    "ai_verdict": "VALID"
+    "ai_verdict": "VALID",
+    "known_bug": "BUG-07",
+    "bug_triage": {
+      "by": "SV",
+      "on": "2026-12-04",
+      "run_result": "fail"
+    }
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -974,7 +986,13 @@
     "ai_verdict": "INCOMPLETE",
     "reason": "Hủy lại đơn canceled đã được kiểm ở B-EP-04 và B-ST-03/B-ST-07; trạng thái hiện tại canceled nên case không kiểm chuyển đổi mới.",
     "fix": "Loại case trùng hoặc thay bằng một chuyển trạng thái invalid khác có oracle ở FR-10/#17.",
-    "resolution": "fixed"
+    "resolution": "fixed",
+    "known_bug": "BUG-06",
+    "bug_triage": {
+      "by": "SV",
+      "on": "2026-12-04",
+      "run_result": "fail"
+    }
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1167,7 +1185,13 @@
     "ai_verdict": "INVALID",
     "reason": "Đơn tạo ở pending. Sơ đồ FR-10 cho phép User/Admin hủy từ pending; Admin hủy đơn user khác không có căn cứ bị 404. #18 đang mở rộng ownership rule của user sang Admin.",
     "fix": "Đổi expected thành 200 theo FR-10, bỏ FR-11 khỏi requirements; thu hẹp #18 để chỉ giới hạn user thường, không giới hạn Admin.",
-    "resolution": "fixed"
+    "resolution": "fixed",
+    "known_bug": "BUG-06",
+    "bug_triage": {
+      "by": "SV",
+      "on": "2026-12-04",
+      "run_result": "fail"
+    }
   },
   {
     "api": "PUT /api/orders/:id/cancel",
