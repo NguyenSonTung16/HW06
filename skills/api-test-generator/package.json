@@ -1,0 +1,14 @@
+{
+  "name": "api-test-generator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Agent Skill: AI-driven API test generator (spec -> test cases JSON -> Postman collection + Excel)",
+  "scripts": {
+    "test": "node --test scripts/test/pipeline.test.mjs scripts/test/spec.test.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "exceljs": "^4.4.0"
+  }
+}

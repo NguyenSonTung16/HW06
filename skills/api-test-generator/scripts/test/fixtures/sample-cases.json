@@ -1,0 +1,37 @@
+[
+  {
+    "id": "B-ST-01", "api": "PUT /api/orders/:id/cancel", "technique": "ST", "requirement": "FR-10",
+    "title": "User hủy đơn pending của mình thành công",
+    "partition": "pending -> canceled", "precondition": "User có 1 đơn pending",
+    "setup": [{ "method": "POST", "path": "/api/checkout", "auth": "user", "body": { "total_amount": 100, "shipping_address": "1 Le Loi" }, "save": { "orderId": "orderId" }, "expect_status": 200 }],
+    "request": { "method": "PUT", "path": "/api/orders/{{orderId}}/cancel", "auth": "user" },
+    "expected": { "status": 200, "body_match": { "message": "Order canceled successfully" } },
+    "ai_verdict": null, "source": "AI"
+  },
+  {
+    "id": "B-ST-02", "api": "PUT /api/orders/:id/cancel", "technique": "ST", "requirement": "FR-10",
+    "title": "User không được hủy đơn đang shipping",
+    "setup": [
+      { "method": "POST", "path": "/api/checkout", "auth": "user", "body": { "total_amount": 100, "shipping_address": "1 Le Loi" }, "save": { "orderId": "orderId" }, "expect_status": 200 },
+      { "method": "PUT", "path": "/api/admin/orders/{{orderId}}/status", "auth": "admin", "body": { "status": "confirmed" }, "expect_status": 200 },
+      { "method": "PUT", "path": "/api/admin/orders/{{orderId}}/status", "auth": "admin", "body": { "status": "shipping" }, "expect_status": 200 }
+    ],
+    "request": { "method": "PUT", "path": "/api/orders/{{orderId}}/cancel", "auth": "user" },
+    "expected": { "status": 400 },
+    "known_bug": "BUG-01", "source": "AI"
+  },
+  {
+    "id": "B-SEC-01", "api": "PUT /api/orders/:id/cancel", "technique": "SEC", "requirement": "SEC-01",
+    "title": "Không có token bị từ chối 401",
+    "request": { "method": "PUT", "path": "/api/orders/1/cancel", "auth": "none" },
+    "expected": { "status": 401, "schema": { "type": "object", "required": ["error"], "properties": { "error": { "type": "string" } } } },
+    "ai_verdict": "INCOMPLETE", "reason": "Thiếu kiểm schema lỗi", "fix": "Thêm schema", "source": "AI"
+  },
+  {
+    "id": "B-SEC-02", "api": "PUT /api/orders/:id/cancel", "technique": "SEC", "requirement": "SEC-02",
+    "title": "Body JSON hỏng trả 400",
+    "request": { "method": "PUT", "path": "/api/orders/1/cancel", "auth": "user", "raw_body": "{bad json" },
+    "expected": { "status": 400 },
+    "source": "SV", "why_ai_missed": "AI chỉ sinh body hợp lệ"
+  }
+]
