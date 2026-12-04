@@ -1048,7 +1048,13 @@
             }
         ],
         "id": "A-SEC-08",
-        "ai_verdict": "VALID"
+        "ai_verdict": "VALID",
+        "known_bug": "BUG-01",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -1084,7 +1090,13 @@
             }
         ],
         "id": "A-SEC-09",
-        "ai_verdict": "VALID"
+        "ai_verdict": "VALID",
+        "known_bug": "BUG-01",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",
@@ -1123,7 +1135,13 @@
             }
         ],
         "id": "A-SEC-10",
-        "ai_verdict": "VALID"
+        "ai_verdict": "VALID",
+        "known_bug": "BUG-01",
+        "bug_triage": {
+            "by": "SV",
+            "on": "2026-12-04",
+            "run_result": "fail"
+        }
     },
     {
         "api": "PUT /api/users/me",

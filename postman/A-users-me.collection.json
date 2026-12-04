@@ -4582,516 +4582,6 @@
           ]
         },
         {
-          "name": "[setup A-SEC-08.fresh1] fresh-user register",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/register",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "register"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup A-SEC-08.fresh2] fresh-user login",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "login"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
-                  "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup A-SEC-08.1] PUT /api/users/me",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/users/me",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "users",
-                "me"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Nguyen Van B\",\n  \"shipping_address\": \"2 Hai Ba Trung\",\n  \"phone\": \"0912345678\",\n  \"role\": \"admin\"\n}"
-            }
-          },
-          "event": []
-        },
-        {
-          "name": "A-SEC-08 Gửi kèm role=admin cùng hồ sơ: role không đổi",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/users/me",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "users",
-                "me"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('A-SEC-08: status 200', function () { pm.response.to.have.status(200); });",
-                  "pm.test('A-SEC-08: body khớp', function () {",
-                  "  const j = pm.response.json();",
-                  "  pm.expect(j[\"role\"]).to.eql(\"user\");",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup A-SEC-09.fresh1] fresh-user register",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/register",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "register"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup A-SEC-09.fresh2] fresh-user login",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "login"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
-                  "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup A-SEC-09.1] PUT /api/users/me",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/users/me",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "users",
-                "me"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"role\": \"admin\"\n}"
-            }
-          },
-          "event": []
-        },
-        {
-          "name": "A-SEC-09 Chỉ gửi role=admin: role không đổi",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/users/me",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "users",
-                "me"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('A-SEC-09: status 200', function () { pm.response.to.have.status(200); });",
-                  "pm.test('A-SEC-09: body khớp', function () {",
-                  "  const j = pm.response.json();",
-                  "  pm.expect(j[\"role\"]).to.eql(\"user\");",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup A-SEC-10.fresh1] fresh-user register",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/register",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "register"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup A-SEC-10.fresh2] fresh-user login",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "login"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
-                  "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup A-SEC-10.1] PUT /api/users/me",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/users/me",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "users",
-                "me"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Nguyen Van B\",\n  \"shipping_address\": \"2 Hai Ba Trung\",\n  \"phone\": \"0912345678\",\n  \"role\": \"Admin\"\n}"
-            }
-          },
-          "event": []
-        },
-        {
-          "name": "A-SEC-10 role viết hoa 'Admin' không nâng quyền",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/users/me",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "users",
-                "me"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('A-SEC-10: status 200', function () { pm.response.to.have.status(200); });",
-                  "pm.test('A-SEC-10: body khớp', function () {",
-                  "  const j = pm.response.json();",
-                  "  pm.expect(j[\"role\"]).to.eql(\"user\");",
-                  "});"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "name": "[setup A-SEC-11.fresh1] fresh-user register",
           "request": {
             "method": "POST",
@@ -7845,6 +7335,521 @@
                   "});"
                 ]
               }
+            }
+          ]
+        },
+        {
+          "name": "known-bugs",
+          "item": [
+            {
+              "name": "[setup A-SEC-08.fresh1] fresh-user register",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "register"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup A-SEC-08.fresh2] fresh-user login",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup A-SEC-08.1] PUT /api/users/me",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/users/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Nguyen Van B\",\n  \"shipping_address\": \"2 Hai Ba Trung\",\n  \"phone\": \"0912345678\",\n  \"role\": \"admin\"\n}"
+                }
+              },
+              "event": []
+            },
+            {
+              "name": "A-SEC-08 Gửi kèm role=admin cùng hồ sơ: role không đổi",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/users/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('A-SEC-08: status 200', function () { pm.response.to.have.status(200); });",
+                      "pm.test('A-SEC-08: body khớp', function () {",
+                      "  const j = pm.response.json();",
+                      "  pm.expect(j[\"role\"]).to.eql(\"user\");",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup A-SEC-09.fresh1] fresh-user register",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "register"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup A-SEC-09.fresh2] fresh-user login",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup A-SEC-09.1] PUT /api/users/me",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/users/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"role\": \"admin\"\n}"
+                }
+              },
+              "event": []
+            },
+            {
+              "name": "A-SEC-09 Chỉ gửi role=admin: role không đổi",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/users/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('A-SEC-09: status 200', function () { pm.response.to.have.status(200); });",
+                      "pm.test('A-SEC-09: body khớp', function () {",
+                      "  const j = pm.response.json();",
+                      "  pm.expect(j[\"role\"]).to.eql(\"user\");",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup A-SEC-10.fresh1] fresh-user register",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "register"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup A-SEC-10.fresh2] fresh-user login",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup A-SEC-10.1] PUT /api/users/me",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/users/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Nguyen Van B\",\n  \"shipping_address\": \"2 Hai Ba Trung\",\n  \"phone\": \"0912345678\",\n  \"role\": \"Admin\"\n}"
+                }
+              },
+              "event": []
+            },
+            {
+              "name": "A-SEC-10 role viết hoa 'Admin' không nâng quyền",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/users/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "me"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('A-SEC-10: status 200', function () { pm.response.to.have.status(200); });",
+                      "pm.test('A-SEC-10: body khớp', function () {",
+                      "  const j = pm.response.json();",
+                      "  pm.expect(j[\"role\"]).to.eql(\"user\");",
+                      "});"
+                    ]
+                  }
+                }
+              ]
             }
           ]
         }
