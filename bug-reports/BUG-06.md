@@ -33,7 +33,10 @@ SUT `ttbhanh/eshop-sut` chạy cục bộ (Express + SQLite, cổng 3000), Newma
 
 ## Bằng chứng
 - `reports/B-orders-cancel/newman.json`: ba case FAIL với thông báo "expected response to have status code 200 but got 404" (B-SEC-05, B-EP-08) và 400 nhận 404 (B-ST-10).
-- Ảnh console của sinh viên cho API B: chưa có, sẽ bổ sung vào `evidence/` trước khi đăng GitHub Issue.
+- `evidence/B-console-3-bug06-sec05.png`: B-SEC-05 trả 404 khi Admin hủy đơn pending của user.
+- `evidence/B-console-4-bug06-st10.png`: B-ST-10 trả 404 thay vì 400.
+- `evidence/B-console-5-bug06-ep08.png`: B-EP-08 trả 404 khi Admin hủy đơn confirmed của user.
+- `evidence/B-console-2-tong-ket.png`: bảng tổng kết có 4 FAIL, trong đó có B-ST-05 (dùng cho BUG-07).
 
 ## Ghi chú
 - Không ghi mã GitHub Issue cho đến khi issue được đăng.
