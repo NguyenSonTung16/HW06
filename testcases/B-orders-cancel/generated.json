@@ -36,7 +36,8 @@
         "expect_status": 200
       }
     ],
-    "id": "B-EP-01"
+    "id": "B-EP-01",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -84,7 +85,8 @@
         "expect_status": 200
       }
     ],
-    "id": "B-EP-02"
+    "id": "B-EP-02",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -94,7 +96,7 @@
     ],
     "spec_ref": "4.6",
     "title": "Đơn không tồn tại trả 404",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "precondition": "Người dùng fresh_user đăng nhập; không tạo đơn trong setup; ID 999999 được bảo đảm không khớp đơn nào.",
     "request": {
       "method": "PUT",
       "path": "/api/orders/999999/cancel",
@@ -118,7 +120,10 @@
     "source": "AI",
     "fixture": "fresh_user",
     "partition": "Đơn không tồn tại",
-    "id": "B-EP-03"
+    "id": "B-EP-03",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "Expected 404 phù hợp giả định #18, nhưng precondition nói đơn được tạo trong setup trong khi setup rỗng.",
+    "fix": "Sửa precondition thành user đã đăng nhập và dùng order ID được bảo đảm không tồn tại; hoặc tạo dữ liệu sao cho ID không thể va chạm."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -163,7 +168,8 @@
         "expect_status": 200
       }
     ],
-    "id": "B-EP-04"
+    "id": "B-EP-04",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -229,7 +235,8 @@
         "expect_status": 200
       }
     ],
-    "id": "B-EP-05"
+    "id": "B-EP-05",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -239,7 +246,7 @@
     ],
     "spec_ref": "4.6",
     "title": "Id không phải số trả 404",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "precondition": "Người dùng fresh_user đăng nhập; không tạo đơn trong setup; id 'abc' không khớp đơn nào.",
     "request": {
       "method": "PUT",
       "path": "/api/orders/abc/cancel",
@@ -252,7 +259,10 @@
     "source": "AI",
     "fixture": "fresh_user",
     "partition": "Id chữ cái",
-    "id": "B-EP-06"
+    "id": "B-EP-06",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "Expected 404 có căn cứ ở #19, nhưng precondition nói có đơn tạo ở setup trong khi case không có setup và ID abc không cần đơn tồn tại.",
+    "fix": "Sửa precondition để nêu user đăng nhập; không yêu cầu đơn được tạo."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -262,18 +272,18 @@
     ],
     "spec_ref": "4.6",
     "title": "Body thừa trường status bị bỏ qua, đơn vẫn canceled",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo trong setup; PUT kèm body status=delivered trong setup.",
     "request": {
-      "method": "PUT",
-      "path": "/api/orders/{{orderId}}/cancel",
-      "auth": "fresh",
-      "body": {
-        "status": "delivered"
-      }
+      "method": "GET",
+      "path": "/api/orders/{{orderId}}",
+      "auth": "none"
     },
     "expected": {
       "status": 200,
-      "note": "Giả định #21: trường status trong body bị bỏ qua"
+      "body_match": {
+        "status": "canceled"
+      },
+      "note": "Giả định #21: trường status trong body bị bỏ qua; trạng thái cuối là canceled"
     },
     "source": "AI",
     "fixture": "fresh_user",
@@ -291,9 +301,21 @@
           "orderId": "orderId"
         },
         "expect_status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/orders/{{orderId}}/cancel",
+        "auth": "fresh",
+        "body": {
+          "status": "delivered"
+        },
+        "expect_status": 200
       }
     ],
-    "id": "B-EP-07"
+    "id": "B-EP-07",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "Case chỉ kiểm PUT trả 200, chưa xác nhận trường status thừa bị bỏ qua hay trạng thái cuối vẫn là canceled như title/giả định #21.",
+    "fix": "Thêm hậu điều kiện GET đơn để xác nhận trạng thái canceled, hoặc đổi cấu trúc setup/request để GET là bước assertion sau PUT."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -302,26 +324,26 @@
       "FR-10"
     ],
     "spec_ref": "4.6",
-    "title": "Người dùng test hủy đơn pending của mình trả 200",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "title": "Admin hủy đơn confirmed của user trả 200",
+    "precondition": "Người dùng fresh_user đăng nhập; đơn tạo trong setup rồi admin chuyển sang confirmed; request dùng token admin.",
     "request": {
       "method": "PUT",
       "path": "/api/orders/{{orderId}}/cancel",
-      "auth": "user",
+      "auth": "admin",
       "expect_status": 200
     },
     "expected": {
       "status": 200,
-      "note": "FR-10: pending → canceled hợp lệ với chủ đơn khác"
+      "note": "FR-10: đơn confirmed hủy được; Admin có thể hủy theo FR-10"
     },
     "source": "AI",
     "fixture": "fresh_user",
-    "partition": "Đơn pending, chủ đơn là user test",
+    "partition": "Admin, đơn confirmed của user",
     "setup": [
       {
         "method": "POST",
         "path": "/api/checkout",
-        "auth": "user",
+        "auth": "fresh",
         "body": {
           "total_amount": 100000,
           "shipping_address": "2 Hai Ba Trung"
@@ -330,9 +352,21 @@
           "orderId": "orderId"
         },
         "expect_status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/admin/orders/{{orderId}}/status",
+        "auth": "admin",
+        "body": {
+          "status": "confirmed"
+        },
+        "expect_status": 200
       }
     ],
-    "id": "B-EP-08"
+    "id": "B-EP-08",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "Case trùng phân vùng với B-EP-01: đều hủy đơn pending của chủ đơn và kỳ vọng 200; khác biệt chỉ là dùng user seed thay fresh_user.",
+    "fix": "Loại case trùng hoặc thay bằng một phân vùng có hành vi/điều kiện nghiệp vụ khác; đồng thời sửa precondition/fixture cho đúng user seed."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -342,7 +376,7 @@
     ],
     "spec_ref": "4.6",
     "title": "Id bằng 0 trả 404",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "precondition": "Người dùng fresh_user đăng nhập; không tạo đơn trong setup; id 0 không khớp đơn nào.",
     "request": {
       "method": "PUT",
       "path": "/api/orders/0/cancel",
@@ -355,7 +389,10 @@
     "source": "AI",
     "fixture": "fresh_user",
     "partition": "Id biên dưới 0",
-    "id": "B-BVA-01"
+    "id": "B-BVA-01",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "Expected 404 theo #19 hợp lý, nhưng precondition nói tạo đơn trong setup trong khi không có setup và ID 0 được dùng như ID không hợp lệ.",
+    "fix": "Sửa precondition thành user đăng nhập; nêu ID 0 không khớp đơn nào theo giả định #19."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -365,7 +402,7 @@
     ],
     "spec_ref": "4.6",
     "title": "Id âm -1 trả 404",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "precondition": "Người dùng fresh_user đăng nhập; không tạo đơn trong setup; id -1 không khớp đơn nào.",
     "request": {
       "method": "PUT",
       "path": "/api/orders/-1/cancel",
@@ -378,7 +415,10 @@
     "source": "AI",
     "fixture": "fresh_user",
     "partition": "Id biên âm",
-    "id": "B-BVA-02"
+    "id": "B-BVA-02",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "Expected 404 theo #19 hợp lý, nhưng precondition nói tạo đơn trong setup trong khi không có setup và ID -1 được dùng như ID không hợp lệ.",
+    "fix": "Sửa precondition thành user đăng nhập; nêu ID âm không khớp đơn nào theo giả định #19."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -388,7 +428,7 @@
     ],
     "spec_ref": "4.6",
     "title": "Id quá lớn 2147483648 không gây lỗi máy chủ",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "precondition": "Người dùng fresh_user đăng nhập; không tạo đơn trong setup; kiểm id vượt int32, không yêu cầu đơn tồn tại.",
     "request": {
       "method": "PUT",
       "path": "/api/orders/2147483648/cancel",
@@ -401,7 +441,10 @@
     "source": "AI",
     "fixture": "fresh_user",
     "partition": "Id vượt biên int32",
-    "id": "B-BVA-03"
+    "id": "B-BVA-03",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "Robustness oracle #20 hợp lý, nhưng precondition nói tạo đơn trong setup trong khi case không có setup và ID vượt int32 không cần đơn tồn tại.",
+    "fix": "Sửa precondition thành user đăng nhập; ghi rõ case kiểm ID vượt int32, không yêu cầu tạo đơn."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -439,7 +482,8 @@
         "expect_status": 200
       }
     ],
-    "id": "B-ST-01"
+    "id": "B-ST-01",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -486,7 +530,8 @@
         "expect_status": 200
       }
     ],
-    "id": "B-ST-02"
+    "id": "B-ST-02",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -540,7 +585,8 @@
         "expect_status": 200
       }
     ],
-    "id": "B-ST-03"
+    "id": "B-ST-03",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -606,7 +652,8 @@
         "expect_status": 200
       }
     ],
-    "id": "B-ST-04"
+    "id": "B-ST-04",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -653,7 +700,8 @@
         "expect_status": 200
       }
     ],
-    "id": "B-ST-05"
+    "id": "B-ST-05",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -721,7 +769,8 @@
         "expect_status": 200
       }
     ],
-    "id": "B-ST-06"
+    "id": "B-ST-06",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -769,7 +818,8 @@
         "expect_status": 200
       }
     ],
-    "id": "B-ST-07"
+    "id": "B-ST-07",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -816,7 +866,8 @@
         "expect_status": 200
       }
     ],
-    "id": "B-ST-08"
+    "id": "B-ST-08",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -866,7 +917,8 @@
         "expect_status": 200
       }
     ],
-    "id": "B-ST-09"
+    "id": "B-ST-09",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -875,21 +927,21 @@
       "FR-10"
     ],
     "spec_ref": "4.6",
-    "title": "Hủy đơn pending lần hai trả 400",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "title": "Admin hủy lại đơn đã canceled bởi user trả 400",
+    "precondition": "Người dùng fresh_user đăng nhập; đơn tạo trong setup và user hủy trước; request dùng token admin.",
     "request": {
       "method": "PUT",
       "path": "/api/orders/{{orderId}}/cancel",
-      "auth": "fresh",
+      "auth": "admin",
       "expect_status": 400
     },
     "expected": {
       "status": 400,
-      "note": "Giả định #17"
+      "note": "Giả định #17: chuyển trạng thái không hợp lệ (canceled → canceled) trả 400"
     },
     "source": "AI",
     "fixture": "fresh_user",
-    "partition": "canceled → canceled từ pending",
+    "partition": "Admin, đơn đã canceled",
     "setup": [
       {
         "method": "POST",
@@ -911,7 +963,10 @@
         "expect_status": 200
       }
     ],
-    "id": "B-ST-10"
+    "id": "B-ST-10",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "Hủy lại đơn canceled đã được kiểm ở B-EP-04 và B-ST-03/B-ST-07; trạng thái hiện tại canceled nên case không kiểm chuyển đổi mới.",
+    "fix": "Loại case trùng hoặc thay bằng một chuyển trạng thái invalid khác có oracle ở FR-10/#17."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -922,7 +977,7 @@
     ],
     "spec_ref": "4.6",
     "title": "Không có token trả 401",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "precondition": "Request không có header Authorization; endpoint kiểm token trước khi tra đơn, không cần đơn trong setup.",
     "request": {
       "method": "PUT",
       "path": "/api/orders/1/cancel",
@@ -935,7 +990,10 @@
     "source": "AI",
     "fixture": "fresh_user",
     "partition": "Không có Authorization",
-    "id": "B-SEC-01"
+    "id": "B-SEC-01",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "401 theo giả định #3 hợp lý, nhưng precondition nói có đơn tạo trong setup trong khi setup rỗng; endpoint dùng ID cố định 1.",
+    "fix": "Sửa precondition: request không có token và auth được kiểm trước khi tra đơn; bỏ khẳng định đơn được tạo."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -945,7 +1003,7 @@
     ],
     "spec_ref": "4.6",
     "title": "Token sai chữ ký trả 403",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "precondition": "Request dùng token có chữ ký sai; không cần đơn trong setup.",
     "request": {
       "method": "PUT",
       "path": "/api/orders/1/cancel",
@@ -958,31 +1016,61 @@
     "source": "AI",
     "fixture": "fresh_user",
     "partition": "Token sai chữ ký",
-    "id": "B-SEC-02"
+    "id": "B-SEC-02",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "403 theo giả định #3 hợp lý, nhưng precondition nói có đơn tạo trong setup trong khi setup rỗng; endpoint dùng ID cố định 1.",
+    "fix": "Sửa precondition để phản ánh chỉ kiểm token sai; bỏ khẳng định đơn được tạo hoặc tạo đơn rõ ràng nếu thứ tự kiểm tra yêu cầu."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
     "technique": "SEC",
     "requirements": [
       "SEC-02",
-      "SEC-03"
+      "FR-10"
     ],
     "spec_ref": "4.6",
-    "title": "Token admin giả mạo trả 403",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "title": "Hủy bằng token sai không đổi trạng thái đơn pending",
+    "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo trong setup; PUT hủy bằng token sai trả 403 trong setup.",
     "request": {
-      "method": "PUT",
-      "path": "/api/orders/1/cancel",
-      "auth": "forged_admin"
+      "method": "GET",
+      "path": "/api/orders/{{orderId}}",
+      "auth": "none"
     },
     "expected": {
-      "status": 403,
-      "note": "Giả định #3: token giả mạo trả 403"
+      "status": 200,
+      "body_match": {
+        "status": "pending"
+      },
+      "note": "Giả định #3: token sai không hủy được; đơn vẫn pending"
     },
     "source": "AI",
     "fixture": "fresh_user",
     "partition": "Token forged admin",
-    "id": "B-SEC-03"
+    "id": "B-SEC-03",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "`forged_admin` được build-collection ký bằng jwtSecret nên chữ ký hợp lệ; token có id không tồn tại, vì vậy không thể xem là token sai chữ ký và expected 403 chưa có oracle. SEC-03 cũng nói về API Admin, không phải endpoint này.",
+    "fix": "Đổi thành token invalid thực sự nếu chỉ kiểm SEC-02 (và bỏ SEC-03), hoặc thêm oracle riêng cho JWT hợp lệ nhưng subject không tồn tại rồi chốt status.",
+    "setup": [
+      {
+        "method": "POST",
+        "path": "/api/checkout",
+        "auth": "fresh",
+        "body": {
+          "total_amount": 100000,
+          "shipping_address": "2 Hai Ba Trung"
+        },
+        "save": {
+          "orderId": "orderId"
+        },
+        "expect_status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/orders/{{orderId}}/cancel",
+        "auth": "invalid",
+        "expect_status": 403
+      }
+    ]
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -997,8 +1085,7 @@
     "request": {
       "method": "PUT",
       "path": "/api/orders/{{orderId}}/cancel",
-      "auth": "fresh",
-      "expect_status": 200
+      "auth": "fresh"
     },
     "expected": {
       "status": 404,
@@ -1022,26 +1109,29 @@
         "expect_status": 200
       }
     ],
-    "id": "B-SEC-04"
+    "id": "B-SEC-04",
+    "ai_verdict": "INVALID",
+    "reason": "request.expect_status=200 mâu thuẫn trực tiếp với expected.status=404; expect_status trong request không phải assertion chính nhưng gây hai oracle đối nghịch.",
+    "fix": "Bỏ request.expect_status; giữ expected.status=404 theo #18 cho user thường hủy đơn user khác."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
     "technique": "SEC",
     "requirements": [
       "SEC-02",
-      "FR-11"
+      "FR-10"
     ],
     "spec_ref": "4.6",
-    "title": "Admin hủy đơn của user thường trả 404",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "title": "Admin hủy đơn pending của user trả 200",
+    "precondition": "Người dùng fresh_user đăng nhập; đơn pending do fresh_user tạo trong setup; request dùng token admin.",
     "request": {
       "method": "PUT",
       "path": "/api/orders/{{orderId}}/cancel",
       "auth": "admin"
     },
     "expected": {
-      "status": 404,
-      "note": "FR-11: đơn không thuộc admin nên không hủy được (giả định #18)"
+      "status": 200,
+      "note": "FR-10: Admin hủy được đơn pending; giới hạn sở hữu (giả định #18) chỉ áp cho user thường"
     },
     "source": "AI",
     "fixture": "fresh_user",
@@ -1061,7 +1151,10 @@
         "expect_status": 200
       }
     ],
-    "id": "B-SEC-05"
+    "id": "B-SEC-05",
+    "ai_verdict": "INVALID",
+    "reason": "Đơn tạo ở pending. Sơ đồ FR-10 cho phép User/Admin hủy từ pending; Admin hủy đơn user khác không có căn cứ bị 404. #18 đang mở rộng ownership rule của user sang Admin.",
+    "fix": "Đổi expected thành 200 theo FR-10, bỏ FR-11 khỏi requirements; thu hẹp #18 để chỉ giới hạn user thường, không giới hạn Admin."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1072,10 +1165,10 @@
     ],
     "spec_ref": "4.6",
     "title": "Id chứa SQL injection trả 404",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo trong setup; id được tiêm SQL chứa orderId thật.",
     "request": {
       "method": "PUT",
-      "path": "/api/orders/1%20OR%201=1/cancel",
+      "path": "/api/orders/{{orderId}}%20OR%201=1/cancel",
       "auth": "fresh"
     },
     "expected": {
@@ -1085,7 +1178,25 @@
     "source": "AI",
     "fixture": "fresh_user",
     "partition": "SQLi trong path id",
-    "id": "B-SEC-06"
+    "id": "B-SEC-06",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "Request SQLi dùng ID cố định 1 nhưng không tạo đơn mục tiêu; với DB trống, 404 không chứng minh parameterized query đã ngăn hủy một đơn tồn tại.",
+    "fix": "Tạo đơn mục tiêu trong setup, dùng ID đó trong payload injection và kiểm rằng request không hủy/không truy cập được đơn; giữ SEC-05.",
+    "setup": [
+      {
+        "method": "POST",
+        "path": "/api/checkout",
+        "auth": "fresh",
+        "body": {
+          "total_amount": 100000,
+          "shipping_address": "2 Hai Ba Trung"
+        },
+        "save": {
+          "orderId": "orderId"
+        },
+        "expect_status": 200
+      }
+    ]
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1095,7 +1206,7 @@
     ],
     "spec_ref": "4.6",
     "title": "Authorization thiếu tiền tố Bearer trả 401",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "precondition": "Header Authorization là token trần, không có tiền tố Bearer; không cần đơn trong setup.",
     "request": {
       "method": "PUT",
       "path": "/api/orders/1/cancel",
@@ -1111,7 +1222,10 @@
     "source": "AI",
     "fixture": "fresh_user",
     "partition": "Authorization không có Bearer",
-    "id": "B-SEC-07"
+    "id": "B-SEC-07",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "401 hợp với header thiếu Bearer theo #3, nhưng precondition sai rằng có đơn được tạo trong setup; setup rỗng.",
+    "fix": "Sửa precondition thành chỉ kiểm header Authorization dạng token trần; không yêu cầu đơn tồn tại."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1120,8 +1234,8 @@
       "SEC-02"
     ],
     "spec_ref": "4.6",
-    "title": "Bearer rỗng trả 403",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "title": "Bearer rỗng trả 401",
+    "precondition": "Header Authorization là 'Bearer ' rỗng; không cần đơn trong setup.",
     "request": {
       "method": "PUT",
       "path": "/api/orders/1/cancel",
@@ -1131,13 +1245,16 @@
       }
     },
     "expected": {
-      "status": 403,
-      "note": "Giả định #3: token rỗng là token sai, 403"
+      "status": 401,
+      "note": "Giả định #3: Bearer rỗng coi như không có token, trả 401"
     },
     "source": "AI",
     "fixture": "fresh_user",
     "partition": "Bearer rỗng",
-    "id": "B-SEC-08"
+    "id": "B-SEC-08",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "#3 không chốt Bearer rỗng là token thiếu (401) hay token sai (403); expected 403 hiện chưa có quy tắc oracle rõ.",
+    "fix": "Chốt Bearer rỗng thuộc trường hợp thiếu token hay token sai trong giả định, rồi sửa status; đồng thời bỏ precondition nói có đơn trong setup."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1152,8 +1269,7 @@
     "request": {
       "method": "PUT",
       "path": "/api/orders/{{orderId}}/cancel",
-      "auth": "fresh",
-      "expect_status": 200
+      "auth": "fresh"
     },
     "expected": {
       "status": 404,
@@ -1177,7 +1293,10 @@
         "expect_status": 200
       }
     ],
-    "id": "B-SEC-09"
+    "id": "B-SEC-09",
+    "ai_verdict": "INVALID",
+    "reason": "request.expect_status=200 mâu thuẫn với expected.status=404, dù mục tiêu là user không hủy đơn thuộc admin.",
+    "fix": "Bỏ request.expect_status; giữ expected.status=404 theo #18 đã thu hẹp cho user thường."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1227,7 +1346,8 @@
         "expect_status": 200
       }
     ],
-    "id": "B-SCHEMA-01"
+    "id": "B-SCHEMA-01",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1237,7 +1357,7 @@
     ],
     "spec_ref": "4.6",
     "title": "Đơn không tồn tại trả 404 có body {error:string}",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "precondition": "Người dùng fresh_user đăng nhập; không tạo đơn trong setup; ID 999999 không khớp đơn nào.",
     "request": {
       "method": "PUT",
       "path": "/api/orders/999999/cancel",
@@ -1256,12 +1376,15 @@
           }
         }
       },
-      "note": "Giả định #6, #18"
+      "note": "Giả định #1, #18"
     },
     "source": "AI",
     "fixture": "fresh_user",
     "partition": "Phản hồi 404",
-    "id": "B-SCHEMA-02"
+    "id": "B-SCHEMA-02",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "Schema/status 404 có căn cứ ở #18, nhưng note còn dẫn #6 vốn chỉ quy định JSON lỗi 400 cho API A; precondition cũng nói có đơn tạo dù setup rỗng.",
+    "fix": "Sửa note thành #1 và #18; sửa precondition thành user đăng nhập và ID không tồn tại."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1271,7 +1394,7 @@
     ],
     "spec_ref": "4.6",
     "title": "Thiếu token trả 401 có body {error:string}",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "precondition": "Request không có token; không cần đơn trong setup.",
     "request": {
       "method": "PUT",
       "path": "/api/orders/1/cancel",
@@ -1290,12 +1413,15 @@
           }
         }
       },
-      "note": "Giả định #6"
+      "note": "Giả định #1, #3"
     },
     "source": "AI",
     "fixture": "fresh_user",
     "partition": "Phản hồi 401",
-    "id": "B-SCHEMA-03"
+    "id": "B-SCHEMA-03",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "401 và schema {error} có thể dựa trên #1 và #3/khảo sát, nhưng #6 chỉ áp lỗi 400 của API A; precondition nói có đơn tạo dù setup rỗng.",
+    "fix": "Sửa note thành #1 và #3; sửa precondition thành thiếu token, không yêu cầu đơn tồn tại."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1305,7 +1431,7 @@
     ],
     "spec_ref": "4.6",
     "title": "Token sai trả 403 có body {error:string}",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn hàng được tạo bằng checkout trong setup",
+    "precondition": "Request dùng token sai chữ ký; không cần đơn trong setup.",
     "request": {
       "method": "PUT",
       "path": "/api/orders/1/cancel",
@@ -1324,12 +1450,15 @@
           }
         }
       },
-      "note": "Giả định #6"
+      "note": "Giả định #1, #3"
     },
     "source": "AI",
     "fixture": "fresh_user",
     "partition": "Phản hồi 403",
-    "id": "B-SCHEMA-04"
+    "id": "B-SCHEMA-04",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "403 và schema {error} có thể dựa trên #1 và #3/khảo sát, nhưng #6 chỉ áp lỗi 400 của API A; precondition nói có đơn tạo dù setup rỗng.",
+    "fix": "Sửa note thành #1 và #3; sửa precondition thành token sai, không yêu cầu đơn tồn tại."
   },
   {
     "api": "PUT /api/orders/:id/cancel",
@@ -1385,6 +1514,7 @@
         "expect_status": 200
       }
     ],
-    "id": "B-SCHEMA-05"
+    "id": "B-SCHEMA-05",
+    "ai_verdict": "VALID"
   }
 ]
