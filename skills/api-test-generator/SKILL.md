@@ -45,7 +45,7 @@ Khi người báo audit xong, xử lý từng case không VALID **theo quyết �
 - Sau khi xử lý, chạy lại ngưỡng của G2. Nếu loại làm thiếu ngưỡng, sinh bổ sung (G1, G2) cho kỹ thuật thiếu; case mới chưa có verdict nên phải qua audit tiếp, quay lại đầu G3.
 
 ### G4. Bổ sung (**giao cho người**)
-Người viết ≥ 5 case/API mà AI bỏ sót (`source: "SV"` kèm `why_ai_missed` do người viết). Bạn chỉ giúp đưa case vào đúng schema nếu được nhờ: dùng `merge-testcases.mjs --base`; vẫn không viết `why_ai_missed` thay họ. Kiểm bằng `validate-testcases.mjs ... --sv-min-per-api 5`.
+Người viết ≥ 5 case/API mà AI bỏ sót (`source: "SV"` kèm `why_ai_missed` do người viết) và tự gắn `ai_verdict` (thường VALID) cho case của mình ngay lúc viết, nên không cần quay lại G3. Bạn chỉ giúp đưa case vào đúng schema nếu được nhờ: dùng `merge-testcases.mjs --base`; vẫn không viết `why_ai_missed` thay họ. Kiểm bằng `validate-testcases.mjs ... --sv-min-per-api 5`.
 
 ### G5. Dựng collection (bạn tự làm, **bị chặn nếu audit chưa xong**)
 `node scripts/build-collection.mjs --cases testcases/<a>/generated.json [--cases ...] --out collection.json --env-out env.json`
