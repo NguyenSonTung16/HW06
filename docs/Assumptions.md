@@ -25,8 +25,8 @@
 | 19 | Id đơn không phải số nguyên hợp lệ (chữ, SQLi, `0`, số âm) không khớp đơn nào và trả 404 | Spec không nêu; 404 là hệ quả của tra cứu theo id | B (BVA, EP, SEC) | *(Sinh viên xác nhận 04/12/2026.)*
 | 20 | Id vượt biên int32 (2147483648) không gây lỗi máy chủ (không 5xx) | Robustness; spec không nêu giới hạn id | B (BVA) | *(Sinh viên xác nhận 04/12/2026.)*
 | 21 | Trường `status` gửi trong body của API hủy bị bỏ qua; hủy vẫn đi theo máy trạng thái | Spec không nêu cách xử lý body thừa | B (EP) | *(Sinh viên xác nhận 04/12/2026.)*
-| 22 | `status` trong body của API admin không thuộc 5 giá trị hợp lệ (sai chính tả, sai hoa thường, có khoảng trắng, rỗng, `null`, kiểu số, chứa SQL) hoặc thiếu trả 400 với `{"error": string}` | Spec 6.2 liệt kê 5 giá trị; mã 400 là quy ước | C (EP, SEC) |
-| 23 | Trường thừa trong body của API đổi trạng thái bị bỏ qua; chuyển hợp lệ vẫn trả 200 | Spec không nêu cách xử lý body thừa | C (EP) |
-| 24 | Chuyển thành công trả 200 `{"message": string}` và trạng thái đơn đọc lại qua `GET /api/orders/:id` đúng giá trị mới; chuyển bị từ chối không đổi trạng thái đơn | FR-18 (State Machine của FR-10); `GET /api/orders/:id` dùng làm bước kiểm | C (ST) |
+| 22 | `status` trong body của API admin không thuộc 5 giá trị hợp lệ (sai chính tả, sai hoa thường, có khoảng trắng, rỗng, `null`, kiểu số, chứa SQL) hoặc thiếu trả 400 với `{"error": string}` | Spec 6.2 liệt kê 5 giá trị; mã 400 là quy ước | C (EP, SEC) | *(Sinh viên xác nhận 05/12/2026.)*
+| 23 | Trường thừa trong body của API đổi trạng thái bị bỏ qua; chuyển hợp lệ vẫn trả 200 | Spec không nêu cách xử lý body thừa | C (EP) | *(Sinh viên chấp nhận làm oracle đã chọn 05/12/2026; đây là chính sách bổ sung, không phải yêu cầu ghi trong spec.)*
+| 24 | Chuyển thành công trả 200 `{"message": string}` và trạng thái đơn đọc lại qua `GET /api/orders/:id` đúng giá trị mới; chuyển bị từ chối không đổi trạng thái đơn | FR-18 (State Machine của FR-10); `GET /api/orders/:id` dùng làm bước kiểm | C (ST) | *(Sinh viên xác nhận 05/12/2026.)*
 
 Lưu ý: các giả định 2, 4, 12 có thể hỏi giảng viên/TA để xác nhận; nếu được xác nhận khác, sửa bảng này và các case liên quan ở bước audit (G3).

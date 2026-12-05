@@ -38,7 +38,8 @@
       "status": 400,
       "note": "Giả định #22"
     },
-    "id": "C-EP-01"
+    "id": "C-EP-01",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -79,7 +80,8 @@
       "status": 400,
       "note": "Giả định #22"
     },
-    "id": "C-EP-02"
+    "id": "C-EP-02",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -120,7 +122,8 @@
       "status": 400,
       "note": "Giả định #22"
     },
-    "id": "C-EP-03"
+    "id": "C-EP-03",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -159,7 +162,8 @@
       "status": 400,
       "note": "Giả định #22"
     },
-    "id": "C-EP-04"
+    "id": "C-EP-04",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -200,7 +204,8 @@
       "status": 400,
       "note": "Giả định #22"
     },
-    "id": "C-EP-05"
+    "id": "C-EP-05",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -241,7 +246,8 @@
       "status": 400,
       "note": "Giả định #22"
     },
-    "id": "C-EP-06"
+    "id": "C-EP-06",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -282,7 +288,8 @@
       "status": 400,
       "note": "Giả định #22"
     },
-    "id": "C-EP-07"
+    "id": "C-EP-07",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -293,8 +300,8 @@
     "requirements": [
       "FR-18"
     ],
-    "title": "Body thừa trường được bỏ qua trả 200",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo bằng checkout trong setup; request dùng token admin",
+    "title": "Body thừa trường được bỏ qua, đơn thành confirmed",
+    "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo trong setup; admin gửi status=confirmed kèm trường thừa trong setup; request GET đơn bằng token chủ đơn",
     "partition": "Body có trường thừa",
     "setup": [
       {
@@ -309,22 +316,34 @@
           "orderId": "orderId"
         },
         "expect_status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/admin/orders/{{orderId}}/status",
+        "auth": "admin",
+        "body": {
+          "status": "confirmed",
+          "extra": "x"
+        },
+        "expect_status": 200
       }
     ],
     "request": {
-      "method": "PUT",
-      "path": "/api/admin/orders/{{orderId}}/status",
-      "auth": "admin",
-      "body": {
-        "status": "confirmed",
-        "extra": "x"
-      }
+      "method": "GET",
+      "path": "/api/orders/{{orderId}}",
+      "auth": "fresh"
     },
     "expected": {
       "status": 200,
-      "note": "Giả định #23: trường thừa bị bỏ qua"
+      "body_match": {
+        "status": "confirmed"
+      },
+      "note": "Giả định #23: trường thừa bị bỏ qua; đọc lại đơn thấy confirmed"
     },
-    "id": "C-EP-08"
+    "id": "C-EP-08",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "Case chỉ kiểm status 200 nên chưa xác nhận trường thừa bị bỏ qua và trạng thái thật sự thành confirmed như giả định #23.",
+    "fix": "Đưa PUT có status=confirmed và extra vào setup với expect_status 200; dùng request GET đơn bằng token admin/fresh và kiểm status=confirmed."
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -350,7 +369,8 @@
       "status": 404,
       "note": "Giả định #18"
     },
-    "id": "C-EP-09"
+    "id": "C-EP-09",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -376,7 +396,8 @@
       "status": 404,
       "note": "Giả định #19"
     },
-    "id": "C-EP-10"
+    "id": "C-EP-10",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -402,7 +423,8 @@
       "status": 404,
       "note": "Giả định #19"
     },
-    "id": "C-BVA-01"
+    "id": "C-BVA-01",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -428,7 +450,8 @@
       "status": 404,
       "note": "Giả định #19"
     },
-    "id": "C-BVA-02"
+    "id": "C-BVA-02",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -454,7 +477,8 @@
       "status_max": 500,
       "note": "Giả định #20"
     },
-    "id": "C-BVA-03"
+    "id": "C-BVA-03",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -497,7 +521,8 @@
       "status": 200,
       "note": "FR-10: pending → confirmed hợp lệ"
     },
-    "id": "C-ST-01"
+    "id": "C-ST-01",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -549,7 +574,8 @@
       "status": 200,
       "note": "FR-10: confirmed → shipping hợp lệ"
     },
-    "id": "C-ST-02"
+    "id": "C-ST-02",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -610,7 +636,8 @@
       "status": 200,
       "note": "FR-10: shipping → delivered hợp lệ"
     },
-    "id": "C-ST-03"
+    "id": "C-ST-03",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -653,7 +680,8 @@
       "status": 200,
       "note": "FR-10: pending → canceled hợp lệ"
     },
-    "id": "C-ST-04"
+    "id": "C-ST-04",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -705,7 +733,8 @@
       "status": 200,
       "note": "FR-10: confirmed → canceled hợp lệ"
     },
-    "id": "C-ST-05"
+    "id": "C-ST-05",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -748,7 +777,8 @@
       "status": 400,
       "note": "Giả định #17: chuyển trạng thái không hợp lệ trả 400"
     },
-    "id": "C-ST-06"
+    "id": "C-ST-06",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -791,7 +821,8 @@
       "status": 400,
       "note": "Giả định #17: chuyển trạng thái không hợp lệ trả 400"
     },
-    "id": "C-ST-07"
+    "id": "C-ST-07",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -834,7 +865,8 @@
       "status": 400,
       "note": "Giả định #17: chuyển trạng thái không hợp lệ trả 400"
     },
-    "id": "C-ST-08"
+    "id": "C-ST-08",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -886,7 +918,8 @@
       "status": 400,
       "note": "Giả định #17: chuyển trạng thái không hợp lệ trả 400"
     },
-    "id": "C-ST-09"
+    "id": "C-ST-09",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -938,7 +971,8 @@
       "status": 400,
       "note": "Giả định #17: chuyển trạng thái không hợp lệ trả 400"
     },
-    "id": "C-ST-10"
+    "id": "C-ST-10",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1008,7 +1042,8 @@
       "status": 400,
       "note": "Giả định #17: chuyển trạng thái không hợp lệ trả 400"
     },
-    "id": "C-ST-11"
+    "id": "C-ST-11",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1060,7 +1095,8 @@
       "status": 400,
       "note": "Giả định #17: chuyển trạng thái không hợp lệ trả 400"
     },
-    "id": "C-ST-12"
+    "id": "C-ST-12",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1112,7 +1148,8 @@
       "status": 400,
       "note": "Giả định #17: chuyển trạng thái không hợp lệ trả 400"
     },
-    "id": "C-ST-13"
+    "id": "C-ST-13",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1163,7 +1200,8 @@
       },
       "note": "Giả định #24"
     },
-    "id": "C-ST-14"
+    "id": "C-ST-14",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1214,7 +1252,8 @@
       },
       "note": "Giả định #24"
     },
-    "id": "C-ST-15"
+    "id": "C-ST-15",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1242,7 +1281,8 @@
       "status": 401,
       "note": "Giả định #3: thiếu token trả 401"
     },
-    "id": "C-SEC-01"
+    "id": "C-SEC-01",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1270,7 +1310,8 @@
       "status": 403,
       "note": "Giả định #3: token sai trả 403"
     },
-    "id": "C-SEC-02"
+    "id": "C-SEC-02",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1301,7 +1342,8 @@
       "status": 401,
       "note": "Giả định #3: header không có Bearer coi như không có token"
     },
-    "id": "C-SEC-03"
+    "id": "C-SEC-03",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1332,7 +1374,8 @@
       "status": 401,
       "note": "Giả định #3: Bearer rỗng coi như không có token"
     },
-    "id": "C-SEC-04"
+    "id": "C-SEC-04",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1374,7 +1417,8 @@
       "status": 403,
       "note": "SEC-03, giả định #3: API admin phải kiểm role admin"
     },
-    "id": "C-SEC-05"
+    "id": "C-SEC-05",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1416,7 +1460,8 @@
       "status": 403,
       "note": "SEC-03, giả định #3"
     },
-    "id": "C-SEC-06"
+    "id": "C-SEC-06",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1458,7 +1503,8 @@
       "status": 403,
       "note": "SEC-03: kiểm quyền trước kiểm máy trạng thái"
     },
-    "id": "C-SEC-07"
+    "id": "C-SEC-07",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1470,8 +1516,8 @@
       "SEC-05",
       "FR-18"
     ],
-    "title": "Id chứa SQL injection trả 404",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo trong setup; id được tiêm SQL chứa orderId thật; request dùng token admin",
+    "title": "Id chứa SQL injection trả 404 và không đổi trạng thái đơn",
+    "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo trong setup; PUT với id tiêm SQL (chứa orderId thật) trả 404 trong setup; request GET đơn bằng token chủ đơn",
     "partition": "SQLi trong path id",
     "setup": [
       {
@@ -1486,21 +1532,33 @@
           "orderId": "orderId"
         },
         "expect_status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/admin/orders/{{orderId}}%20OR%201=1/status",
+        "auth": "admin",
+        "body": {
+          "status": "confirmed"
+        },
+        "expect_status": 404
       }
     ],
     "request": {
-      "method": "PUT",
-      "path": "/api/admin/orders/{{orderId}}%20OR%201=1/status",
-      "auth": "admin",
-      "body": {
-        "status": "confirmed"
-      }
+      "method": "GET",
+      "path": "/api/orders/{{orderId}}",
+      "auth": "fresh"
     },
     "expected": {
-      "status": 404,
-      "note": "SEC-05: payload trong id không đổi trạng thái đơn nào (giả định #19)"
+      "status": 200,
+      "body_match": {
+        "status": "pending"
+      },
+      "note": "SEC-05: payload trong id không đổi trạng thái đơn (giả định #19)"
     },
-    "id": "C-SEC-08"
+    "id": "C-SEC-08",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "Có orderId thật trong payload SQLi và expected 404, nhưng case không đọc lại order nên chưa chứng minh trạng thái vẫn pending khi request bị từ chối.",
+    "fix": "Đưa PUT SQLi vào setup với expect_status 404; dùng request GET đơn và kiểm status vẫn pending để chứng minh không có side effect."
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1512,8 +1570,8 @@
       "SEC-05",
       "FR-18"
     ],
-    "title": "Status chứa SQL injection trả 400",
-    "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo trong setup; request dùng token admin",
+    "title": "Status chứa SQL injection trả 400 và không đổi trạng thái đơn",
+    "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo trong setup; PUT với status chứa SQL trả 400 trong setup; request GET đơn bằng token chủ đơn",
     "partition": "SQLi trong body status",
     "setup": [
       {
@@ -1528,21 +1586,33 @@
           "orderId": "orderId"
         },
         "expect_status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/admin/orders/{{orderId}}/status",
+        "auth": "admin",
+        "body": {
+          "status": "confirmed' OR '1'='1"
+        },
+        "expect_status": 400
       }
     ],
     "request": {
-      "method": "PUT",
-      "path": "/api/admin/orders/{{orderId}}/status",
-      "auth": "admin",
-      "body": {
-        "status": "confirmed' OR '1'='1"
-      }
+      "method": "GET",
+      "path": "/api/orders/{{orderId}}",
+      "auth": "fresh"
     },
     "expected": {
-      "status": 400,
-      "note": "SEC-05, giả định #22"
+      "status": 200,
+      "body_match": {
+        "status": "pending"
+      },
+      "note": "SEC-05, giả định #22: đơn không đổi trạng thái"
     },
-    "id": "C-SEC-09"
+    "id": "C-SEC-09",
+    "ai_verdict": "INCOMPLETE",
+    "reason": "Expected 400 xác nhận input status chứa SQL bị từ chối, nhưng chưa kiểm trạng thái đơn không bị thay đổi; status code riêng chưa đủ cho mục tiêu SEC-05.",
+    "fix": "Đưa PUT SQLi vào setup với expect_status 400; dùng request GET đơn và kiểm status vẫn pending."
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1594,7 +1664,8 @@
       },
       "note": "Giả định #1"
     },
-    "id": "C-SCHEMA-01"
+    "id": "C-SCHEMA-01",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1632,7 +1703,8 @@
       },
       "note": "Giả định #1, #18"
     },
-    "id": "C-SCHEMA-02"
+    "id": "C-SCHEMA-02",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1684,7 +1756,8 @@
       },
       "note": "Giả định #1, #17"
     },
-    "id": "C-SCHEMA-03"
+    "id": "C-SCHEMA-03",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1722,7 +1795,8 @@
       },
       "note": "Giả định #1, #3"
     },
-    "id": "C-SCHEMA-04"
+    "id": "C-SCHEMA-04",
+    "ai_verdict": "VALID"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1760,6 +1834,7 @@
       },
       "note": "Giả định #1, #3"
     },
-    "id": "C-SCHEMA-05"
+    "id": "C-SCHEMA-05",
+    "ai_verdict": "VALID"
   }
 ]
