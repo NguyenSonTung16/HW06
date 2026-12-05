@@ -1,0 +1,257 @@
+[
+  {
+    "api": "PUT /api/admin/orders/:id/status",
+    "technique": "EP",
+    "requirements": [
+      "FR-18"
+    ],
+    "spec_ref": "6.2",
+    "title": "Body JSON là mảng không có status bị từ chối 400",
+    "partition": "Top-level body không phải object",
+    "precondition": "Đơn pending được tạo; Admin gửi JSON array thay vì object",
+    "setup": [
+      {
+        "method": "POST",
+        "path": "/api/checkout",
+        "auth": "fresh",
+        "body": {
+          "total_amount": 100000,
+          "shipping_address": "2 Hai Ba Trung"
+        },
+        "save": {
+          "orderId": "orderId"
+        },
+        "expect_status": 200
+      }
+    ],
+    "request": {
+      "method": "PUT",
+      "path": "/api/admin/orders/{{orderId}}/status",
+      "auth": "admin",
+      "body": [
+        "confirmed"
+      ]
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định #22: thiếu status hợp lệ trả 400"
+    },
+    "source": "SV",
+    "why_ai_missed": "Prompt EP thử các giá trị của thuộc tính status nhưng không thử kiểu cấu trúc top-level của JSON body.",
+    "ai_verdict": "VALID",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/admin/orders/:id/status",
+    "technique": "EP",
+    "requirements": [
+      "FR-18"
+    ],
+    "spec_ref": "6.2",
+    "title": "Status dạng mảng bị từ chối 400",
+    "partition": "status có kiểu array",
+    "precondition": "Đơn pending được tạo; Admin gửi status là mảng",
+    "setup": [
+      {
+        "method": "POST",
+        "path": "/api/checkout",
+        "auth": "fresh",
+        "body": {
+          "total_amount": 100000,
+          "shipping_address": "2 Hai Ba Trung"
+        },
+        "save": {
+          "orderId": "orderId"
+        },
+        "expect_status": 200
+      }
+    ],
+    "request": {
+      "method": "PUT",
+      "path": "/api/admin/orders/{{orderId}}/status",
+      "auth": "admin",
+      "body": {
+        "status": [
+          "confirmed"
+        ]
+      }
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định #22: status sai kiểu trả 400"
+    },
+    "source": "SV",
+    "why_ai_missed": "AI thử status kiểu số và null nhưng chưa bao phủ giá trị JSON dạng collection như array.",
+    "ai_verdict": "VALID",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/admin/orders/:id/status",
+    "technique": "EP",
+    "requirements": [
+      "FR-18"
+    ],
+    "spec_ref": "6.2",
+    "title": "Status có khoảng trắng cuối bị từ chối 400",
+    "partition": "Whitespace cuối giá trị status",
+    "precondition": "Đơn pending được tạo; Admin gửi status có trailing whitespace",
+    "setup": [
+      {
+        "method": "POST",
+        "path": "/api/checkout",
+        "auth": "fresh",
+        "body": {
+          "total_amount": 100000,
+          "shipping_address": "2 Hai Ba Trung"
+        },
+        "save": {
+          "orderId": "orderId"
+        },
+        "expect_status": 200
+      }
+    ],
+    "request": {
+      "method": "PUT",
+      "path": "/api/admin/orders/{{orderId}}/status",
+      "auth": "admin",
+      "body": {
+        "status": "confirmed "
+      }
+    },
+    "expected": {
+      "status": 400,
+      "note": "Giả định #22: status có whitespace không khớp giá trị hợp lệ"
+    },
+    "source": "SV",
+    "why_ai_missed": "Case AI chỉ kiểm khoảng trắng đầu; prompt không tách biến thể whitespace cuối.",
+    "ai_verdict": "VALID",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/admin/orders/:id/status",
+    "technique": "ST",
+    "requirements": [
+      "FR-18",
+      "FR-10"
+    ],
+    "spec_ref": "6.2",
+    "title": "Admin không chuyển tiếp đơn đã bị user hủy",
+    "partition": "User hủy pending; Admin thử canceled → confirmed; trạng thái vẫn canceled",
+    "precondition": "User tạo và hủy đơn; Admin thử chuyển trạng thái; đọc lại bằng chủ đơn",
+    "setup": [
+      {
+        "method": "POST",
+        "path": "/api/checkout",
+        "auth": "fresh",
+        "body": {
+          "total_amount": 100000,
+          "shipping_address": "2 Hai Ba Trung"
+        },
+        "save": {
+          "orderId": "orderId"
+        },
+        "expect_status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/orders/{{orderId}}/cancel",
+        "auth": "fresh",
+        "expect_status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/admin/orders/{{orderId}}/status",
+        "auth": "admin",
+        "body": {
+          "status": "confirmed"
+        },
+        "expect_status": 400
+      }
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/orders/{{orderId}}",
+      "auth": "fresh"
+    },
+    "expected": {
+      "status": 200,
+      "body_match": {
+        "status": "canceled"
+      },
+      "note": "FR-10 và giả định #17, #24: canceled là cuối; request bị từ chối không đổi trạng thái"
+    },
+    "source": "SV",
+    "why_ai_missed": "AI tạo trạng thái canceled qua endpoint Admin rồi kiểm tra, nhưng chưa kiểm tra chuỗi liên API khi user hủy trước Admin action.",
+    "ai_verdict": "VALID",
+    "fixture": "fresh_user"
+  },
+  {
+    "api": "PUT /api/admin/orders/:id/status",
+    "technique": "ST",
+    "requirements": [
+      "FR-18",
+      "FR-10"
+    ],
+    "spec_ref": "6.2",
+    "title": "Toàn vòng đời đơn kết thúc ở delivered và đọc lại đúng trạng thái",
+    "partition": "Chuỗi pending → confirmed → shipping → delivered",
+    "precondition": "Đơn đi hết chuỗi chuyển hợp lệ; GET xác nhận trạng thái kết thúc",
+    "setup": [
+      {
+        "method": "POST",
+        "path": "/api/checkout",
+        "auth": "fresh",
+        "body": {
+          "total_amount": 100000,
+          "shipping_address": "2 Hai Ba Trung"
+        },
+        "save": {
+          "orderId": "orderId"
+        },
+        "expect_status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/admin/orders/{{orderId}}/status",
+        "auth": "admin",
+        "body": {
+          "status": "confirmed"
+        },
+        "expect_status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/admin/orders/{{orderId}}/status",
+        "auth": "admin",
+        "body": {
+          "status": "shipping"
+        },
+        "expect_status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/admin/orders/{{orderId}}/status",
+        "auth": "admin",
+        "body": {
+          "status": "delivered"
+        },
+        "expect_status": 200
+      }
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/orders/{{orderId}}",
+      "auth": "fresh"
+    },
+    "expected": {
+      "status": 200,
+      "body_match": {
+        "status": "delivered"
+      },
+      "note": "Giả định #24: chuyển thành công lưu đúng trạng thái cuối"
+    },
+    "source": "SV",
+    "why_ai_missed": "AI kiểm từng cạnh và đọc lại trạng thái confirmed, nhưng chưa có case readback sau khi hoàn tất toàn bộ vòng đời.",
+    "ai_verdict": "VALID"
+  }
+]

@@ -1560,5 +1560,260 @@
     ],
     "id": "B-SCHEMA-05",
     "ai_verdict": "VALID"
+  },
+  {
+    "api": "PUT /api/orders/:id/cancel",
+    "technique": "EP",
+    "requirements": [
+      "FR-10"
+    ],
+    "spec_ref": "4.6",
+    "title": "Admin hủy đơn pending do Admin tạo, trạng thái cuối canceled",
+    "partition": "Admin là chủ đơn; pending → canceled",
+    "precondition": "Admin tạo đơn pending và hủy bằng token Admin",
+    "setup": [
+      {
+        "method": "POST",
+        "path": "/api/checkout",
+        "auth": "admin",
+        "body": {
+          "total_amount": 100000,
+          "shipping_address": "2 Hai Ba Trung"
+        },
+        "save": {
+          "orderId": "orderId"
+        },
+        "expect_status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/orders/{{orderId}}/cancel",
+        "auth": "admin",
+        "expect_status": 200
+      }
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/orders/{{orderId}}",
+      "auth": "admin"
+    },
+    "expected": {
+      "status": 200,
+      "body_match": {
+        "status": "canceled"
+      },
+      "note": "FR-10: Admin hủy được đơn pending; kiểm tra trạng thái cuối"
+    },
+    "source": "SV",
+    "why_ai_missed": "Bộ AI kiểm user-owned orders và Admin trên đơn user, nhưng chưa kiểm trường hợp đơn do Admin sở hữu.",
+    "ai_verdict": "VALID",
+    "id": "B-EP-09"
+  },
+  {
+    "api": "PUT /api/orders/:id/cancel",
+    "technique": "EP",
+    "requirements": [
+      "FR-10"
+    ],
+    "spec_ref": "4.6",
+    "title": "Admin hủy đơn confirmed do Admin tạo, trạng thái cuối canceled",
+    "partition": "Admin là chủ đơn; confirmed → canceled",
+    "precondition": "Admin tạo đơn, chuyển confirmed rồi hủy bằng token Admin",
+    "setup": [
+      {
+        "method": "POST",
+        "path": "/api/checkout",
+        "auth": "admin",
+        "body": {
+          "total_amount": 100000,
+          "shipping_address": "2 Hai Ba Trung"
+        },
+        "save": {
+          "orderId": "orderId"
+        },
+        "expect_status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/admin/orders/{{orderId}}/status",
+        "auth": "admin",
+        "body": {
+          "status": "confirmed"
+        },
+        "expect_status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/orders/{{orderId}}/cancel",
+        "auth": "admin",
+        "expect_status": 200
+      }
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/orders/{{orderId}}",
+      "auth": "admin"
+    },
+    "expected": {
+      "status": 200,
+      "body_match": {
+        "status": "canceled"
+      },
+      "note": "FR-10: Admin hủy được đơn confirmed; kiểm tra trạng thái cuối"
+    },
+    "source": "SV",
+    "why_ai_missed": "Prompt trước bao phủ Admin hủy đơn user ở pending/confirmed nhưng chưa xét đơn do chính Admin tạo.",
+    "ai_verdict": "VALID",
+    "id": "B-EP-10"
+  },
+  {
+    "api": "PUT /api/orders/:id/cancel",
+    "technique": "SEC",
+    "requirements": [
+      "SEC-02",
+      "FR-11"
+    ],
+    "spec_ref": "4.6",
+    "title": "User không hủy được đơn confirmed của user khác, trả 404",
+    "partition": "IDOR ở trạng thái confirmed",
+    "precondition": "User seed tạo đơn; Admin chuyển đơn sang confirmed; fresh_user khác thử hủy",
+    "setup": [
+      {
+        "method": "POST",
+        "path": "/api/checkout",
+        "auth": "user",
+        "body": {
+          "total_amount": 100000,
+          "shipping_address": "2 Hai Ba Trung"
+        },
+        "save": {
+          "orderId": "orderId"
+        },
+        "expect_status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/api/admin/orders/{{orderId}}/status",
+        "auth": "admin",
+        "body": {
+          "status": "confirmed"
+        },
+        "expect_status": 200
+      }
+    ],
+    "request": {
+      "method": "PUT",
+      "path": "/api/orders/{{orderId}}/cancel",
+      "auth": "fresh"
+    },
+    "expected": {
+      "status": 404,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "note": "Giả định #18: user thường không hủy đơn của người khác"
+    },
+    "source": "SV",
+    "why_ai_missed": "Case IDOR trước chỉ dùng đơn pending; bộ sinh chưa kết hợp quyền sở hữu với trạng thái confirmed.",
+    "ai_verdict": "VALID",
+    "fixture": "fresh_user",
+    "id": "B-SEC-10"
+  },
+  {
+    "api": "PUT /api/orders/:id/cancel",
+    "technique": "BVA",
+    "requirements": [
+      "FR-10"
+    ],
+    "spec_ref": "4.6",
+    "title": "Id thập phân không khớp đơn, trả 404",
+    "partition": "ID không phải số nguyên: orderId.5",
+    "precondition": "Tạo đơn hợp lệ làm mốc; request dùng ID biến thể thập phân",
+    "setup": [
+      {
+        "method": "POST",
+        "path": "/api/checkout",
+        "auth": "fresh",
+        "body": {
+          "total_amount": 100000,
+          "shipping_address": "2 Hai Ba Trung"
+        },
+        "save": {
+          "orderId": "orderId"
+        },
+        "expect_status": 200
+      }
+    ],
+    "request": {
+      "method": "PUT",
+      "path": "/api/orders/{{orderId}}.5/cancel",
+      "auth": "fresh"
+    },
+    "expected": {
+      "status": 404,
+      "note": "Giả định #19: ID không phải số nguyên hợp lệ không khớp đơn"
+    },
+    "source": "SV",
+    "why_ai_missed": "BVA/EP trước kiểm id chữ, 0, âm và int32 lớn nhưng chưa thử id thập phân gắn với một orderId thật.",
+    "ai_verdict": "VALID",
+    "fixture": "fresh_user",
+    "id": "B-BVA-04"
+  },
+  {
+    "api": "PUT /api/orders/:id/cancel",
+    "technique": "EP",
+    "requirements": [
+      "FR-10"
+    ],
+    "spec_ref": "4.6",
+    "title": "PATCH không thay thế PUT và không đổi trạng thái đơn",
+    "partition": "Sai HTTP method trên tài nguyên cancel",
+    "precondition": "Tạo đơn pending; thử PATCH rồi đọc lại trạng thái",
+    "setup": [
+      {
+        "method": "POST",
+        "path": "/api/checkout",
+        "auth": "fresh",
+        "body": {
+          "total_amount": 100000,
+          "shipping_address": "2 Hai Ba Trung"
+        },
+        "save": {
+          "orderId": "orderId"
+        },
+        "expect_status": 200
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/orders/{{orderId}}/cancel",
+        "auth": "fresh",
+        "expect_status": 404
+      }
+    ],
+    "request": {
+      "method": "GET",
+      "path": "/api/orders/{{orderId}}",
+      "auth": "fresh"
+    },
+    "expected": {
+      "status": 200,
+      "body_match": {
+        "status": "pending"
+      },
+      "note": "Giả định #25: PATCH không được hỗ trợ; đơn giữ nguyên pending"
+    },
+    "source": "SV",
+    "why_ai_missed": "Prompt chỉ sinh request theo method PUT trong spec, không kiểm tra method sai có vô tình kích hoạt thao tác hay không.",
+    "ai_verdict": "VALID",
+    "fixture": "fresh_user",
+    "id": "B-EP-11"
   }
 ]

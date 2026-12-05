@@ -29,4 +29,6 @@
 | 23 | Trường thừa trong body của API đổi trạng thái bị bỏ qua; chuyển hợp lệ vẫn trả 200 | Spec không nêu cách xử lý body thừa | C (EP) | *(Sinh viên chấp nhận làm oracle đã chọn 05/12/2026; đây là chính sách bổ sung, không phải yêu cầu ghi trong spec.)*
 | 24 | Chuyển thành công trả 200 `{"message": string}` và trạng thái đơn đọc lại qua `GET /api/orders/:id` đúng giá trị mới; chuyển bị từ chối không đổi trạng thái đơn | FR-18 (State Machine của FR-10); `GET /api/orders/:id` dùng làm bước kiểm | C (ST) | *(Sinh viên xác nhận 05/12/2026.)*
 
+| 25 | `PATCH /api/orders/:id/cancel` không được hỗ trợ, trả 404 và không đổi trạng thái đơn | Spec chỉ khai báo method PUT; hành vi với PATCH chưa mô tả | B (EP) | *(Sinh viên xác nhận 05/12/2026.)*
+
 Lưu ý: các giả định 2, 4, 12 có thể hỏi giảng viên/TA để xác nhận; nếu được xác nhận khác, sửa bảng này và các case liên quan ở bước audit (G3).
