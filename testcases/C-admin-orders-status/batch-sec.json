@@ -1,0 +1,321 @@
+[
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "SEC",
+  "requirements": [
+   "SEC-02",
+   "FR-18"
+  ],
+  "title": "Không có token trả 401",
+  "precondition": "Request không có header Authorization; endpoint kiểm token trước khi tra đơn, không cần đơn trong setup",
+  "partition": "Không có Authorization",
+  "setup": [],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/1/status",
+   "auth": "none",
+   "body": {
+    "status": "confirmed"
+   }
+  },
+  "expected": {
+   "status": 401,
+   "note": "Giả định #3: thiếu token trả 401"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "SEC",
+  "requirements": [
+   "SEC-02",
+   "FR-18"
+  ],
+  "title": "Token sai chữ ký trả 403",
+  "precondition": "Request dùng token có chữ ký sai; không cần đơn trong setup",
+  "partition": "Token sai chữ ký",
+  "setup": [],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/1/status",
+   "auth": "invalid",
+   "body": {
+    "status": "confirmed"
+   }
+  },
+  "expected": {
+   "status": 403,
+   "note": "Giả định #3: token sai trả 403"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "SEC",
+  "requirements": [
+   "SEC-02",
+   "FR-18"
+  ],
+  "title": "Authorization thiếu tiền tố Bearer trả 401",
+  "precondition": "Header Authorization là token trần, không có tiền tố Bearer; không cần đơn trong setup",
+  "partition": "Authorization không có Bearer",
+  "setup": [],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/1/status",
+   "auth": "none",
+   "headers": {
+    "Authorization": "{{tokenAdmin}}"
+   },
+   "body": {
+    "status": "confirmed"
+   }
+  },
+  "expected": {
+   "status": 401,
+   "note": "Giả định #3: header không có Bearer coi như không có token"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "SEC",
+  "requirements": [
+   "SEC-02",
+   "FR-18"
+  ],
+  "title": "Bearer rỗng trả 401",
+  "precondition": "Header Authorization là 'Bearer ' rỗng; không cần đơn trong setup",
+  "partition": "Bearer rỗng",
+  "setup": [],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/1/status",
+   "auth": "none",
+   "headers": {
+    "Authorization": "Bearer "
+   },
+   "body": {
+    "status": "confirmed"
+   }
+  },
+  "expected": {
+   "status": 401,
+   "note": "Giả định #3: Bearer rỗng coi như không có token"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "SEC",
+  "requirements": [
+   "SEC-03",
+   "FR-18"
+  ],
+  "title": "User thường đổi trạng thái đơn của chính mình trả 403",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn pending của chính user tạo trong setup; request dùng token user thường",
+  "partition": "User thường, đơn của mình",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "fresh",
+   "body": {
+    "status": "confirmed"
+   }
+  },
+  "expected": {
+   "status": 403,
+   "note": "SEC-03, giả định #3: API admin phải kiểm role admin"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "SEC",
+  "requirements": [
+   "SEC-03",
+   "FR-18"
+  ],
+  "title": "User test đổi trạng thái đơn của người khác trả 403",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn pending do fresh_user tạo trong setup; request dùng token user test (không phải chủ đơn)",
+  "partition": "User thường, đơn người khác",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "user",
+   "body": {
+    "status": "confirmed"
+   }
+  },
+  "expected": {
+   "status": 403,
+   "note": "SEC-03, giả định #3"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "SEC",
+  "requirements": [
+   "SEC-03",
+   "FR-18"
+  ],
+  "title": "User thường gửi chuyển không hợp lệ vẫn trả 403",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo trong setup; token user thường gửi pending → delivered",
+  "partition": "Quyền kiểm trước hợp lệ chuyển",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "fresh",
+   "body": {
+    "status": "delivered"
+   }
+  },
+  "expected": {
+   "status": 403,
+   "note": "SEC-03: kiểm quyền trước kiểm máy trạng thái"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "SEC",
+  "requirements": [
+   "SEC-05",
+   "FR-18"
+  ],
+  "title": "Id chứa SQL injection trả 404",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo trong setup; id được tiêm SQL chứa orderId thật; request dùng token admin",
+  "partition": "SQLi trong path id",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}%20OR%201=1/status",
+   "auth": "admin",
+   "body": {
+    "status": "confirmed"
+   }
+  },
+  "expected": {
+   "status": 404,
+   "note": "SEC-05: payload trong id không đổi trạng thái đơn nào (giả định #19)"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "SEC",
+  "requirements": [
+   "SEC-05",
+   "FR-18"
+  ],
+  "title": "Status chứa SQL injection trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo trong setup; request dùng token admin",
+  "partition": "SQLi trong body status",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": "confirmed' OR '1'='1"
+   }
+  },
+  "expected": {
+   "status": 400,
+   "note": "SEC-05, giả định #22"
+  }
+ }
+]

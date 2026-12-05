@@ -1,0 +1,747 @@
+[
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "ST",
+  "requirements": [
+   "FR-18",
+   "FR-10"
+  ],
+  "title": "Admin chuyển pending sang confirmed trả 200",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn được tạo bằng checkout trong setup; request dùng token admin",
+  "partition": "pending → confirmed",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": "confirmed"
+   },
+   "expect_status": 200
+  },
+  "expected": {
+   "status": 200,
+   "note": "FR-10: pending → confirmed hợp lệ"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "ST",
+  "requirements": [
+   "FR-18",
+   "FR-10"
+  ],
+  "title": "Admin chuyển confirmed sang shipping trả 200",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn được tạo bằng checkout rồi admin chuyển sang confirmed trong setup; request dùng token admin",
+  "partition": "confirmed → shipping",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/admin/orders/{{orderId}}/status",
+    "auth": "admin",
+    "body": {
+     "status": "confirmed"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": "shipping"
+   },
+   "expect_status": 200
+  },
+  "expected": {
+   "status": 200,
+   "note": "FR-10: confirmed → shipping hợp lệ"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "ST",
+  "requirements": [
+   "FR-18",
+   "FR-10"
+  ],
+  "title": "Admin chuyển shipping sang delivered trả 200",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn được tạo bằng checkout rồi admin chuyển sang shipping trong setup; request dùng token admin",
+  "partition": "shipping → delivered",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/admin/orders/{{orderId}}/status",
+    "auth": "admin",
+    "body": {
+     "status": "confirmed"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/admin/orders/{{orderId}}/status",
+    "auth": "admin",
+    "body": {
+     "status": "shipping"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": "delivered"
+   },
+   "expect_status": 200
+  },
+  "expected": {
+   "status": 200,
+   "note": "FR-10: shipping → delivered hợp lệ"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "ST",
+  "requirements": [
+   "FR-18",
+   "FR-10"
+  ],
+  "title": "Admin chuyển pending sang canceled trả 200",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn được tạo bằng checkout trong setup; request dùng token admin",
+  "partition": "pending → canceled",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": "canceled"
+   },
+   "expect_status": 200
+  },
+  "expected": {
+   "status": 200,
+   "note": "FR-10: pending → canceled hợp lệ"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "ST",
+  "requirements": [
+   "FR-18",
+   "FR-10"
+  ],
+  "title": "Admin chuyển confirmed sang canceled trả 200",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn được tạo bằng checkout rồi admin chuyển sang confirmed trong setup; request dùng token admin",
+  "partition": "confirmed → canceled",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/admin/orders/{{orderId}}/status",
+    "auth": "admin",
+    "body": {
+     "status": "confirmed"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": "canceled"
+   },
+   "expect_status": 200
+  },
+  "expected": {
+   "status": 200,
+   "note": "FR-10: confirmed → canceled hợp lệ"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "ST",
+  "requirements": [
+   "FR-18",
+   "FR-10"
+  ],
+  "title": "Admin chuyển pending sang pending trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn được tạo bằng checkout trong setup; request dùng token admin",
+  "partition": "pending → pending",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": "pending"
+   },
+   "expect_status": 400
+  },
+  "expected": {
+   "status": 400,
+   "note": "Giả định #17: chuyển trạng thái không hợp lệ trả 400"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "ST",
+  "requirements": [
+   "FR-18",
+   "FR-10"
+  ],
+  "title": "Admin chuyển pending sang shipping trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn được tạo bằng checkout trong setup; request dùng token admin",
+  "partition": "pending → shipping",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": "shipping"
+   },
+   "expect_status": 400
+  },
+  "expected": {
+   "status": 400,
+   "note": "Giả định #17: chuyển trạng thái không hợp lệ trả 400"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "ST",
+  "requirements": [
+   "FR-18",
+   "FR-10"
+  ],
+  "title": "Admin chuyển pending sang delivered trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn được tạo bằng checkout trong setup; request dùng token admin",
+  "partition": "pending → delivered",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": "delivered"
+   },
+   "expect_status": 400
+  },
+  "expected": {
+   "status": 400,
+   "note": "Giả định #17: chuyển trạng thái không hợp lệ trả 400"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "ST",
+  "requirements": [
+   "FR-18",
+   "FR-10"
+  ],
+  "title": "Admin chuyển confirmed sang pending trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn được tạo bằng checkout rồi admin chuyển sang confirmed trong setup; request dùng token admin",
+  "partition": "confirmed → pending",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/admin/orders/{{orderId}}/status",
+    "auth": "admin",
+    "body": {
+     "status": "confirmed"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": "pending"
+   },
+   "expect_status": 400
+  },
+  "expected": {
+   "status": 400,
+   "note": "Giả định #17: chuyển trạng thái không hợp lệ trả 400"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "ST",
+  "requirements": [
+   "FR-18",
+   "FR-10"
+  ],
+  "title": "Admin chuyển confirmed sang delivered trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn được tạo bằng checkout rồi admin chuyển sang confirmed trong setup; request dùng token admin",
+  "partition": "confirmed → delivered",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/admin/orders/{{orderId}}/status",
+    "auth": "admin",
+    "body": {
+     "status": "confirmed"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": "delivered"
+   },
+   "expect_status": 400
+  },
+  "expected": {
+   "status": 400,
+   "note": "Giả định #17: chuyển trạng thái không hợp lệ trả 400"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "ST",
+  "requirements": [
+   "FR-18",
+   "FR-10"
+  ],
+  "title": "Admin chuyển delivered sang canceled trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn được tạo bằng checkout rồi admin chuyển sang delivered trong setup; request dùng token admin",
+  "partition": "delivered → canceled",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/admin/orders/{{orderId}}/status",
+    "auth": "admin",
+    "body": {
+     "status": "confirmed"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/admin/orders/{{orderId}}/status",
+    "auth": "admin",
+    "body": {
+     "status": "shipping"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/admin/orders/{{orderId}}/status",
+    "auth": "admin",
+    "body": {
+     "status": "delivered"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": "canceled"
+   },
+   "expect_status": 400
+  },
+  "expected": {
+   "status": 400,
+   "note": "Giả định #17: chuyển trạng thái không hợp lệ trả 400"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "ST",
+  "requirements": [
+   "FR-18",
+   "FR-10"
+  ],
+  "title": "Admin chuyển canceled sang delivered trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn được tạo bằng checkout rồi admin chuyển sang canceled trong setup; request dùng token admin",
+  "partition": "canceled → delivered",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/admin/orders/{{orderId}}/status",
+    "auth": "admin",
+    "body": {
+     "status": "canceled"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": "delivered"
+   },
+   "expect_status": 400
+  },
+  "expected": {
+   "status": 400,
+   "note": "Giả định #17: chuyển trạng thái không hợp lệ trả 400"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "ST",
+  "requirements": [
+   "FR-18",
+   "FR-10"
+  ],
+  "title": "Admin chuyển canceled sang pending trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn được tạo bằng checkout rồi admin chuyển sang canceled trong setup; request dùng token admin",
+  "partition": "canceled → pending",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/admin/orders/{{orderId}}/status",
+    "auth": "admin",
+    "body": {
+     "status": "canceled"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": "pending"
+   },
+   "expect_status": 400
+  },
+  "expected": {
+   "status": 400,
+   "note": "Giả định #17: chuyển trạng thái không hợp lệ trả 400"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "ST",
+  "requirements": [
+   "FR-18",
+   "FR-10"
+  ],
+  "title": "Sau chuyển hợp lệ đơn đọc lại được trạng thái confirmed",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo trong setup; admin chuyển sang confirmed trong setup; request GET đơn bằng token chủ đơn",
+  "partition": "hậu kiểm sau chuyển hợp lệ",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/admin/orders/{{orderId}}/status",
+    "auth": "admin",
+    "body": {
+     "status": "confirmed"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "path": "/api/orders/{{orderId}}",
+   "auth": "fresh"
+  },
+  "expected": {
+   "status": 200,
+   "body_match": {
+    "status": "confirmed"
+   },
+   "note": "Giả định #24"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "ST",
+  "requirements": [
+   "FR-18",
+   "FR-10"
+  ],
+  "title": "Chuyển bị từ chối không đổi trạng thái đơn pending",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo trong setup; admin thử chuyển pending → delivered bị từ chối trong setup; request GET đơn bằng token chủ đơn",
+  "partition": "hậu kiểm sau chuyển bị từ chối",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   },
+   {
+    "method": "PUT",
+    "path": "/api/admin/orders/{{orderId}}/status",
+    "auth": "admin",
+    "body": {
+     "status": "delivered"
+    },
+    "expect_status": 400
+   }
+  ],
+  "request": {
+   "method": "GET",
+   "path": "/api/orders/{{orderId}}",
+   "auth": "fresh"
+  },
+  "expected": {
+   "status": 200,
+   "body_match": {
+    "status": "pending"
+   },
+   "note": "Giả định #24"
+  }
+ }
+]

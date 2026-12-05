@@ -1,0 +1,446 @@
+[
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "EP",
+  "requirements": [
+   "FR-18"
+  ],
+  "title": "Status sai chính tả foo trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo bằng checkout trong setup; request dùng token admin",
+  "partition": "status không thuộc 5 giá trị",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": "foo"
+   }
+  },
+  "expected": {
+   "status": 400,
+   "note": "Giả định #22"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "EP",
+  "requirements": [
+   "FR-18"
+  ],
+  "title": "Status sai hoa thường CONFIRMED trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo bằng checkout trong setup; request dùng token admin",
+  "partition": "status sai hoa thường",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": "CONFIRMED"
+   }
+  },
+  "expected": {
+   "status": 400,
+   "note": "Giả định #22"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "EP",
+  "requirements": [
+   "FR-18"
+  ],
+  "title": "Status có khoảng trắng đầu trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo bằng checkout trong setup; request dùng token admin",
+  "partition": "status có khoảng trắng",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": " confirmed"
+   }
+  },
+  "expected": {
+   "status": 400,
+   "note": "Giả định #22"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "EP",
+  "requirements": [
+   "FR-18"
+  ],
+  "title": "Thiếu trường status trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo bằng checkout trong setup; request dùng token admin",
+  "partition": "body thiếu status",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {}
+  },
+  "expected": {
+   "status": 400,
+   "note": "Giả định #22"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "EP",
+  "requirements": [
+   "FR-18"
+  ],
+  "title": "Status null trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo bằng checkout trong setup; request dùng token admin",
+  "partition": "status null",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": null
+   }
+  },
+  "expected": {
+   "status": 400,
+   "note": "Giả định #22"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "EP",
+  "requirements": [
+   "FR-18"
+  ],
+  "title": "Status kiểu số trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo bằng checkout trong setup; request dùng token admin",
+  "partition": "status kiểu số",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": 1
+   }
+  },
+  "expected": {
+   "status": 400,
+   "note": "Giả định #22"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "EP",
+  "requirements": [
+   "FR-18"
+  ],
+  "title": "Status chuỗi rỗng trả 400",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo bằng checkout trong setup; request dùng token admin",
+  "partition": "status rỗng",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": ""
+   }
+  },
+  "expected": {
+   "status": 400,
+   "note": "Giả định #22"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "EP",
+  "requirements": [
+   "FR-18"
+  ],
+  "title": "Body thừa trường được bỏ qua trả 200",
+  "precondition": "Người dùng fresh_user đăng nhập; đơn pending tạo bằng checkout trong setup; request dùng token admin",
+  "partition": "Body có trường thừa",
+  "setup": [
+   {
+    "method": "POST",
+    "path": "/api/checkout",
+    "auth": "fresh",
+    "body": {
+     "total_amount": 100000,
+     "shipping_address": "2 Hai Ba Trung"
+    },
+    "save": {
+     "orderId": "orderId"
+    },
+    "expect_status": 200
+   }
+  ],
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/{{orderId}}/status",
+   "auth": "admin",
+   "body": {
+    "status": "confirmed",
+    "extra": "x"
+   }
+  },
+  "expected": {
+   "status": 200,
+   "note": "Giả định #23: trường thừa bị bỏ qua"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "EP",
+  "requirements": [
+   "FR-18"
+  ],
+  "title": "Đơn không tồn tại trả 404",
+  "precondition": "Người dùng fresh_user đăng nhập; không tạo đơn trong setup; request dùng token admin; id không khớp đơn nào",
+  "partition": "Đơn không tồn tại",
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/999999/status",
+   "auth": "admin",
+   "body": {
+    "status": "confirmed"
+   }
+  },
+  "expected": {
+   "status": 404,
+   "note": "Giả định #18"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "EP",
+  "requirements": [
+   "FR-18"
+  ],
+  "title": "Id không phải số trả 404",
+  "precondition": "Người dùng fresh_user đăng nhập; không tạo đơn trong setup; request dùng token admin; id không khớp đơn nào",
+  "partition": "Id chữ cái",
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/abc/status",
+   "auth": "admin",
+   "body": {
+    "status": "confirmed"
+   }
+  },
+  "expected": {
+   "status": 404,
+   "note": "Giả định #19"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "BVA",
+  "requirements": [
+   "FR-18"
+  ],
+  "title": "Id bằng 0 trả 404",
+  "precondition": "Người dùng fresh_user đăng nhập; không tạo đơn trong setup; request dùng token admin; id không khớp đơn nào",
+  "partition": "Id biên dưới 0",
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/0/status",
+   "auth": "admin",
+   "body": {
+    "status": "confirmed"
+   }
+  },
+  "expected": {
+   "status": 404,
+   "note": "Giả định #19"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "BVA",
+  "requirements": [
+   "FR-18"
+  ],
+  "title": "Id âm -1 trả 404",
+  "precondition": "Người dùng fresh_user đăng nhập; không tạo đơn trong setup; request dùng token admin; id không khớp đơn nào",
+  "partition": "Id biên âm",
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/-1/status",
+   "auth": "admin",
+   "body": {
+    "status": "confirmed"
+   }
+  },
+  "expected": {
+   "status": 404,
+   "note": "Giả định #19"
+  }
+ },
+ {
+  "api": "PUT /api/admin/orders/:id/status",
+  "source": "AI",
+  "fixture": "fresh_user",
+  "spec_ref": "6.2",
+  "technique": "BVA",
+  "requirements": [
+   "FR-18"
+  ],
+  "title": "Id quá lớn 2147483648 không gây lỗi máy chủ",
+  "precondition": "Người dùng fresh_user đăng nhập; không tạo đơn trong setup; request dùng token admin; id không khớp đơn nào",
+  "partition": "Id vượt biên int32",
+  "request": {
+   "method": "PUT",
+   "path": "/api/admin/orders/2147483648/status",
+   "auth": "admin",
+   "body": {
+    "status": "confirmed"
+   }
+  },
+  "expected": {
+   "status_max": 500,
+   "note": "Giả định #20"
+  }
+ }
+]
