@@ -1,0 +1,74 @@
+name: API tests (HW06)
+
+# Chạy bộ regression của 3 API (A: PUT /api/users/me, B: PUT /api/orders/:id/cancel, C: PUT /api/admin/orders/:id/status)
+# trên SUT EShop. Folder `known-bugs` (case xác nhận BUG-01..08, luôn FAIL vì bug thật) bị loại khỏi CI
+# bằng tools/make-regression.mjs, nên pipeline xanh khi SUT giữ nguyên hành vi hiện tại.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo HW06
+        uses: actions/checkout@v4
+
+      - name: Checkout SUT (ttbhanh/eshop-sut)
+        uses: actions/checkout@v4
+        with:
+          repository: ttbhanh/eshop-sut
+          ref: 85af3ba
+          path: sut
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: sut/backend/package-lock.json
+
+      - name: Cài backend SUT
+        run: npm ci
+        working-directory: sut/backend
+
+      - name: Cài Newman và reporter htmlextra
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Tạo collection regression (bỏ folder known-bugs)
+        run: |
+          mkdir -p build reports
+          for c in A-users-me B-orders-cancel C-admin-orders-status; do
+            node tools/make-regression.mjs "postman/$c.collection.json" "build/$c.regression.json"
+          done
+
+      # Backend tự xóa và tạo lại DB mỗi lần khởi động, nên mỗi API chạy trên một backend mới.
+      - name: Chạy Newman cho 3 API
+        run: |
+          status=0
+          for c in A-users-me B-orders-cancel C-admin-orders-status; do
+            pushd sut/backend > /dev/null
+            node server.js > "$GITHUB_WORKSPACE/reports/backend-$c.log" 2>&1 &
+            echo $! > "$GITHUB_WORKSPACE/build/backend.pid"
+            popd > /dev/null
+            for i in $(seq 1 30); do
+              curl -sf http://localhost:3000/api/products > /dev/null && break
+              sleep 1
+            done
+            curl -sf http://localhost:3000/api/products > /dev/null || { echo "Backend không khởi động được"; exit 1; }
+            newman run "build/$c.regression.json" -e postman/ci-env.json \
+              -r cli,json,htmlextra \
+              --reporter-json-export "reports/$c.json" \
+              --reporter-htmlextra-export "reports/$c.html" || status=1
+            kill "$(cat build/backend.pid)" 2>/dev/null || true
+            sleep 1
+          done
+          exit $status
+
+      - name: Upload báo cáo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-reports
+          path: reports/
