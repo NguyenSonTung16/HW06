@@ -1,0 +1,60 @@
+Git commit log – HW06 (MSSV 23120399, tác giả NguyenSonTung16)
+Định dạng: <hash ngắn> | <ngày giờ> | <tác giả> | <thông điệp>
+Log này liệt kê các commit đến dfdf907 (không tính commit chứa file này).
+
+e0b1a2e | 2026-11-30 11:44:56 +0000 | NguyenSonTung16 | P0: khoi tao repo HW06 (plan, audit log, template, tools)
+85d15ed | 2026-11-30 11:55:12 +0000 | NguyenSonTung16 | P0: chot D4 (mock server + monitor tren Render), cap nhat AI_LOG
+0b2decd | 2026-11-30 11:57:56 +0000 | NguyenSonTung16 | P0: cap nhat AI_LOG
+758ab76 | 2026-11-30 12:13:30 +0000 | NguyenSonTung16 | P1: khao sat 3 API (audit/P1-api-survey.md), tick P0
+63c75d6 | 2026-12-04 03:16:27 +0000 | NguyenSonTung16 | P2: Agent Skill api-test-generator (parse-spec, validate, build-collection, export-excel, tests), pseudocode, gia dinh
+0e61359 | 2026-12-04 03:31:30 +0000 | NguyenSonTung16 | P2: sua skill theo gop y (chi dan cho AI, cong audit, merge cap id, nguong theo API/ky thuat, truy vet FR/SEC, fresh_user/teardown/rerun-check, quy tac known_bug, Excel kem ket qua Newman)
+f33d388 | 2026-12-04 04:22:56 +0000 | NguyenSonTung16 | P2: doi G6 thanh AI chay Newman va thu bao cao (SKILL, pseudocode, design-decisions)
+e6a4e1a | 2026-12-04 05:02:07 +0000 | NguyenSonTung16 | P2: G4 - nguoi tu gan verdict cho case SV
+a9dceea | 2026-12-04 05:08:55 +0000 | NguyenSonTung16 | P2: luu so do tu ve (diagram.png + diagram.drawio), tick PLAN
+f509b7d | 2026-12-04 05:11:05 +0000 | NguyenSonTung16 | P2: thay diagram.drawio bang file nguon ban cuoi do sinh vien gui
+4cc3945 | 2026-12-04 05:18:45 +0000 | NguyenSonTung16 | gen(A): sinh 47 test case cho PUT /api/users/me (EP/BVA 24, SEC 17, SCHEMA 6)
+351c668 | 2026-12-04 05:18:52 +0000 | NguyenSonTung16 | PLAN: cap nhat tien do API A
+bdb6db2 | 2026-12-04 05:56:35 +0000 | NguyenSonTung16 | HW06 API A: xử lý audit G3 (20 case fixed), giả định #5-#14, thêm status_max
+509d279 | 2026-12-04 05:58:30 +0000 | NguyenSonTung16 | HW06 API A: giả định #12 body {} trả 200
+e3f87e5 | 2026-12-04 06:14:08 +0000 | NguyenSonTung16 | HW06 API A: G4 - 5 case SV, giả định #15-#16, cấp id
+8d3e4f2 | 2026-12-04 06:20:14 +0000 | NguyenSonTung16 | HW06 API A: G5-G6 dựng collection, chạy Newman, ghi chú báo cáo
+1db1c9b | 2026-12-04 06:40:45 +0000 | NguyenSonTung16 | HW06 API A: ảnh chụp console Newman (G6)
+385d092 | 2026-12-04 06:43:21 +0000 | NguyenSonTung16 | HW06 API A: G7 BUG-01 (A-SEC-08/09/10), known-bugs, Excel kèm kết quả
+30cef75 | 2026-12-04 06:44:35 +0000 | NguyenSonTung16 | HW06: BUG-01 sửa dòng bằng chứng
+2efee8b | 2026-12-04 06:45:28 +0000 | NguyenSonTung16 | HW06: BUG-01 ghi số GitHub Issue #1
+7723136 | 2026-12-04 06:51:02 +0000 | NguyenSonTung16 | HW06 API A: G7 xong - BUG-02..05, known-bugs 24 case, Issues #1-#5
+d558aaa | 2026-12-04 07:42:27 +0000 | NguyenSonTung16 | HW06 API A: ảnh console riêng cho từng bug (mục 1-25)
+916fa70 | 2026-12-04 07:47:54 +0000 | NguyenSonTung16 | HW06: xác nhận giả định #2 (FR-10) và #3 (403 cho API admin)
+8cc0efa | 2026-12-04 07:53:34 +0000 | NguyenSonTung16 | HW06 API B: G1 xong - 35 case (EP 8, BVA 3, ST 10, SEC 9, SCHEMA 5), giả định #17-#21, #2 chọn (c)
+3581158 | 2026-12-04 08:15:21 +0000 | NguyenSonTung16 | HW06 API B: G3 - sửa oracle và precondition theo audit; thu hẹp giả định #18
+6602b7a | 2026-12-04 08:30:55 +0000 | NguyenSonTung16 | HW06 API B: G3 - resolution fixed cho 20 case; GET hậu kiểm dùng token chủ đơn
+5dfefb5 | 2026-12-04 08:31:19 +0000 | NguyenSonTung16 | HW06 API B: G5 - build collection B (35 case, không có known-bugs)
+5e3b5e0 | 2026-12-04 08:41:38 +0000 | NguyenSonTung16 | HW06 API B: G7 - BUG-06 (Admin không hủy đơn user), BUG-07 (canceled->delivered); gắn known_bug
+2ca90fb | 2026-12-04 08:47:20 +0000 | NguyenSonTung16 | HW06 API B: ảnh console cho BUG-06 và tổng kết chạy B
+bd28efd | 2026-12-04 08:51:01 +0000 | NguyenSonTung16 | HW06 API B: ảnh console cho BUG-07 (B-ST-05)
+7bca67b | 2026-12-04 08:54:09 +0000 | NguyenSonTung16 | HW06 API B: liên kết GitHub Issue #6 (BUG-06) và #7 (BUG-07)
+04a571f | 2026-12-05 07:26:51 +0000 | NguyenSonTung16 | HW06 API C: G1 xong - 42 case (EP 10, BVA 3, ST 15, SEC 9, SCHEMA 5), giả định #22-#24
+2f3a2da | 2026-12-05 07:38:02 +0000 | NguyenSonTung16 | HW06 API C: G3 - verdict 42 case, áp fix cho 3 case INCOMPLETE; xác nhận giả định #22-#24
+8a09f09 | 2026-12-05 07:44:55 +0000 | NguyenSonTung16 | HW06 API C: G3 resolution fixed cho 3 case; G5 build collection C (42 case)
+eb54f4f | 2026-12-05 08:14:14 +0000 | NguyenSonTung16 | HW06 API C: ảnh console lần chạy Newman (182 assertion, 4 fail)
+37e75e8 | 2026-12-05 08:19:54 +0000 | NguyenSonTung16 | HW06 API C: G7 - BUG-08 (không kiểm role admin), C-ST-12 gắn BUG-07; gắn known_bug
+bfba399 | 2026-12-05 08:20:13 +0000 | NguyenSonTung16 | HW06 API C: collection C có folder known-bugs (4 case)
+470837b | 2026-12-05 08:23:41 +0000 | NguyenSonTung16 | HW06: newman.json của lần chạy API B và API C trên máy sinh viên
+fe44be5 | 2026-12-05 08:24:21 +0000 | NguyenSonTung16 | HW06 API C: liên kết Issue #8 (BUG-08), cập nhật Issue #7 với C-ST-12
+d8e37b1 | 2026-12-05 08:52:48 +0000 | NguyenSonTung16 | HW06 API B và C: G4 - 5 case SV mỗi API (B 40 case, C 47 case), giả định #25
+1e83663 | 2026-12-05 08:58:51 +0000 | NguyenSonTung16 | HW06 API B và C: C-ST-17 thêm fixture; build lại collection (B 40 case, C 47 case)
+7d88d9e | 2026-12-05 09:08:50 +0000 | NguyenSonTung16 | HW06 API B: kết quả Newman lần chạy lại với 40 case; thêm ảnh console v2
+8699ada | 2026-12-05 09:12:13 +0000 | NguyenSonTung16 | HW06 API C: kết quả Newman lần chạy lại với 47 case; thêm ảnh console v2
+533a0d7 | 2026-12-05 09:13:53 +0000 | NguyenSonTung16 | HW06 API C: thêm 2 ảnh console v2 hiển thị đủ 4 FAIL
+75a4dd3 | 2026-12-05 09:17:19 +0000 | NguyenSonTung16 | HW06 API B và C: thêm report.html sinh từ newman.json (htmlextra template)
+ea22aa6 | 2026-12-05 09:18:55 +0000 | NguyenSonTung16 | HW06: cập nhật PLAN.md tiến độ B và C; thêm docs/TestCases.xlsx (139 case kèm kết quả chạy)
+36f7436 | 2026-12-05 09:26:37 +0000 | NguyenSonTung16 | HW06 CI: workflow GitHub Actions chạy regression A, B, C (bỏ known-bugs), environment ci
+29f2a22 | 2026-12-05 09:31:24 +0000 | NguyenSonTung16 | HW06 CI: checkout SUT bằng full SHA (short SHA làm bước checkout lỗi)
+dde8a38 | 2026-12-05 16:34:15 +0700 | NguyenSonTung16 | HW06 CI: commit mẫu 1 - cập nhật AI_LOG, pipeline phải xanh
+edc145e | 2026-12-05 16:47:42 +0700 | NguyenSonTung16 | HW06 CI: commit mẫu 2 - cố ý sửa assertion B-EP-01 để 1 case fail
+a4f7550 | 2026-12-05 16:53:59 +0700 | NguyenSonTung16 | Revert "HW06 CI: commit mẫu 2 - cố ý sửa assertion B-EP-01 để 1 case fail"
+380c17b | 2026-12-05 09:57:13 +0000 | NguyenSonTung16 | HW06 CI: thêm docs/CICD_Report.md và 8 ảnh CI; cập nhật PLAN.md
+22ef81c | 2026-12-05 10:02:03 +0000 | NguyenSonTung16 | HW06 CI: CICD_Report thêm link run #2, ghi chú thứ tự ảnh CI-7 và run #6
+8625929 | 2026-12-05 10:06:21 +0000 | NguyenSonTung16 | HW06 P4: collection data-driven cho PUT /api/users/me (15 dòng dữ liệu) và tài liệu Collection Runner
+17b7c0e | 2026-12-05 14:49:15 +0000 | NguyenSonTung16 | HW06 P6: danh sách tính năng Postman và ảnh P4 (mục 1–6), kết quả Newman data-driven
+dfdf907 | 2026-12-05 14:49:16 +0000 | NguyenSonTung16 | HW06 P6: Main_Report.md (bản nháp, số liệu từ PLAN và TestCases.xlsx)
