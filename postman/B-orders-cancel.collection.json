@@ -1512,232 +1512,6 @@
           ]
         },
         {
-          "name": "[setup B-EP-08.fresh1] fresh-user register",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/register",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "register"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup B-EP-08.fresh2] fresh-user login",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "login"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
-                  "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup B-EP-08.1] POST /api/checkout",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/checkout",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "checkout"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
-                  "const body = pm.response.json();",
-                  "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup B-EP-08.2] PUT /api/admin/orders/{{orderId}}/status",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenAdmin}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "orders",
-                "{{orderId}}",
-                "status"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"confirmed\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('setup 2: status 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "B-EP-08 Admin hủy đơn confirmed của user trả 200",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenAdmin}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "{{orderId}}",
-                "cancel"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('B-EP-08: status 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "name": "[setup B-BVA-01.fresh1] fresh-user register",
           "request": {
             "method": "POST",
@@ -3122,232 +2896,6 @@
           ]
         },
         {
-          "name": "[setup B-ST-05.fresh1] fresh-user register",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/register",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "register"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup B-ST-05.fresh2] fresh-user login",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "login"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
-                  "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup B-ST-05.1] POST /api/checkout",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/checkout",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "checkout"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
-                  "const body = pm.response.json();",
-                  "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup B-ST-05.2] PUT /api/orders/{{orderId}}/cancel",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "{{orderId}}",
-                "cancel"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('setup 2: status 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "B-ST-05 Admin chuyển canceled sang delivered trả 400",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenAdmin}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "orders",
-                "{{orderId}}",
-                "status"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"delivered\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('B-ST-05: status 400', function () { pm.response.to.have.status(400); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "name": "[setup B-ST-06.fresh1] fresh-user register",
           "request": {
             "method": "POST",
@@ -4366,223 +3914,6 @@
           ]
         },
         {
-          "name": "[setup B-ST-10.fresh1] fresh-user register",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/register",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "register"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup B-ST-10.fresh2] fresh-user login",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "login"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
-                  "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup B-ST-10.1] POST /api/checkout",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/checkout",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "checkout"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
-                  "const body = pm.response.json();",
-                  "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup B-ST-10.2] PUT /api/orders/{{orderId}}/cancel",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "{{orderId}}",
-                "cancel"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('setup 2: status 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "B-ST-10 Admin hủy lại đơn đã canceled bởi user trả 400",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenAdmin}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "{{orderId}}",
-                "cancel"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('B-ST-10: status 400', function () { pm.response.to.have.status(400); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "name": "[setup B-SEC-01.fresh1] fresh-user register",
           "request": {
             "method": "POST",
@@ -5233,184 +4564,6 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('B-SEC-04: status 404', function () { pm.response.to.have.status(404); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup B-SEC-05.fresh1] fresh-user register",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/register",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "register"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup B-SEC-05.fresh2] fresh-user login",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "login"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
-                  "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup B-SEC-05.1] POST /api/checkout",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/checkout",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "checkout"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
-                  "const body = pm.response.json();",
-                  "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "B-SEC-05 Admin hủy đơn pending của user trả 200",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenAdmin}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "orders",
-                "{{orderId}}",
-                "cancel"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('B-SEC-05: status 200', function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
@@ -6820,6 +5973,1787 @@
                   "pm.test('B-SCHEMA-05: schema phản hồi', function () { pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"error\"],\"properties\":{\"error\":{\"type\":\"string\"}}}); });"
                 ]
               }
+            }
+          ]
+        },
+        {
+          "name": "[setup B-EP-09.1] POST /api/checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[setup B-EP-09.2] PUT /api/orders/{{orderId}}/cancel",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}",
+                "cancel"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('setup 2: status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-EP-09 Admin hủy đơn pending do Admin tạo, trạng thái cuối canceled",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-EP-09: status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('B-EP-09: body khớp', function () {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j[\"status\"]).to.eql(\"canceled\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[setup B-EP-10.1] POST /api/checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[setup B-EP-10.2] PUT /api/admin/orders/{{orderId}}/status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{orderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmed\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('setup 2: status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[setup B-EP-10.3] PUT /api/orders/{{orderId}}/cancel",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}",
+                "cancel"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('setup 3: status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-EP-10 Admin hủy đơn confirmed do Admin tạo, trạng thái cuối canceled",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-EP-10: status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('B-EP-10: body khớp', function () {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j[\"status\"]).to.eql(\"canceled\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[setup B-SEC-10.fresh1] fresh-user register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[setup B-SEC-10.fresh2] fresh-user login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[setup B-SEC-10.1] POST /api/checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenUser}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[setup B-SEC-10.2] PUT /api/admin/orders/{{orderId}}/status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAdmin}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{orderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmed\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('setup 2: status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-SEC-10 User không hủy được đơn confirmed của user khác, trả 404",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenFresh}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}",
+                "cancel"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-SEC-10: status 404', function () { pm.response.to.have.status(404); });",
+                  "pm.test('B-SEC-10: schema phản hồi', function () { pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"error\"],\"properties\":{\"error\":{\"type\":\"string\"}}}); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[setup B-BVA-04.fresh1] fresh-user register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[setup B-BVA-04.fresh2] fresh-user login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[setup B-BVA-04.1] POST /api/checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenFresh}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-BVA-04 Id thập phân không khớp đơn, trả 404",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenFresh}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}.5/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}.5",
+                "cancel"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-BVA-04: status 404', function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[setup B-EP-11.fresh1] fresh-user register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[setup B-EP-11.fresh2] fresh-user login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[setup B-EP-11.1] POST /api/checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenFresh}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "[setup B-EP-11.2] PATCH /api/orders/{{orderId}}/cancel",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenFresh}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}",
+                "cancel"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('setup 2: status 404', function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-EP-11 PATCH không thay thế PUT và không đổi trạng thái đơn",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenFresh}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-EP-11: status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('B-EP-11: body khớp', function () {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j[\"status\"]).to.eql(\"pending\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "known-bugs",
+          "item": [
+            {
+              "name": "[setup B-EP-08.fresh1] fresh-user register",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "register"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup B-EP-08.fresh2] fresh-user login",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup B-EP-08.1] POST /api/checkout",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "checkout"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
+                      "const body = pm.response.json();",
+                      "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup B-EP-08.2] PUT /api/admin/orders/{{orderId}}/status",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenAdmin}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{orderId}}",
+                    "status"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"confirmed\"\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('setup 2: status 200', function () { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "B-EP-08 Admin hủy đơn confirmed của user trả 200",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenAdmin}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "{{orderId}}",
+                    "cancel"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('B-EP-08: status 200', function () { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup B-ST-05.fresh1] fresh-user register",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "register"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup B-ST-05.fresh2] fresh-user login",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup B-ST-05.1] POST /api/checkout",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "checkout"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
+                      "const body = pm.response.json();",
+                      "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup B-ST-05.2] PUT /api/orders/{{orderId}}/cancel",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "{{orderId}}",
+                    "cancel"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('setup 2: status 200', function () { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "B-ST-05 Admin chuyển canceled sang delivered trả 400",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenAdmin}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{orderId}}",
+                    "status"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"delivered\"\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('B-ST-05: status 400', function () { pm.response.to.have.status(400); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup B-ST-10.fresh1] fresh-user register",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "register"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup B-ST-10.fresh2] fresh-user login",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup B-ST-10.1] POST /api/checkout",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "checkout"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
+                      "const body = pm.response.json();",
+                      "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup B-ST-10.2] PUT /api/orders/{{orderId}}/cancel",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "{{orderId}}",
+                    "cancel"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('setup 2: status 200', function () { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "B-ST-10 Admin hủy lại đơn đã canceled bởi user trả 400",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenAdmin}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "{{orderId}}",
+                    "cancel"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('B-ST-10: status 400', function () { pm.response.to.have.status(400); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup B-SEC-05.fresh1] fresh-user register",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "register"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup B-SEC-05.fresh2] fresh-user login",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup B-SEC-05.1] POST /api/checkout",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "checkout"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
+                      "const body = pm.response.json();",
+                      "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "B-SEC-05 Admin hủy đơn pending của user trả 200",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenAdmin}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "{{orderId}}",
+                    "cancel"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('B-SEC-05: status 200', function () { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
             }
           ]
         }

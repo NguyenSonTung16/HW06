@@ -2120,6 +2120,7 @@
       "note": "Giả định #24: chuyển thành công lưu đúng trạng thái cuối"
     },
     "source": "SV",
+    "fixture": "fresh_user",
     "why_ai_missed": "AI kiểm từng cạnh và đọc lại trạng thái confirmed, nhưng chưa có case readback sau khi hoàn tất toàn bộ vòng đời.",
     "ai_verdict": "VALID",
     "id": "C-ST-17"
