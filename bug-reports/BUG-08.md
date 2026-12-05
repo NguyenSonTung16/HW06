@@ -38,4 +38,4 @@ SUT `ttbhanh/eshop-sut` chạy cục bộ (Express + SQLite, cổng 3000), Newma
 - `evidence/C-console-5-sec06-07.png`: C-SEC-07 nhận 400 thay vì 403.
 
 ## Ghi chú
-- Chưa có mã GitHub Issue; ghi sau khi đăng.
+- GitHub Issue: https://github.com/NguyenSonTung16/HW06/issues/8 (đăng ngày 05/12/2026, kèm ảnh console).

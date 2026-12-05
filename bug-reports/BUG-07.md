@@ -42,3 +42,5 @@ SUT `ttbhanh/eshop-sut` chạy cục bộ (Express + SQLite, cổng 3000), Newma
 - Không ghi mã GitHub Issue cho đến khi issue được đăng.
 
 - GitHub Issue: https://github.com/NguyenSonTung16/HW06/issues/7 (đăng ngày 04/12/2026, kèm ảnh console).
+
+- C-ST-12 đã được thêm vào Issue #7 ngày 05/12/2026, kèm ảnh `C-console-3-st12.png`.
