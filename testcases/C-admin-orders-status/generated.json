@@ -343,7 +343,8 @@
     "id": "C-EP-08",
     "ai_verdict": "INCOMPLETE",
     "reason": "Case chỉ kiểm status 200 nên chưa xác nhận trường thừa bị bỏ qua và trạng thái thật sự thành confirmed như giả định #23.",
-    "fix": "Đưa PUT có status=confirmed và extra vào setup với expect_status 200; dùng request GET đơn bằng token admin/fresh và kiểm status=confirmed."
+    "fix": "Đưa PUT có status=confirmed và extra vào setup với expect_status 200; dùng request GET đơn bằng token admin/fresh và kiểm status=confirmed.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1558,7 +1559,8 @@
     "id": "C-SEC-08",
     "ai_verdict": "INCOMPLETE",
     "reason": "Có orderId thật trong payload SQLi và expected 404, nhưng case không đọc lại order nên chưa chứng minh trạng thái vẫn pending khi request bị từ chối.",
-    "fix": "Đưa PUT SQLi vào setup với expect_status 404; dùng request GET đơn và kiểm status vẫn pending để chứng minh không có side effect."
+    "fix": "Đưa PUT SQLi vào setup với expect_status 404; dùng request GET đơn và kiểm status vẫn pending để chứng minh không có side effect.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1612,7 +1614,8 @@
     "id": "C-SEC-09",
     "ai_verdict": "INCOMPLETE",
     "reason": "Expected 400 xác nhận input status chứa SQL bị từ chối, nhưng chưa kiểm trạng thái đơn không bị thay đổi; status code riêng chưa đủ cho mục tiêu SEC-05.",
-    "fix": "Đưa PUT SQLi vào setup với expect_status 400; dùng request GET đơn và kiểm status vẫn pending."
+    "fix": "Đưa PUT SQLi vào setup với expect_status 400; dùng request GET đơn và kiểm status vẫn pending.",
+    "resolution": "fixed"
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
