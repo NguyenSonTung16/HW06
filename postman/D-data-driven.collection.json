@@ -1,0 +1,182 @@
+{
+  "info": {
+    "name": "HW06 Data-driven (PUT /api/users/me)",
+    "description": "Chạy bằng Collection Runner với file postman/data/users-me-partitions.json. Mỗi dòng dữ liệu là một iteration (phân vùng/biên của name và phone). Cột expected_status là oracle lấy từ case đã audit trong testcases/A-users-me/generated.json (cột case_id).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "studentId",
+      "value": "23120399"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Chạy trước MỖI request: in X-Student-Id ra console (bằng chứng chụp màn hình).",
+          "console.log('X-Student-Id: ' + pm.collectionVariables.get('studentId') + ' | ' + pm.info.requestName);"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "PUT /api/users/me - phân vùng và biên của name, phone (data-driven)",
+      "item": [
+        {
+          "name": "[setup] fresh-user register",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('freshEmail', 'dd' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "[setup] fresh-user login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT /api/users/me với dữ liệu của dòng hiện tại",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log('[data-driven] ' + pm.iterationData.get('case_id') + ' | ' + pm.iterationData.get('label') + ' | phone=' + JSON.stringify(pm.iterationData.get('phone')) + ' | mong đợi ' + pm.iterationData.get('expected_status'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const id = pm.iterationData.get('case_id');",
+                  "const label = pm.iterationData.get('label');",
+                  "const expected = parseInt(pm.iterationData.get('expected_status'), 10);",
+                  "pm.test(id + ' ' + label + ': status ' + expected, function () { pm.response.to.have.status(expected); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenFresh}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "me"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{name}}\",\n  \"shipping_address\": \"{{shipping_address}}\",\n  \"phone\": \"{{phone}}\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

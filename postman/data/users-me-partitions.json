@@ -1,0 +1,122 @@
+[
+  {
+    "case_id": "A-BVA-02",
+    "label": "phone 10 chữ số (biên dưới hợp lệ)",
+    "name": "Nguyen Van B",
+    "shipping_address": "2 Hai Ba Trung",
+    "phone": "0912345678",
+    "expected_status": "200"
+  },
+  {
+    "case_id": "A-BVA-03",
+    "label": "phone 11 chữ số (biên trên hợp lệ)",
+    "name": "Nguyen Van B",
+    "shipping_address": "2 Hai Ba Trung",
+    "phone": "09123456789",
+    "expected_status": "200"
+  },
+  {
+    "case_id": "A-BVA-01",
+    "label": "phone 9 chữ số (dưới biên)",
+    "name": "Nguyen Van B",
+    "shipping_address": "2 Hai Ba Trung",
+    "phone": "091234567",
+    "expected_status": "400"
+  },
+  {
+    "case_id": "A-BVA-04",
+    "label": "phone 12 chữ số (trên biên)",
+    "name": "Nguyen Van B",
+    "shipping_address": "2 Hai Ba Trung",
+    "phone": "091234567890",
+    "expected_status": "400"
+  },
+  {
+    "case_id": "A-BVA-05",
+    "label": "phone 1 chữ số",
+    "name": "Nguyen Van B",
+    "shipping_address": "2 Hai Ba Trung",
+    "phone": "0",
+    "expected_status": "400"
+  },
+  {
+    "case_id": "A-EP-08",
+    "label": "phone không bắt đầu bằng 0",
+    "name": "Nguyen Van B",
+    "shipping_address": "2 Hai Ba Trung",
+    "phone": "1912345678",
+    "expected_status": "400"
+  },
+  {
+    "case_id": "A-EP-09",
+    "label": "phone chứa chữ cái",
+    "name": "Nguyen Van B",
+    "shipping_address": "2 Hai Ba Trung",
+    "phone": "09123abc78",
+    "expected_status": "400"
+  },
+  {
+    "case_id": "A-EP-10",
+    "label": "phone rỗng",
+    "name": "Nguyen Van B",
+    "shipping_address": "2 Hai Ba Trung",
+    "phone": "",
+    "expected_status": "400"
+  },
+  {
+    "case_id": "A-EP-11",
+    "label": "phone có dấu gạch ngang",
+    "name": "Nguyen Van B",
+    "shipping_address": "2 Hai Ba Trung",
+    "phone": "091-234-5678",
+    "expected_status": "400"
+  },
+  {
+    "case_id": "A-EP-18",
+    "label": "phone có khoảng trắng hai đầu",
+    "name": "Nguyen Van B",
+    "shipping_address": "2 Hai Ba Trung",
+    "phone": " 0912345678 ",
+    "expected_status": "400"
+  },
+  {
+    "case_id": "A-EP-19",
+    "label": "phone dạng +84",
+    "name": "Nguyen Van B",
+    "shipping_address": "2 Hai Ba Trung",
+    "phone": "+84912345678",
+    "expected_status": "400"
+  },
+  {
+    "case_id": "A-BVA-06",
+    "label": "name 1 ký tự (biên dưới hợp lệ)",
+    "name": "A",
+    "shipping_address": "2 Hai Ba Trung",
+    "phone": "0912345678",
+    "expected_status": "200"
+  },
+  {
+    "case_id": "A-EP-16",
+    "label": "name tiếng Việt có dấu",
+    "name": "Nguyễn Văn Ánh",
+    "shipping_address": "2 Hai Ba Trung",
+    "phone": "0912345678",
+    "expected_status": "200"
+  },
+  {
+    "case_id": "A-EP-14",
+    "label": "name rỗng",
+    "name": "",
+    "shipping_address": "2 Hai Ba Trung",
+    "phone": "0912345678",
+    "expected_status": "400"
+  },
+  {
+    "case_id": "A-EP-20",
+    "label": "name chỉ gồm khoảng trắng",
+    "name": "   ",
+    "shipping_address": "2 Hai Ba Trung",
+    "phone": "0912345678",
+    "expected_status": "400"
+  }
+]
