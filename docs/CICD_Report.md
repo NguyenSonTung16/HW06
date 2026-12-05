@@ -41,10 +41,12 @@ Kiểm tra trước khi đẩy lên GitHub: chạy đúng script của bước 7
 | Run | Commit | Nội dung | Kết quả | Link |
 |---|---|---|---|---|
 | #1 | `36f7436` | Thêm workflow lần đầu | Đỏ ở bước "Checkout SUT": workflow khi đó ghi mã commit rút gọn `85af3ba`, mà action checkout cần mã đầy đủ 40 ký tự nên `git fetch` thất bại. Đây là lỗi cấu hình, không phải lỗi test. | https://github.com/NguyenSonTung16/HW06/actions/runs/47504303829 |
-| #2 | `29f2a22` | Sửa thành mã commit đầy đủ | Xanh | (trong danh sách runs) |
+| #2 | `29f2a22` | Sửa thành mã commit đầy đủ | Xanh (37s) | https://github.com/NguyenSonTung16/HW06/actions/runs/47504711895 |
 | #3 | `dde8a38` | **Commit mẫu 1**: cập nhật `audit/AI_LOG.md`, không đổi test | **Xanh** (job `newman` 36s, mọi bước xanh, artifact `newman-reports` 1.83 MB) | https://github.com/NguyenSonTung16/HW06/actions/runs/47504940664 |
 | #4 | `edc145e` | **Commit mẫu 2**: cố ý sửa assertion B-EP-01 từ `status(200)` thành `status(201)` | **Đỏ** đúng 1 assertion: B-EP-01 báo `expected response to have status code 201 but got 200`; B có 165 assertion, 1 lỗi; C có 192 assertion, 0 lỗi; bước Newman thoát với exit code 1; artifact vẫn được upload (1.85 MB) | https://github.com/NguyenSonTung16/HW06/actions/runs/47506082664 |
 | #5 | `a4f7550` | Revert commit mẫu 2 | **Xanh** (job `newman` 33s, artifact 1.83 MB) | https://github.com/NguyenSonTung16/HW06/actions/runs/47506608522 |
+
+Ghi chú: commit `380c17b` (thêm báo cáo này và các ảnh CI) cũng kích hoạt một lần chạy, là run #6, kết quả xanh. Run #6 không thuộc 5 run mẫu ở trên và không có ảnh trong bộ bằng chứng, nên bảng giữ nguyên 5 run để khớp với bộ ảnh đã chụp.
 
 Kết luận từ 2 commit mẫu: pipeline xanh khi toàn bộ regression đạt (run #3, #5) và đỏ khi chỉ cần một assertion sai (run #4). Run #4 còn cho thấy pipeline báo đúng case, đúng API, và các API khác vẫn chạy hết, nhờ vòng lặp ghi nhận trạng thái rồi mới thoát.
 
@@ -58,7 +60,7 @@ Kết luận từ 2 commit mẫu: pipeline xanh khi toàn bộ regression đạt
 | `CI-4-run4-do-summary.png` | Run #4 (commit mẫu 2) Failure, annotation exit code 1, vẫn có artifact. |
 | `CI-5-run4-do-loi-B-EP-01.png` | Log run #4: bảng tổng kết API B (165 assertion, 1 lỗi) và chi tiết lỗi B-EP-01. |
 | `CI-6-run4-do-log-C-exit1.png` | Log run #4: API C chạy xanh (192 assertion, 0 lỗi) rồi dòng `Process completed with exit code 1`. |
-| `CI-7-danh-sach-5-runs.png` | Danh sách 5 run trên nhánh main: xanh, đỏ, xanh, xanh, đỏ. |
+| `CI-7-danh-sach-5-runs.png` | Danh sách 5 run trên nhánh main, GitHub hiển thị mới nhất trước: từ trên xuống là #5 xanh, #4 đỏ, #3 xanh, #2 xanh, #1 đỏ (thứ tự ngược với bảng ở mục 3). |
 | `CI-8-run5-xanh-summary.png` | Run #5 (revert) Success. |
 
 ## 5. Hạn chế và ghi chú
