@@ -38,6 +38,9 @@ Mỗi bước kết thúc bằng một commit (đề mục 12). Tác giả commi
 
 ## P3. Quy trình cho từng API (×3; mỗi API 30 điểm)
 - Tiến độ: API A (PUT /api/users/me): G1 và G2 xong (47 case, đạt ngưỡng) · G3 audit xong (47 case, 20 case non-VALID đã sửa, giả định #5–#14) · G4 xong (5 case SV; giả định #15–#16) · G5 dựng collection + rerun-check OK (52 case) · G6 Newman đã chạy: 28 case PASS, 24 case FAIL (25 assertion), ảnh console đã lưu (evidence/) · G7 xong: 24 FAIL → 5 bug (BUG-01..05, Issues #1–#5), 28 case regression xanh, 24 case ở known-bugs
+- Tiến độ: API B (PUT /api/orders/:id/cancel): G1–G7 xong · 40 case (35 AI + 5 SV), Newman chạy lại 05/12: 36 PASS, 4 FAIL (184 assertion) → 2 bug (BUG-06 Issue #6, BUG-07 Issue #7), ảnh console v2 đã lưu, `report.html` sinh từ `newman.json`
+- Tiến độ: API C (PUT /api/admin/orders/:id/status): G1–G7 xong · 47 case (42 AI + 5 SV), Newman chạy lại 05/12: 43 PASS, 4 FAIL (209 assertion) → C-ST-12 thuộc BUG-07, C-SEC-05/06/07 thuộc BUG-08 (Issue #8), ảnh console v2 đã lưu, `report.html` sinh từ `newman.json`
+- Excel tổng hợp `docs/TestCases.xlsx`: 139 case của A, B, C kèm kết quả chạy (107 PASS, 32 FAIL, đều đã phân loại vào BUG-01..08)
 Mỗi API làm theo thứ tự, mỗi bước một commit:
 - [ ] G1 **Sinh** (BẠN gửi từng prompt, AI sinh) — từng kỹ thuật một prompt riêng:
   1) phân vùng + biên cho từng tham số; 2) chuyển trạng thái (nếu API liên quan đơn hàng); 3) bảo mật SEC-01–SEC-07 (SQLi, IDOR, nâng quyền, thiếu/sai token); 4) schema phản hồi. Mục tiêu ≥ 35 case. Lưu `testcases/<api>/generated.json`. Commit `gen`.
