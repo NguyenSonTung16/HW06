@@ -1097,7 +1097,13 @@
       "note": "Giả định #17: chuyển trạng thái không hợp lệ trả 400"
     },
     "id": "C-ST-12",
-    "ai_verdict": "VALID"
+    "ai_verdict": "VALID",
+    "known_bug": "BUG-07",
+    "bug_triage": {
+      "by": "SV",
+      "on": "2026-12-05",
+      "run_result": "fail"
+    }
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1419,7 +1425,13 @@
       "note": "SEC-03, giả định #3: API admin phải kiểm role admin"
     },
     "id": "C-SEC-05",
-    "ai_verdict": "VALID"
+    "ai_verdict": "VALID",
+    "known_bug": "BUG-08",
+    "bug_triage": {
+      "by": "SV",
+      "on": "2026-12-05",
+      "run_result": "fail"
+    }
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1462,7 +1474,13 @@
       "note": "SEC-03, giả định #3"
     },
     "id": "C-SEC-06",
-    "ai_verdict": "VALID"
+    "ai_verdict": "VALID",
+    "known_bug": "BUG-08",
+    "bug_triage": {
+      "by": "SV",
+      "on": "2026-12-05",
+      "run_result": "fail"
+    }
   },
   {
     "api": "PUT /api/admin/orders/:id/status",
@@ -1505,7 +1523,13 @@
       "note": "SEC-03: kiểm quyền trước kiểm máy trạng thái"
     },
     "id": "C-SEC-07",
-    "ai_verdict": "VALID"
+    "ai_verdict": "VALID",
+    "known_bug": "BUG-08",
+    "bug_triage": {
+      "by": "SV",
+      "on": "2026-12-05",
+      "run_result": "fail"
+    }
   },
   {
     "api": "PUT /api/admin/orders/:id/status",

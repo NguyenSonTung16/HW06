@@ -15,6 +15,7 @@ High. Đơn đã hủy có thể được đánh dấu đã giao, làm sai số 
 
 ## Test case tự động ảnh hưởng
 - B-ST-05: Admin chuyển đơn `canceled` sang `delivered`, kỳ vọng 400, nhận 200.
+- C-ST-12 (API C): cùng lỗi `canceled → delivered` trên cùng endpoint, kỳ vọng 400, nhận 200. Sinh viên gắn vào BUG-07, không lập bug riêng (05/12/2026).
 
 Sinh viên xác nhận là bug (G7, 04/12/2026).
 
@@ -34,6 +35,7 @@ SUT `ttbhanh/eshop-sut` chạy cục bộ (Express + SQLite, cổng 3000), Newma
 
 ## Bằng chứng
 - `reports/B-orders-cancel/newman.json`: B-ST-05 FAIL, "expected response to have status code 400 but got 200".
+- `evidence/C-console-3-st12.png`: C-ST-12 nhận 200 thay vì 400 (API C).
 - `evidence/B-console-6-bug07-st05.png`: dòng `PUT /api/admin/orders/11/status [200 OK]` và `B-ST-05: status 400` fail.
 
 ## Ghi chú
