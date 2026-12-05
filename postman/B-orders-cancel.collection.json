@@ -249,7 +249,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('B-EP-01: status 200', function () { pm.response.to.have.status(201); });"
+                  "pm.test('B-EP-01: status 200', function () { pm.response.to.have.status(200); });"
                 ]
               }
             }
