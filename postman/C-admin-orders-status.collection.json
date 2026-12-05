@@ -4805,241 +4805,6 @@
           ]
         },
         {
-          "name": "[setup C-ST-12.fresh1] fresh-user register",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/register",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "register"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup C-ST-12.fresh2] fresh-user login",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "login"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
-                  "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup C-ST-12.1] POST /api/checkout",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/checkout",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "checkout"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
-                  "const body = pm.response.json();",
-                  "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup C-ST-12.2] PUT /api/admin/orders/{{orderId}}/status",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenAdmin}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "orders",
-                "{{orderId}}",
-                "status"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"canceled\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('setup 2: status 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "C-ST-12 Admin chuyển canceled sang delivered trả 400",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenAdmin}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "orders",
-                "{{orderId}}",
-                "status"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"delivered\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('C-ST-12: status 400', function () { pm.response.to.have.status(400); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "name": "[setup C-ST-13.fresh1] fresh-user register",
           "request": {
             "method": "POST",
@@ -6283,567 +6048,6 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('C-SEC-04: status 401', function () { pm.response.to.have.status(401); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup C-SEC-05.fresh1] fresh-user register",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/register",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "register"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup C-SEC-05.fresh2] fresh-user login",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "login"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
-                  "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup C-SEC-05.1] POST /api/checkout",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/checkout",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "checkout"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
-                  "const body = pm.response.json();",
-                  "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "C-SEC-05 User thường đổi trạng thái đơn của chính mình trả 403",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "orders",
-                "{{orderId}}",
-                "status"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"confirmed\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('C-SEC-05: status 403', function () { pm.response.to.have.status(403); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup C-SEC-06.fresh1] fresh-user register",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/register",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "register"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup C-SEC-06.fresh2] fresh-user login",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "login"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
-                  "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup C-SEC-06.1] POST /api/checkout",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/checkout",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "checkout"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
-                  "const body = pm.response.json();",
-                  "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "C-SEC-06 User test đổi trạng thái đơn của người khác trả 403",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenUser}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "orders",
-                "{{orderId}}",
-                "status"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"confirmed\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('C-SEC-06: status 403', function () { pm.response.to.have.status(403); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup C-SEC-07.fresh1] fresh-user register",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/register",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "register"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "prerequest",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
-                ]
-              }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup C-SEC-07.fresh2] fresh-user login",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/login",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "login"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
-                  "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "[setup C-SEC-07.1] POST /api/checkout",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/checkout",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "checkout"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
-                  "const body = pm.response.json();",
-                  "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "C-SEC-07 User thường gửi chuyển không hợp lệ vẫn trả 403",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "X-Student-Id",
-                "value": "{{studentId}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenFresh}}"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "admin",
-                "orders",
-                "{{orderId}}",
-                "status"
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"delivered\"\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('C-SEC-07: status 403', function () { pm.response.to.have.status(403); });"
                 ]
               }
             }
@@ -8099,6 +7303,807 @@
                   "pm.test('C-SCHEMA-05: schema phản hồi', function () { pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"error\"],\"properties\":{\"error\":{\"type\":\"string\"}}}); });"
                 ]
               }
+            }
+          ]
+        },
+        {
+          "name": "known-bugs",
+          "item": [
+            {
+              "name": "[setup C-ST-12.fresh1] fresh-user register",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "register"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup C-ST-12.fresh2] fresh-user login",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup C-ST-12.1] POST /api/checkout",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "checkout"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
+                      "const body = pm.response.json();",
+                      "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup C-ST-12.2] PUT /api/admin/orders/{{orderId}}/status",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenAdmin}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{orderId}}",
+                    "status"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"canceled\"\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('setup 2: status 200', function () { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "C-ST-12 Admin chuyển canceled sang delivered trả 400",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenAdmin}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{orderId}}",
+                    "status"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"delivered\"\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('C-ST-12: status 400', function () { pm.response.to.have.status(400); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup C-SEC-05.fresh1] fresh-user register",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "register"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup C-SEC-05.fresh2] fresh-user login",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup C-SEC-05.1] POST /api/checkout",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "checkout"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
+                      "const body = pm.response.json();",
+                      "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "C-SEC-05 User thường đổi trạng thái đơn của chính mình trả 403",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{orderId}}",
+                    "status"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"confirmed\"\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('C-SEC-05: status 403', function () { pm.response.to.have.status(403); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup C-SEC-06.fresh1] fresh-user register",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "register"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup C-SEC-06.fresh2] fresh-user login",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup C-SEC-06.1] POST /api/checkout",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "checkout"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
+                      "const body = pm.response.json();",
+                      "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "C-SEC-06 User test đổi trạng thái đơn của người khác trả 403",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenUser}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{orderId}}",
+                    "status"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"confirmed\"\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('C-SEC-06: status 403', function () { pm.response.to.have.status(403); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup C-SEC-07.fresh1] fresh-user register",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fresh User\",\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "register"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set('freshEmail', 'fresh' + Date.now() + Math.floor(Math.random() * 1e6) + '@test.com');"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user register 200', function () { pm.response.to.have.status(200); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup C-SEC-07.fresh2] fresh-user login",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{freshEmail}}\",\n  \"password\": \"Fresh1234!\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('fresh-user login 200', function () { pm.response.to.have.status(200); });",
+                      "pm.collectionVariables.set('tokenFresh', pm.response.json().token);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "[setup C-SEC-07.1] POST /api/checkout",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "checkout"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"total_amount\": 100000,\n  \"shipping_address\": \"2 Hai Ba Trung\"\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('setup 1: status 200', function () { pm.response.to.have.status(200); });",
+                      "const body = pm.response.json();",
+                      "pm.collectionVariables.set(\"orderId\", String(body[\"orderId\"]));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "C-SEC-07 User thường gửi chuyển không hợp lệ vẫn trả 403",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Student-Id",
+                    "value": "{{studentId}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{tokenFresh}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{orderId}}",
+                    "status"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"delivered\"\n}"
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('C-SEC-07: status 403', function () { pm.response.to.have.status(403); });"
+                    ]
+                  }
+                }
+              ]
             }
           ]
         }
