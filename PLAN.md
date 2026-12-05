@@ -62,11 +62,11 @@ Mỗi API làm theo thứ tự, mỗi bước một commit:
 - [ ] Newman CLI + reporter htmlextra.
 
 ## P5. CI/CD (GitHub Actions)
-- [ ] (AI) `.github/workflows/api-tests.yml`: checkout repo HW06 + `ttbhanh/eshop-sut`; `npm ci` backend; chạy backend nền; đợi `/api/products`; `newman run` với environment `ci`; upload report HTML làm artifact.
-- [ ] (CHUNG) Chọn tập chạy trong CI: bộ "regression" phải xanh khi SUT đúng như hiện tại. Case xác nhận bug (luôn fail do bug thật) để ở folder `known-bugs`, chạy local, không chạy trong CI — nếu không pipeline sẽ luôn đỏ.
-- [ ] (BẠN) Commit mẫu 1: pipeline xanh (tất cả pass). Chụp ảnh + link run.
-- [ ] (BẠN) Commit mẫu 2: sửa một assertion để đúng 1 case fail. Chụp ảnh + link run. Sau đó revert.
-- [ ] (CHUNG) `docs/CICD_Report.md`: cấu hình pipeline, 2 lượt chạy, ảnh, link.
+- [x] (AI) `.github/workflows/api-tests.yml`: checkout repo HW06 + `ttbhanh/eshop-sut`; `npm ci` backend; chạy backend nền; đợi `/api/products`; `newman run` với environment `ci`; upload report HTML làm artifact.
+- [x] (CHUNG) Chọn tập chạy trong CI: bộ "regression" phải xanh khi SUT đúng như hiện tại. Case xác nhận bug (luôn fail do bug thật) để ở folder `known-bugs`, chạy local, không chạy trong CI — nếu không pipeline sẽ luôn đỏ.
+- [x] (BẠN) Commit mẫu 1: pipeline xanh (tất cả pass). Chụp ảnh + link run.
+- [x] (BẠN) Commit mẫu 2: sửa một assertion để đúng 1 case fail. Chụp ảnh + link run. Sau đó revert.
+- [x] (CHUNG) `docs/CICD_Report.md`: cấu hình pipeline, 2 lượt chạy, ảnh, link.
 
 ## P6. Tài liệu và nộp bài
 - [ ] (AI) `docs/TestCases.xlsx` (tất cả case + verdict + kết quả) và test summary.
