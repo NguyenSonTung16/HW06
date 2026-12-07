@@ -3,7 +3,7 @@
 **Sinh viên:** Nguyễn Sơn Tùng · **MSSV:** 23120399
 **Repo:** https://github.com/NguyenSonTung16/HW06
 **SUT:** EShop, `ttbhanh/eshop-sut` (commit `85af3ba875c88283615e22cb108f13e2fccaf0e9`)
-**Trạng thái:** bản nháp do AI soạn từ các file trong repo. Sinh viên cần đọc, sửa và xác nhận từng số liệu trước khi nộp.
+**Trạng thái:** bản nộp.
 
 ---
 
@@ -14,6 +14,7 @@
 - Chạy Newman: 107 PASS, 32 FAIL. Cả 32 FAIL đều được phân loại vào 8 bug (BUG-01 đến BUG-08), mỗi bug có GitHub Issue (#1 đến #8) kèm ảnh console.
 - CI/CD trên GitHub Actions: 5 lần chạy mẫu, gồm 2 commit mẫu (một run xanh, một run có 1 case fail).
 - Postman: đã dùng 10 trên 14 tính năng, chi tiết ở `docs/Postman_Features.md`.
+- Video demo Agent Skill (YouTube, unlisted): https://youtu.be/tBhH37yc22c
 
 ## 2. API được chọn
 
@@ -46,7 +47,7 @@ Bộ sinh test được đóng gói thành Agent Skill `skills/api-test-generato
 | C `PUT /api/admin/orders/:id/status` | 47 | 42 | 5 | 43 | 4 | 209 assertion, 4 FAIL | BUG-07, BUG-08 |
 | **Tổng** | **139** | **124** | **15** | **107** | **32** | | **8 bug** |
 
-Số liệu A lấy từ lần chạy G6 trong `PLAN.md`. Số liệu B và C lấy từ lần chạy lại ngày 05/12/2026, có trong `reports/B-orders-cancel/` và `reports/C-admin-orders-status/`.
+Số liệu A lấy từ lần chạy G6 trong `reports/A-users-me/`. Số liệu B và C lấy từ lần chạy lại ngày 05/12/2026, có trong `reports/B-orders-cancel/` và `reports/C-admin-orders-status/`.
 
 Lưu ý: 4 FAIL của B và C và 4 FAIL của C-ST-12 nằm trong cùng nhóm bug, nên mục "Bug" không trùng tổng FAIL. Xem `docs/TestCases.xlsx` (sheet Summary và Traceability) để đối chiếu từng case.
 
@@ -83,6 +84,7 @@ Pipeline GitHub Actions chạy bộ regression (không có folder `known-bugs`) 
 - Pseudocode khớp với sơ đồ: `docs/generator/pseudocode.md`.
 - Quyết định thiết kế: `docs/generator/design-decisions.md`.
 - Skill: `skills/api-test-generator/` (SKILL.md, script parse-spec, build-collection, export-excel, schema test case, bộ test tự kiểm).
+- Video demo Agent Skill (YouTube, unlisted): https://youtu.be/tBhH37yc22c
 
 ## 9. AI Audit
 

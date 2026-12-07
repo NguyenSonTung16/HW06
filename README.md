@@ -22,7 +22,7 @@ Repo bài làm (công khai): https://github.com/NguyenSonTung16/HW06
 
 Lý do tự chấm: 
 - **API A, B, C (mỗi API 30):** đủ 5 bước của pipeline. (1) Sinh case bằng AI theo từng lượt: A 47, B 35, C 42 case AI, đều đạt ngưỡng ≥ 35 cùng với case sinh viên. (2) Audit: mỗi case có nhãn VALID / INVALID / INCOMPLETE; 43 case không VALID đã được sửa (37 INCOMPLETE, 6 INVALID), dữ liệu trong `docs/TestCases.xlsx`. (3) Bổ sung: 5 case của sinh viên cho mỗi API, kèm lý do AI bỏ sót. (4) Thực thi: chạy Newman, 139 case, 107 PASS, 32 FAIL, có `report.html` và ảnh console. (5) Bug: 8 bug (BUG-01 đến BUG-08), mỗi bug có GitHub Issue (#1 đến #8) kèm ảnh.
-- **Agent Skill (10):** skill `api-test-generator`, sơ đồ tự vẽ (`docs/generator/diagram.drawio`), pseudocode và `design-decisions.md`. Video demo không làm (đề chỉ khuyến khích).
+- **Agent Skill (10):** skill `api-test-generator`, sơ đồ tự vẽ (`docs/generator/diagram.drawio`), pseudocode và `design-decisions.md`. Video demo (YouTube, unlisted): https://youtu.be/tBhH37yc22c
 - **CI/CD:** workflow GitHub Actions có hai commit mẫu (run #3 xanh, run #4 đỏ có một case FAIL) và run #5 sau revert.
 - **Hạn chế đã ghi nhận:** mock server, monitor và deploy Render chưa làm (đề không bắt buộc); gói Postman Free không cho file dữ liệu nên data-driven chạy bằng Newman CLI.
 
@@ -52,13 +52,12 @@ Chi tiết: `docs/Main_Report.md`, `docs/TestCases.xlsx`.
 - Báo cáo đầy đủ: `docs/Main_Report.md` và `docs/Main_Report.pdf`
 - Tính năng Postman đã dùng: `docs/Postman_Features.md`
 - CI/CD: `docs/CICD_Report.md`, workflow `.github/workflows/api-tests.yml`
-- Bộ sinh test (Agent Skill): `skills/api-test-generator/`, sơ đồ và pseudocode trong `docs/generator/`
+- Bộ sinh test (Agent Skill): `skills/api-test-generator/`, sơ đồ và pseudocode trong `docs/generator/`; video demo: https://youtu.be/tBhH37yc22c
 - Nhật ký AI: `audit/AI_LOG.md`; báo cáo AI Audit: `docs/AI_Audit_Report.docx`
 - AI Critique: `docs/AI_Critique.md`
 - Git commit log: `docs/Git_Commit_Log.txt`
 
 ## Cấu trúc thư mục
-- `PLAN.md` – kế hoạch thực hiện.
 - `audit/` – nhật ký AI (`AI_LOG.md`) và ghi chú từng bước.
 - `docs/` – báo cáo.
 - `skills/` – Agent Skill bộ sinh test API.
