@@ -12,14 +12,44 @@ Kiểm thử API của EShop (`https://github.com/ttbhanh/eshop-sut`) bằng Pos
 ## Bảng tự chấm
 | STT | Tiêu chí | Điểm tối đa | Tự chấm |
 |---|---|---|---|
-| 1 | API 1 — full pipeline (generate + audit + extend + execute + bugs) | 30 | |
-| 2 | API 2 — full pipeline | 30 | |
-| 3 | API 3 — full pipeline | 30 | |
-| 4 | Agent Skills (AI-driven test generator) | 10 | |
-| | **Tổng** | **100** | |
+| 1 | API 1 — full pipeline (generate + audit + extend + execute + bugs) | 30 | [sinh viên điền] |
+| 2 | API 2 — full pipeline | 30 | [sinh viên điền] |
+| 3 | API 3 — full pipeline | 30 | [sinh viên điền] |
+| 4 | Agent Skills (AI-driven test generator) | 10 | [sinh viên điền] |
+| | **Tổng** | **100** | **[sinh viên điền]** |
+
+Lý do tự chấm: [sinh viên điền]
 
 ## Test summary
-(Điền sau khi chạy: số API, test case AI sinh / SV thêm / đã chạy / pass / fail, số bug.)
+| Chỉ số | Giá trị |
+|---|---|
+| Số API kiểm thử | 3 |
+| Test case do AI sinh | 124 |
+| Test case do sinh viên bổ sung | 15 (5 mỗi API) |
+| Test case đã chạy | 139 |
+| Test case PASS | 107 |
+| Test case FAIL | 32 (đều thuộc 8 bug) |
+| Số bug | 8 (BUG-01 đến BUG-08, GitHub Issues #1 đến #8) |
+| Lượt chạy CI mẫu | 5 |
+
+Theo từng API:
+
+| API | Case | PASS | FAIL | Bug |
+|---|---|---|---|---|
+| A `PUT /api/users/me` | 52 | 28 | 24 | BUG-01 đến BUG-05 |
+| B `PUT /api/orders/:id/cancel` | 40 | 36 | 4 | BUG-06, BUG-07 |
+| C `PUT /api/admin/orders/:id/status` | 47 | 43 | 4 | BUG-07, BUG-08 |
+
+Chi tiết: `docs/Main_Report.md`, `docs/TestCases.xlsx`.
+
+## Nội dung nộp bài
+- Báo cáo đầy đủ: `docs/Main_Report.md` và `docs/Main_Report.pdf`
+- Tính năng Postman đã dùng: `docs/Postman_Features.md`
+- CI/CD: `docs/CICD_Report.md`, workflow `.github/workflows/api-tests.yml`
+- Bộ sinh test (Agent Skill): `skills/api-test-generator/`, sơ đồ và pseudocode trong `docs/generator/`
+- Nhật ký AI: `audit/AI_LOG.md`; báo cáo AI Audit: `docs/AI_Audit_Report.docx`
+- AI Critique: `docs/AI_Critique.md`
+- Git commit log: `docs/Git_Commit_Log.txt`
 
 ## Cấu trúc thư mục
 - `PLAN.md` – kế hoạch thực hiện.
@@ -27,3 +57,8 @@ Kiểm thử API của EShop (`https://github.com/ttbhanh/eshop-sut`) bằng Pos
 - `docs/` – báo cáo.
 - `skills/` – Agent Skill bộ sinh test API.
 - `tools/` – script tiện ích (khởi động backend, push GitHub).
+- `postman/`, `reports/`, `evidence/`, `bug-reports/` – collection, kết quả Newman, ảnh bằng chứng, báo cáo bug.
+
+## Ghi chú
+- Gói Postman Free không cho chọn file dữ liệu trong Collection Runner, nên phần data-driven chạy bằng Newman CLI (`-d`).
+- Mock server, monitor và deploy Render: chưa hoàn thành (xem `docs/Postman_Features.md`).
