@@ -63,3 +63,11 @@ e259b0b | 2026-12-05 14:49:47 +0000 | NguyenSonTung16 | HW06 P6: Main_Report.pdf
 19b5c7a | 2026-12-05 14:57:54 +0000 | NguyenSonTung16 | HW06 P6: AI_Critique.md (bản sinh viên tự viết)
 6888761 | 2026-12-07 03:42:02 +0000 | NguyenSonTung16 | HW06 P6: README (test summary, bảng tự chấm để trống, danh sách nội dung nộp)
 e5dc9cb | 2026-12-07 03:42:03 +0000 | NguyenSonTung16 | HW06: cập nhật AI_LOG đến hàng #130
+26b4dfe | 2026-12-07 03:44:01 +0000 | NguyenSonTung16 | HW06 P6: cập nhật Git_Commit_Log.txt đến commit e5dc9cb
+9bfd87c | 2026-12-07 03:45:27 +0000 | NguyenSonTung16 | HW06 P6: AI_Audit_Report.docx (mục 1–5 theo mẫu, số liệu từ TestCases.xlsx)
+0f830c5 | 2026-12-07 03:47:46 +0000 | NguyenSonTung16 | HW06: ghi AI_LOG cho lượt push, README, AI Audit Report và Git log
+2843e3d | 2026-12-07 03:48:59 +0000 | NguyenSonTung16 | HW06: ghi AI_LOG hàng #132 (xóa index.lock)
+0061178 | 2026-12-07 03:58:21 +0000 | NguyenSonTung16 | HW06 P6: điền tự chấm README, thêm AI Critique vào Main report, hoàn thiện AI Audit Report kèm nhật ký đầy đủ
+385d2b7 | 2026-12-07 04:00:51 +0000 | NguyenSonTung16 | HW06 P6: AI_Audit_Report: đưa toàn bộ nhật ký AI vào mục 3, bỏ phụ lục
+d9b52d6 | 2026-12-07 04:06:49 +0000 | NguyenSonTung16 | HW06 P6: AI_Audit_Report: điền cột Verdict, Lý do (ISTQB) và Bản SV sửa cho toàn bộ 136 lượt
+7f74fad | 2026-12-07 04:13:54 +0000 | NguyenSonTung16 | HW06 P6: AI_Audit_Report: tách lô sinh thành từng test case (124 hàng), đồng bộ mục 4 và xuất lại PDF

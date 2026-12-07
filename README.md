@@ -2,6 +2,8 @@
 
 Kiểm thử API của EShop (`https://github.com/ttbhanh/eshop-sut`) bằng Postman + Newman, có dùng AI theo từng bước và human review.
 
+Repo bài làm (công khai): https://github.com/NguyenSonTung16/HW06
+
 ## API đã chọn
 | Pool | API | Chức năng |
 |---|---|---|
