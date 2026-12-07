@@ -58,3 +58,8 @@ a4f7550 | 2026-12-05 16:53:59 +0700 | NguyenSonTung16 | Revert "HW06 CI: commit 
 8625929 | 2026-12-05 10:06:21 +0000 | NguyenSonTung16 | HW06 P4: collection data-driven cho PUT /api/users/me (15 dòng dữ liệu) và tài liệu Collection Runner
 17b7c0e | 2026-12-05 14:49:15 +0000 | NguyenSonTung16 | HW06 P6: danh sách tính năng Postman và ảnh P4 (mục 1–6), kết quả Newman data-driven
 dfdf907 | 2026-12-05 14:49:16 +0000 | NguyenSonTung16 | HW06 P6: Main_Report.md (bản nháp, số liệu từ PLAN và TestCases.xlsx)
+05b6757 | 2026-12-05 14:49:23 +0000 | NguyenSonTung16 | HW06 P6: Git_Commit_Log.txt (danh sách commit theo thứ tự thời gian)
+e259b0b | 2026-12-05 14:49:47 +0000 | NguyenSonTung16 | HW06 P6: Main_Report.pdf (xuất từ Main_Report.md)
+19b5c7a | 2026-12-05 14:57:54 +0000 | NguyenSonTung16 | HW06 P6: AI_Critique.md (bản sinh viên tự viết)
+6888761 | 2026-12-07 03:42:02 +0000 | NguyenSonTung16 | HW06 P6: README (test summary, bảng tự chấm để trống, danh sách nội dung nộp)
+e5dc9cb | 2026-12-07 03:42:03 +0000 | NguyenSonTung16 | HW06: cập nhật AI_LOG đến hàng #130
